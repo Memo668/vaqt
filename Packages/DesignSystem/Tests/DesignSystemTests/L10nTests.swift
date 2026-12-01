@@ -72,7 +72,7 @@ struct L10nTests {
         #expect(AppLanguage.allCases.contains(L10n.systemLanguage))
     }
 
-    @Test("der Katalog hat 488 Schlüssel und keinen doppelt")
+    @Test("der Katalog hat 489 Schlüssel und keinen doppelt")
     func keyCount() {
         // 260 aus der Design-Übergabe v0.7, dazu `noTimes` (Phase 3), `noCompass` (Phase 4) und
         // `hlMoonsighting` (Phase 7, docs/OPEN-QUESTIONS.md), dazu aus `SURAH` und `VERSES` vier Suren und
@@ -87,8 +87,9 @@ struct L10nTests {
         // Beschreibung des Widgets „Tagesbogen“ (`wArcDesc`, Spec § 12.2); seit Phase 20 der Schalter „App-Icon in der
         // Grundfarbe“ mit Fußnote (`styleIconTint`, `styleIconFooter`, Spec § 13.2); seit Phase 21 die drei Texte der
         // Apple Watch (`watchFromIphone`, `watchHoldFlat`, `watchOpenIphone`, Spec § 14); seit Phase 24 die 38 Texte der
-        // Unterstützung mit Zahlung (`tip…`, `sup…`, `styleGoldIcon…`), ohne `supportSoon` und `supportSoonBody` (Spec § 15).
-        #expect(L10n.allKeys.count == 488)
+        // Unterstützung mit Zahlung (`tip…`, `sup…`, `styleGoldIcon…`), ohne `supportSoon` und `supportSoonBody` (Spec § 15);
+        // seit Phase 25 der Titel des Impressums (`imprint`, Spec § 16).
+        #expect(L10n.allKeys.count == 489)
         #expect(Set(L10n.allKeys).count == L10n.allKeys.count)
     }
 

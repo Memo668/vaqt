@@ -204,6 +204,69 @@ public struct ListLinkLabel: View {
     }
 }
 
+/// Zeile mit Titel links und einem Wert in Akzent rechts, die als Ganzes eine Adresse öffnet – E-Mail und Telefon im
+/// Impressum (Spec § 16, `.imp-value` im Prototyp). Titel und Wert stehen wie bei `ValueRowLabel` (`ValueRowLayout`);
+/// der Wert behält auch von rechts nach links seine Reihenfolge. VoiceOver liest Titel und Wert als einen Link.
+///
+/// Ab den AX-Größen stehen Titel und Wert untereinander, wie andere enge Zeilen seit Phase 11, und der Wert bleibt in
+/// einer Zeile: Sonst bräche iOS die Adresse mit einem Trennstrich mitten im Wort („vaqt@m-yil- / maz.com“), der wie ein
+/// Teil der Adresse aussieht. Passt er auch über die ganze Breite nicht, wird er so weit kleiner, bis er passt.
+public struct LinkValueRow: View {
+    private let title: AttributedString
+    private let value: AttributedString
+    private let destination: URL
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// - Parameter language: Sprache von Titel und Wert für VoiceOver, wenn sie nicht die der App ist.
+    public init(_ title: String, value: String, destination: URL, language: String? = nil) {
+        var title = AttributedString(title)
+        var value = AttributedString(value.isolatedLeftToRight)
+        title.languageIdentifier = language
+        value.languageIdentifier = language
+        self.title = title
+        self.value = value
+        self.destination = destination
+    }
+
+    public var body: some View {
+        Link(destination: destination) {
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: ListRowMetrics.detailGap) {
+                        titleText
+                        valueText
+                            .lineLimit(1)
+                            .minimumScaleFactor(ListRowMetrics.linkValueMinimumScale)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ValueRowLayout {
+                        titleText
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        valueText
+                            .multilineTextAlignment(.trailing)
+                    }
+                }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var titleText: some View {
+        Text(title)
+            .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
+            .foregroundStyle(Palette.label)
+    }
+
+    private var valueText: some View {
+        Text(value)
+            .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
+            .foregroundStyle(Palette.accent)
+    }
+}
+
 /// Zeile, die eine Adresse außerhalb der App öffnet, mit ↗ in Tertiärfarbe – „Quellcode“ im Prototyp.
 public struct ExternalLinkRow: View {
     private let title: String
@@ -269,14 +332,19 @@ public struct ListSwitchRow: View {
 /// Kopf einer Gruppe in Großbuchstaben (`.group-header`): 16 pt eingerückt, 7 pt über der Gruppe. Die
 /// Abstände der Liste um den Kopf entfallen; den Abstand zur Gruppe davor setzt `groupedListMetrics()`.
 public struct ListSectionHeader: View {
-    private let text: String
+    private let text: Text
 
     public init(_ text: String) {
-        self.text = text
+        self.text = Text(text)
+    }
+
+    /// Ein Kopf mit Attributen, etwa der Sprache für VoiceOver – die deutschen Köpfe des Impressums (Spec § 16).
+    public init(_ text: AttributedString) {
+        self.text = Text(text)
     }
 
     public var body: some View {
-        Text(text)
+        text
             .textStyle(.footnote, lineHeight: ListRowMetrics.headerLineHeight)
             .textCase(.uppercase)
             .foregroundStyle(Palette.textSecondary)
@@ -335,6 +403,10 @@ public enum ListRowMetrics {
     public static let gap: CGFloat = 12
     /// Größter Anteil des Werts an der Breite (`.row-value`: `max-width: 52%`).
     public static let valueMaxShare: CGFloat = 0.52
+    /// Wie weit der Wert einer `LinkValueRow` ab den AX-Größen kleiner werden darf, damit eine Adresse in einer Zeile
+    /// bleibt. Gemessen auf dem iPhone 18 Pro: „vaqt@m-yilmaz.com“ braucht bei AX5 rund 0,7 und ist dann noch immer
+    /// gut ein Drittel breiter als bei AX1.
+    public static let linkValueMinimumScale: CGFloat = 0.5
     /// Zeilenhöhe von Titel und Zusatz (`line-height: 1.3`) und ihr Abstand (`.row-sub`: `margin-top: 2px`).
     public static let lineHeight: CGFloat = 1.3
     public static let detailGap: CGFloat = 2

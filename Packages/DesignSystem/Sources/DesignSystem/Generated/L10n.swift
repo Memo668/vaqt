@@ -965,6 +965,8 @@ public enum L10n {
     public static func supReminder(app: String) -> String { text("supReminder", app) }
     /// „Ausblenden“
     public static var supReminderClose: String { text("supReminderClose") }
+    /// „Impressum“
+    public static var imprint: String { text("imprint") }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1452,6 +1454,7 @@ public enum L10n {
         "styleGoldIconFooter",
         "supReminder",
         "supReminderClose",
+        "imprint",
         "surah_2",
         "surah_13",
         "surah_20",
