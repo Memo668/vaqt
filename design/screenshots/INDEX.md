@@ -23,6 +23,8 @@ Wenn nichts anderes steht: Deutsch, hell, Berlin, 14:25 (Asr aktiv).
 
 **Spec v0.16 (Phase 24, 01.12.2026, § 15):** Unterstützen mit Zahlung. Neu sind die Seite „Unterstützen“ in allen Zuständen (`iphone/83-settings-support-*`), die Erinnerung (`28-home-support-reminder`), das goldene Herz (`29-home-supporter`), das Abzeichen mit dem goldenen Icon (`72-settings-bottom-supporter`) und der Schalter „Goldenes App-Icon“ (`87-settings-style-supporter`). Wegen „kostenlos“ statt „gemeinnützig“ neu aufgenommen sind `01-onboarding-1-welcome`, `06-onboarding-5-free`, `72-settings-bottom` und `83-settings-support` (je hell und dunkel). Die übrigen Bilder der Präfixe 01, 06, 72, 83 und 87 sind Pixel für Pixel gleich geblieben.
 
+**Spec v0.17 (Phase 25, 01.12.2026, § 16):** Impressum. Neu ist die Seite `iphone/89-settings-imprint` (hell und dunkel); wegen der neuen Zeile unter „Über“ neu aufgenommen sind `72-settings-bottom` und `72-settings-bottom-supporter` (je hell und dunkel). Die übrigen Bilder bleiben: Alle 175 bisherigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen – 124 gleich, der Rest nur mit dem Rauschen der Aufnahme (Live-Aktivität und CarPlay bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4600, wie in v0.15).
+
 **Nachtrag 16.11.2026 (Spec § 9.14):** Der Sonnenaufgang steht als Punkt im Bogen, gleich groß wie die Gebete. Neu aufgenommen sind deshalb `iphone/10`–`23` sowie `system/90`, `91`, `93`, `94` und `96`. Die Bilder unter `duo/*` sind weiter von v0.7 und zeigen den Bogen noch ohne Sonnenaufgang.
 
 **Phase 14 (15.11.2026):** `system/90`–`96` aus dem Prototyp v0.8 neu (Ansichten `widgets`, `live` und die der Mitteilungen; `screen` in `capture-prototype.mjs` wählt den Bildschirm): Rechteck mit Mini-Bogen, Widget „Live“ über dem mittleren, Kerahat auf der Spur der Live-Aktivität, App-Symbol im Kopf und in den Mitteilungen. Wegen des Namens „Vaqt“ (Spec § 9.13) neu: `04` (Dialog des Systems, jetzt auch aus dem Prototyp), `05`, `71`, `72`, `83` (Texte mit `{app}`). Nach dem Änderungswunsch zum Rechteck (Stil der Live-Aktivität, Spec § 9.11) noch einmal neu: `90`, `93`, `96`.
@@ -141,7 +143,7 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 |---|---|
 | `iphone/70-settings.png` | Settings root (top) |
 | `iphone/71-settings-middle.png` | Settings: notifications (incl. Live Activity) + appearance (Kerahat toggle) |
-| `iphone/72-settings-bottom.png` | Settings: about + disclaimer + tagline |
+| `iphone/72-settings-bottom.png` | Settings: about (since v0.17 with „Impressum“, § 16) + disclaimer + tagline |
 | `iphone/72-settings-bottom-dark.png` | Same in dark mode – support row, app icon over the tagline (§ 9.1, 9.9) |
 | `iphone/72-settings-bottom-supporter.png` | Subscription active, golden icon on: badge „Unterstützer“ next to the support row, golden icon over the tagline (§ 15.3) |
 | `iphone/72-settings-bottom-supporter-dark.png` | Same in dark mode |
@@ -188,6 +190,8 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 | `iphone/87-settings-style-supporter.png` | Subscription active: switch „Goldenes App-Icon“ on, „App-Icon in der Grundfarbe“ disabled (§ 15.3) |
 | `iphone/88-settings-madhab.png` | Settings › Rechtsschule (`-debugTab madhab`, § 11.6) |
 | `iphone/88-settings-madhab-dark.png` | Same in dark mode, Schafii selected |
+| `iphone/89-settings-imprint.png` | Settings › Impressum (`-debugTab imprint`, § 16): German in every language – „Angaben gemäß § 5 DDG“ with name and address, „Kontakt“ with e-mail and phone as links |
+| `iphone/89-settings-imprint-dark.png` | Same in dark mode |
 
 ## Sheets – Phase 3 (Stadt) und 7 (Adhan)
 

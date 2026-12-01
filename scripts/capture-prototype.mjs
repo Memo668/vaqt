@@ -170,6 +170,9 @@ const STATES = [
   { file: 'iphone/87-settings-style-supporter', at: hm(14, 25, 1), s: { ...home, tipSub: true, goldIcon: true, stack: { settings: ['settings', 'style'] } }, scroll: { 'pg-style': 'end' } },
   { file: 'iphone/88-settings-madhab', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'madhab'] } } },
   { file: 'iphone/88-settings-madhab-dark', dark: true, at: hm(14, 25), s: { ...home, madhab: 'shafii', stack: { settings: ['settings', 'madhab'] } } },
+  // Phase 25 (Spec § 16): Impressum unter Einstellungen › Über – auf Deutsch in jeder Sprache
+  { file: 'iphone/89-settings-imprint', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'imprint'] } } },
+  { file: 'iphone/89-settings-imprint-dark', dark: true, at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'imprint'] } } },
 
   // Außerhalb der App – Phase 9, Änderungen 1 und 11 (Phase 14). Die Ansichten `widgets`, `live` und
   // `notifs` zeigen mehrere Bildschirme nebeneinander; `screen` wählt einen davon (0 = der erste).

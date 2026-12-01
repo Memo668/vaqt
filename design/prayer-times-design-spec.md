@@ -1,4 +1,4 @@
-# Prayer Times (iOS) – Design Spec v0.16
+# Prayer Times (iOS) – Design Spec v0.17
 
 Handoff for building the native SwiftUI app. The visual reference is `prayer-times-prototype.html` (single file, open it in a browser). Design tokens are in its `:root` CSS, every string is in the JS object `T` (16 languages since v0.8, § 9.10), mock data is in `CITIES` / `BERLIN_SUMMER` / `METHODS`, and the app state model is `S`.
 
@@ -41,7 +41,7 @@ Settings
      ├─ Calculation: Method → searchable list · Asr → picker · High Latitude → picker · Minute Adjustments → steppers
      ├─ Notifications: Per Prayer → segmented pickers · Reminder Before → picker · Live Activity → picker (Off · 30 · 60 min before) · Sound → picker · Preview Adhan → Adhan sheet
      ├─ Appearance: Appearance → picker · Language → picker · Show Kerahat Times (Toggle, default on)
-     └─ About: Source Code ↗ · Privacy → page · Version   (footer: calculation disclaimer)
+     └─ About: Source Code ↗ · Privacy → page · Impressum → page (since v0.17, § 16) · Version   (footer: calculation disclaimer)
 
 Sheets: City search (.large, searchable) · Adhan player (.large)
 Outside the app: Widgets (small, medium, accessoryCircular, accessoryRectangular, accessoryInline; since v0.12 the small "Tagesbogen") · Live Activity (Lock Screen, Dynamic Island compact / minimal / expanded; since v0.12 "small" for CarPlay and the Apple Watch Smart Stack) · Local notifications (prayer + reminder) · StandBy and CarPlay show the small widgets without background (§ 12)
@@ -656,9 +656,47 @@ Shown only while the subscription runs (subscribed or in the grace period), on e
 - Changed in all 16 languages: `tagline` ("Kostenlos · Werbefrei · Ohne Tracking"), `ob1Body`, `ob4Body`, `supportRowSub`, `supportLead`, `supportWhat`, `supportFoot`. Removed: `supportSoon`, `supportSoonBody`. The twelve languages from FR on and the new Spanish texts are AI drafts.
 - Reference: `iphone/01-onboarding-1-welcome`, `iphone/06-onboarding-5-free`, `iphone/72-settings-bottom` (each + `-dark`).
 
+## 16. Impressum (v0.17, Phase 25, decided 01.12.2026)
+
+From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital service "geschäftsmäßig, in der Regel gegen Entgelt" and needs an Impressum under § 5 DDG. Decided by the product owner on 01.12.2026 (research in the main session, plan "Phase 25"): the home address, because a P.O. box is not enough; an own phone number for Vaqt as the second quick contact; a small phase of its own before the release. The prototype panel shows it under "Phase 25".
+
+### 16.1 Where
+- **Settings › Über:** a navigation row `imprint` ("Impressum") right below "Datenschutz", without a value. In the app it sits between "Datenschutz" and "Lizenzen"; the licences page exists only in the app. From every tab it takes two taps: the settings circle, then this row (two clicks are no long search, BGH I ZR 228/03).
+- The page title is `imprint` as well.
+- **Offline:** the text is part of the app. No web view, nothing is loaded.
+- `-debugTab imprint` opens the page.
+
+### 16.2 Page
+- Inset grouped list like the other subpages, 10 pt under the bar:
+  - Group **"Angaben gemäß § 5 DDG"**: one row with four lines – name, street and number, postcode and town, country. The text can be selected and copied.
+  - Group **"Kontakt"**: the row "E-Mail" with the address as its value and the row "Telefon" with the number as its value. The values are in the accent colour; the whole row is the tap target (≥ 44 pt). E-mail opens Mail (`mailto:`), the phone row offers to call (`tel:`, iOS asks first).
+- **Language:** the page is German in every language (`lang="de"`, VoiceOver reads it with a German voice). Headers, labels and data are not translated, just as the licence texts stay in English (§ 9.7). Only the title `imprint` exists in 16 languages.
+- **Right to left:** the page mirrors like the other subpages, but every line of the address, the e-mail address and the phone number keep their own reading order (bidi isolation). Without it "77855 Achern" would read "Achern 77855".
+- **Large type:** like the other value rows of the settings.
+
+### 16.3 Content
+| Field | Value |
+|---|---|
+| Name | Mehmet Zahit Yilmaz, as in `docs/DATENSCHUTZ.md` |
+| Address | Hauptstraße 4, 77855 Achern, Deutschland – the home address (01.12.2026) |
+| E-mail | vaqt@m-yilmaz.com, as in `docs/DATENSCHUTZ.md` |
+| Phone | +49 170 5913978 – own number for Vaqt, no premium-rate number (01.12.2026) |
+| VAT ID / W-IdNr. | none (01.12.2026); a line comes only once one exists |
+
+- **Not part of it** (research of 01.12.2026): tax number and tax ID; the link to the EU ODR platform (dropped on 20.07.2025); a notice on consumer arbitration (not needed with at most 10 employees, § 36 (3) VSBG); a person responsible under § 18 (2) MStV (only for journalistic content).
+- **Online:** the same data are in `docs/IMPRESSUM.md` on GitHub. It is the support URL of the App Store page, and the App Store description (DE/EN) gets a line "Impressum: <link>" (`docs/APP-STORE.md`).
+- The privacy policy keeps only name and e-mail (decided 01.12.2026).
+- If any of the data changes, three places change together: the app, `IMPRINT` in the prototype and `docs/IMPRESSUM.md`.
+
+### 16.4 Texts and reference
+- New text in 16 languages: `imprint` – DE "Impressum", TR "Künye", EN "Legal Notice", ES "Aviso legal", FR "Mentions légales", IT "Note legali", RU "Выходные данные". All but German are drafts; the twelve languages from FR on go into the catalogue as "Needs Review".
+- The data are `IMPRINT` in the prototype, outside `T` and the String Catalog.
+- Reference: `iphone/89-settings-imprint` (+ `-dark`). Newly captured with the row: `iphone/72-settings-bottom` (+ `-dark`, `-supporter`, `-supporter-dark`).
+
 ---
 
 ## Changelog
+- **v0.17 (01.12.2026, Phase 25):** Impressum under § 5 DDG (§ 16): a row "Impressum" under Settings › Über and a page with name, address, e-mail and phone, German in every language; only the title exists in 16 languages. The same data in `docs/IMPRESSUM.md` as the support URL of the App Store page.
 - **v0.16 (01.12.2026, Phase 24):** rights of the verse translations settled (§ 11.1); support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
 - **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.
 - **v0.14 (26.11.2026, Phase 20 addendum):** own symbols "Vertraut" in the app icon and in `AppMark` instead of SF Symbols (§ 13.1): the Xcode and Apple SDKs Agreement § 2.10 forbids SF Symbols and similar images in app icons and logos. Same motifs, drawn freely, as SVG layers; all 24 icons, the 48 images of `AppMark` and `APP_ICON` in the prototype are new. No new texts.

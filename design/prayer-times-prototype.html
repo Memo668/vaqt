@@ -342,6 +342,9 @@ button.row:disabled{color:var(--label-3)}
 .row-link.destructive{color:var(--red)}
 .check{width:20px;flex:none;color:var(--accent);display:grid;place-items:center}
 .no-results .row-label{color:var(--label-2)}
+/* Phase 25 (Spec § 16): Impressum – Anschrift auswählbar, E-Mail und Telefon als Link in der Grundfarbe */
+.imp-address .row-label{-webkit-user-select:text;user-select:text}
+.imp-value{color:var(--accent)}
 
 /* Switch */
 .switch{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:var(--fill-1);transition:background .25s}
@@ -3184,6 +3187,19 @@ Object.assign(T.it, {
   supReminderClose:'Nascondi'
 });
 Object.keys(T).forEach(l => { delete T[l].supportSoon; delete T[l].supportSoonBody; });   // die Karte „bald möglich“ entfällt
+/* Phase 25 (Spec § 16, 01.12.2026): Impressum nach § 5 DDG. Nur die Bezeichnung (Zeile unter Einstellungen › Über und Titel
+   der Seite) gibt es in 16 Sprachen; die Angaben selbst stehen in jeder Sprache auf Deutsch (`IMPRINT`). Deutsch entschieden
+   am 01.12.2026, die übrigen 15 Sprachen als Entwurf; die zwölf ab Französisch kommen als „Needs Review“ in den Katalog. */
+[['de','Impressum'], ['tr','Künye'], ['en','Legal Notice'], ['es','Aviso legal'], ['fr','Mentions légales'], ['nl','Colofon'],
+ ['bs','Impresum'], ['sq','Impresum'], ['ar','إشعار قانوني'], ['ur','قانونی معلومات'], ['id','Informasi Hukum'], ['ms','Notis Undang-Undang'],
+ ['bn','আইনি বিজ্ঞপ্তি'], ['fa','اطلاعات حقوقی'], ['ru','Выходные данные'], ['it','Note legali']
+].forEach(([l, a]) => Object.assign(T[l], {imprint:a}));
+/* Die Angaben des Impressums (Spec § 16): Name und E-Mail wie in docs/DATENSCHUTZ.md, Anschrift und Telefon vom Inhaber
+   (01.12.2026); eine USt-IdNr. oder W-IdNr. gibt es nicht. Nicht übersetzt; dieselben Angaben in der App und in docs/IMPRESSUM.md. */
+const IMPRINT = {
+  basis:'Angaben gemäß § 5 DDG', name:'Mehmet Zahit Yilmaz', street:'Hauptstraße 4', city:'77855 Achern', country:'Deutschland',
+  contact:'Kontakt', emailLabel:'E-Mail', email:'vaqt@m-yilmaz.com', phoneLabel:'Telefon', phone:'+49 170 5913978'
+};
 const SURAH = {2:{de:'Al-Baqara', tr:'Bakara', en:'Al-Baqarah', es:'Al-Baqara'}, 13:{de:'Ar-Raʿd', tr:'Ra‘d', en:'Ar-Ra‘d', es:'Ar-Ra‘d'},
                20:{de:'Tā-Hā', tr:'Tâhâ', en:'Ta-Ha', es:'Ta-Ha'}, 94:{de:'Asch-Scharh', tr:'İnşirâh', en:'Ash-Sharh', es:'Ash-Sharh'}};
 const VERSES = [
@@ -3262,7 +3278,7 @@ const LA_STYLES = ['full', 'arc', 'mono'];
 const LA_KEY = {full:'laFull', arc:'laArc', mono:'laMono'};
 const PAGE_TITLE = {settings:'settings', method:'methodTitle', asr:'asr', hl:'highLat', adjust:'adjustments', perPrayer:'perPrayer',
                     reminder:'reminder', live:'liveAct', sound:'sound', appearance:'appearance', language:'language', privacy:'privacy',
-                    support:'supportTitle', alarm:'alarmRow', style:'style', madhab:'madhab'};
+                    support:'supportTitle', alarm:'alarmRow', style:'style', madhab:'madhab', imprint:'imprint'};
 
 /* =====================================================================
    3) STATE – single source of truth (maps 1:1 to an @Observable model)
@@ -4028,6 +4044,7 @@ const PAGES = {
     + group(
         `<button class="row" data-act="link-source" data-fkey="lnk-source"><span class="row-label">${t('source')}${sub(t('sourceSub'))}</span>${ic('arrowUpRight',16,'chev')}</button>`
       + rowNav({label:t('privacy'), value:t('privacyValue'), v:'privacy'})
+      + rowNav({label:t('imprint'), v:'imprint'})   // Phase 25 (Spec § 16): zwei Schritte von jedem Tab, ⚙︎ und diese Zeile
       + rowValue(t('version'), '1.0 (1)'),
         {header:t('secAbout'), footer:t('disclaimer')})
     + `<p class="tagline">${appIconImg(34, 'ai-tag')}${t('tagline')}</p>`;   // Änderung 1 auch hier: dasselbe App-Symbol
@@ -4185,6 +4202,17 @@ const PAGES = {
   },
   privacy(){
     return `<div class="prose"><div class="onb-badge">${ic('shield',48)}</div><h2>${t('privacyBody1')}</h2><p>${t('privacyBody2')}</p><p>${t('privacyBody3')}</p></div>`;
+  },
+  /* Phase 25 (Spec § 16): Impressum – in jeder Sprache auf Deutsch (lang="de"), nur der Titel ist übersetzt. Name und Anschrift
+     in einer Zeile; E-Mail und Telefon öffnen Mail und Telefon. Von rechts nach links spiegelt die Seite wie die übrigen, jede
+     Zeile der Anschrift, E-Mail und Telefon behalten aber ihre Reihenfolge (bdi; sonst stünde dort „Achern 77855“). */
+  imprint(){
+    const I = IMPRINT, ltr = s => `<bdi dir="ltr">${s}</bdi>`;
+    const link = (act, label, value) => `<button class="row" data-act="${act}" data-fkey="${act}"><span class="row-label">${label}</span><span class="row-value imp-value">${ltr(value)}</span></button>`;
+    return `<div lang="de">`
+      + group(`<div class="row imp-address"><span class="row-label">${[I.name, I.street, I.city, I.country].map(ltr).join('<br>')}</span></div>`, {header:I.basis})
+      + group(link('imp-mail', I.emailLabel, I.email) + link('imp-phone', I.phoneLabel, I.phone), {header:I.contact})
+      + `</div>`;
   }
 };
 function settingsPage(id, i, isTop){
@@ -4668,7 +4696,10 @@ function renderPanel(){
   const swatch = (k, c) => `<button class="swatch" style="background:${c}" data-act="pn-set" data-k="accent" data-v="${k}" aria-pressed="${S.accent === k}" aria-label="Accent ${k}" data-fkey="pn-acc-${k}"></button>`;
   const jump = (v, l) => `<button class="pn-btn" data-act="jump" data-v="${v}" data-fkey="pn-j-${v}">${l}</button>`;
   document.getElementById('panel').innerHTML = `
-    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.16 (Phase 24: Unterstützen mit Zahlung)</div>
+    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.17 (Phase 25: Impressum)</div>
+    <section class="pn-sec pn-chg" lang="de"><h3>Phase 25: Impressum (01.12.2026)</h3><p class="pn-chg-lead">Spec v0.17 § 16. Impressum nach § 5 DDG, nötig ab 1.0 mit den Käufen. Eine Zeile unter Einstellungen › Über, dahinter die Angaben auf Deutsch, in jeder Sprache; übersetzt ist nur der Titel. E-Mail und Telefon öffnen Mail und Telefon. Zum Ansehen antippen.</p>
+      <ol class="pn-chg-list">${[['row','Einstellungen: Zeile „Impressum“ unter „Über“'],['page','Seite „Impressum“']]
+        .map(([v, l]) => `<li><button class="pn-btn" data-act="imp" data-v="${v}" data-fkey="pn-imp-${v}">${l}</button></li>`).join('')}</ol></section>
     <section class="pn-sec pn-chg" lang="de"><h3>Phase 24: Unterstützen mit Zahlung (01.12.2026)</h3><p class="pn-chg-lead">Spec v0.16 § 15. Abgenommen am 01.12.2026 („Passt so“, goldenes Icon: Entwurf A). Einmalig in 49 Stufen ab 0,99 € (Start 2,99 €), monatlich 1,99 €. Für das Abo: Abzeichen, goldenes Herz, goldenes App-Icon. Ohne Abo alle 10 Tage die Erinnerung. Zum Ansehen antippen; auf der Seite lassen sich Minus, Plus (auch halten) und die Preis-Knöpfe bedienen.</p>
       <ol class="pn-chg-list">${[['ready','Seite „Unterstützen“ von oben'],['amounts','Betrag wählen und monatlich'],['low','Kleinster Betrag, Minus endet'],['top','Höchster Betrag, Plus endet'],
         ['buying','Kauf läuft, iOS fragt nach'],['thanks','Dank nach dem Kauf'],['buying-sub','Monatlich: iOS fragt nach'],['sub-thanks','Dank nach dem Abo: „Goldenes Icon verwenden“'],
@@ -5016,6 +5047,14 @@ const ACT = {
     const fr = document.querySelector(`[data-cw="${v === 'w-k' ? 'w-now' : v}"]`);
     if (fr) fr.scrollIntoView({block:'center'}); else window.scrollTo(0, 0);
   },
+  /* Phase 25: Sprünge aus dem Panel zum Impressum */
+  imp(el){
+    const v = el.dataset.v; stopAdhan(); S.view = 'app'; S.sheet = null; S.alert = null; S.busy = false; S.walk = null; S.dayOff = 0;
+    S.onboarded = true; S.section = 'prayers'; S.tab = 'today';
+    if (v === 'row'){ S.stack.settings = ['settings']; S.scrollPos['pg-settings'] = 9999; }
+    else { S.stack.settings = ['settings', 'imprint']; S.scrollPos['pg-imprint'] = 0; }
+    render();
+  },
   stil(el){
     const v = el.dataset.v, tt = todayTimes(); stopAdhan(); S.view = 'app'; S.sheet = null; S.alert = null; S.busy = false; S.walk = null; S.dayOff = 0;
     S.onboarded = true; S.stack.settings = []; S.section = 'prayers'; S.tab = 'today'; S.kerahat = true; S.palOpen = null;
@@ -5115,6 +5154,9 @@ const ACT = {
     else stopAdhan();
     renderStage(); },
   'link-source'(){ toast(t('linkToast'), 'arrowUpRight'); },
+  /* Phase 25: Impressum – die App öffnet Mail bzw. fragt, ob sie anrufen soll (iOS); der Prototyp nennt nur den Link */
+  'imp-mail'(){ toast('mailto:' + IMPRINT.email, 'arrowUpRight'); },
+  'imp-phone'(){ toast('tel:' + IMPRINT.phone.replace(/\s/g, ''), 'arrowUpRight'); },
   'ios-settings'(){ toast(t('settingsToast'), 'gear'); },
   'goto-hl'(){ S.section = 'prayers'; S.stack.settings = ['settings','hl']; render(); }
 };
