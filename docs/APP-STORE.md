@@ -66,6 +66,17 @@ Entschieden am 24.11., 27.11. und 01.12.2026 (Plan „Phase 24“). Die Käufe s
 Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers voluntary support: a one-time purchase in fixed amounts (consumables, minus and plus step through the tiers, starting at €2.99) and a monthly subscription of €1.99. The purchases unlock no features. As a thank-you, subscribers get a "Supporter" badge, a golden heart in the top bar of the Prayers tab and an optional golden app icon (Settings › Style). Without a subscription, a small banner on the Times page reminds people every 10 days that they can support the app; it can be closed and never appears while a subscription is active. Restore Purchases and the subscription terms with links to the Terms of Use (Apple's standard EULA) and the Privacy Policy are on the same page.
 ```
 
+## Impressum und Support-URL (Phase 25, Spec § 16)
+
+Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
+
+- **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Erreichbar ist sie erst, wenn die Datei auf `main` gepusht ist; das geschieht mit Phase 25 nach der Abnahme („Erst mit Phase 25“, 01.12.2026).
+- **Beschreibung:** als letzte Zeile die Adresse des Impressums.
+  - Deutsch: `Impressum: https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
+  - Englisch: `Legal notice (Impressum): https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
+- **Händlerangaben** nach dem Digital Services Act (Status „Händler“): dieselbe Anschrift, Telefonnummer und E-Mail wie im Impressum. Sie trägt der Inhaber selbst in App Store Connect ein; Apple prüft Telefon und E-Mail mit Codes.
+- **Ändert sich eine Angabe,** ändern sich die App (`Imprint`), der Prototyp (`IMPRINT`), `docs/IMPRESSUM.md` und die Händlerangaben zusammen.
+
 ## Exportkontrolle
 
 `ITSAppUsesNonExemptEncryption = NO` steht seit dem 14.11.2026 in der Info.plist der App (`project.yml`). Die App verschlüsselt nicht selbst – keine Kryptografie im Code, auch nicht in Adhan Swift – und geht nur über MapKit ins Netz, mit dem HTTPS des Systems. Damit fragt App Store Connect beim Upload nicht mehr nach der Exportkontrolle.

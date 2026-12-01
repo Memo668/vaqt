@@ -1,0 +1,25 @@
+# Phase 25 (Spec § 16): Impressum – zwei Schritte von den Einstellungen, die Seite, Arabisch, Prüfung der Bedienungshilfen.
+#   iphone/72-settings-bottom: die Zeile „Impressum“ unter „Über“, ganz unten; antippen öffnet die Seite
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab settings
+wait 4
+drag 201 750 201 150
+drag 201 750 201 150
+drag 201 750 201 150
+wait 2
+shot {OUT}/settings-72.png
+dump {OUT}/settings-72-tree.txt
+taplabel Impressum
+wait 2
+alive 2
+shot {OUT}/imprint-from-settings.png
+# iphone/89-settings-imprint: Baum der Bedienungshilfen (Links, Rahmen) und die Prüfung von Xcode
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab imprint
+wait 4
+shot {OUT}/imprint-89.png
+dump {OUT}/imprint-89-tree.txt
+audit {OUT}/imprint-89-audit.txt
+# Arabisch: die Seite gespiegelt, jede Zeile der Anschrift, E-Mail und Telefon in ihrer Reihenfolge
+launch -AppleLanguages (ar) -AppleLocale ar -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab imprint
+wait 4
+shot {OUT}/imprint-89-ar.png
+dump {OUT}/imprint-89-ar-tree.txt

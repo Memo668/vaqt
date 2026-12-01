@@ -1,5 +1,17 @@
 # Schlussabgleich der Referenzbilder
 
+## Phase 25 (01.12.2026, Impressum, Spec v0.17 § 16)
+
+Neu aus dem Prototyp: `iphone/89-settings-imprint` (hell und dunkel); wegen der neuen Zeile unter „Über“ neu `72-settings-bottom` und `72-settings-bottom-supporter` (je hell und dunkel). Die übrigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen: 124 von 175 gleich, die übrigen nur mit dem Rauschen der Aufnahme. Die App im Simulator (iPhone 18 Pro, iOS 27.2) mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25`.
+
+| Bild | Befehl | Ergebnis |
+|---|---|---|
+| `iphone/89-settings-imprint` | `-debugTab imprint` (`WAIT=20 scripts/compare-settings 89`) | stimmt – Köpfe, Name und Anschrift in vier Zeilen, E-Mail und Telefon in der Grundfarbe; Gruppen 17 pt tiefer wie auf allen Unterseiten (Leiste des Systems), sonst auf 1–2 pt; die Trennlinie endet wie in allen Listen der App 16 pt vor dem Rand |
+| `iphone/89-settings-imprint-dark` | dasselbe, `simctl ui appearance dark` | stimmt – Flächen und Grundfarbe dunkel wie im Bild |
+| `iphone/72-settings-bottom` | UI-Skript `phase-25-imprint.txt` | stimmt – „Impressum“ unter „Datenschutz“, ohne Wert; dazwischen „Lizenzen“, das es nur in der App gibt (seit Phase 13); Antippen öffnet die Seite |
+| Arabisch | UI-Skript, `-AppleLanguages (ar)` | stimmt – gespiegelt, „77855 Achern“, E-Mail und Telefon in ihrer Reihenfolge; Titel „إشعار قانوني“ |
+| Große Schrift | `simctl ui content_size` AX1, AX3, AX5 | stimmt mit Spec § 16.2 – Titel und Wert untereinander, die Adresse in einer Zeile (bei AX5 auf rund 70 % verkleinert); vorher brach sie bei AX1 als „vaqt@m-yil- / maz.com“ um |
+
 ## Phase 24 (01.12.2026, Unterstützen mit Zahlung, Spec v0.16 § 15)
 
 Neu aus dem Prototyp: `iphone/28`, `29`, `72-settings-bottom-supporter`, `83-settings-support-*`, `87-settings-style-supporter`; wegen „kostenlos“ neu `01`, `06`, `72`, `83` (je hell und dunkel). Die App im Simulator (iPhone 18 Pro, iOS 27.2) mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25` und `-debugSupport` aufgenommen und mit `scripts/side-by-side.swift` neben die Referenz gelegt; die Zustände mit Tipp über das UI-Hilfsprojekt. Ein eigenes `make compare-*` für Phase 24 gibt es nicht.

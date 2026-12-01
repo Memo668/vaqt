@@ -4,14 +4,14 @@ Kostenlose Gebetszeiten-App: werbefrei, ohne Tracking, ohne Konto; wer mag, unte
 
 ## Quellen der Wahrheit
 
-1. `design/prayer-times-design-spec.md` – Design Spec v0.16: Tokens, Komponenten, Verhalten, Zustände, iPhone Duo (§ 8), offene Fragen (§ 6), Varianten (§ 7), Änderungen vor der Beta (§ 9), nach der ersten Beta (§ 10), vor der Golden Beta (§ 11, mit dem Nachtrag § 11.3–11.7: Klang, Stil, Rechtsschule, Onboarding) CarPlay und StandBy (§ 12, Phase 19), das App-Icon (§ 13, Phase 20; seit v0.14 mit eigenen Symbolen statt SF Symbols) die Apple Watch (§ 14, Phase 21) und das Unterstützen mit Zahlung (§ 15, Phase 24: Seite „Unterstützen“, Abzeichen, goldenes Herz und Icon, Erinnerung).
+1. `design/prayer-times-design-spec.md` – Design Spec v0.17: Tokens, Komponenten, Verhalten, Zustände, iPhone Duo (§ 8), offene Fragen (§ 6), Varianten (§ 7), Änderungen vor der Beta (§ 9), nach der ersten Beta (§ 10), vor der Golden Beta (§ 11, mit dem Nachtrag § 11.3–11.7: Klang, Stil, Rechtsschule, Onboarding) CarPlay und StandBy (§ 12, Phase 19), das App-Icon (§ 13, Phase 20; seit v0.14 mit eigenen Symbolen statt SF Symbols) die Apple Watch (§ 14, Phase 21), das Unterstützen mit Zahlung (§ 15, Phase 24: Seite „Unterstützen“, Abzeichen, goldenes Herz und Icon, Erinnerung) und das Impressum (§ 16, Phase 25: Zeile unter „Über“, Seite auf Deutsch in jeder Sprache, `docs/IMPRESSUM.md`).
 2. `design/screenshots/` – Referenzbilder je Bildschirm und Zustand. Übersicht: `design/screenshots/INDEX.md`. Seit Spec v0.8 nimmt `scripts/capture-prototype` sie aus dem Prototyp auf.
 3. `design/prayer-times-prototype.html` – Quelltext des Prototyps (~2 400 Zeilen, nicht komplett einlesen, gezielt suchen):
    - Tokens: `:root`-CSS am Anfang (Farben hell/dunkel, Abstände, Radien, Schriftgrößen)
    - alle Texte, 16 Sprachen (Spec § 9.10): JS-Objekt `T`
    - Logik: `todayTimes()`, `phase()`, `phaseKey()`, `kerahatWins()`, `activeKerahat()`, `guideState()`, `dayProgress()`, `ARCS` + `arcHTML()`, `qadaPage()`
-   - Daten: `METHODS`, `RAKAH`, `GUIDE_STEPS`, `FORMULA`, `VERSES`, `KERAHAT_MIN`, `KERAHAT_MIN_BY` und `MADHABS` (Verbotszeiten je Rechtsschule), `ACCENTS` (24 Grundfarben), `LA_STYLES` (Stile der Live-Aktivität)
-   - Seiten: `homePage()`, `prayerRow()`, `topBarHTML()`, `qiblaPage()`, `guidePage()`, `versesPage()`, `qadaPage()`, `PAGES` (Einstellungen, darin `style()` und `madhab()`), `laBanner()`/`diExpanded()` (Live-Aktivität, Stil über `laAttr()` und die Variablen `--la-*` im Block „Stil“), `cwCarPlayHTML()` (Ansicht „CarPlay“ seit Phase 19: `laSmall()`, `cpwNext()`, `cpwArc()`, `ARCS.cpw`/`lasm`, `LAS`), `cwWatchHTML()` (Ansicht „Apple Watch“ seit Phase 21: `wNowHTML()`, `wListHTML()`, `wQiblaHTML()`, `wDialSVG()`, `wEmptyHTML()`, `ARCS.wapp`)
+   - Daten: `METHODS`, `RAKAH`, `GUIDE_STEPS`, `FORMULA`, `VERSES`, `KERAHAT_MIN`, `KERAHAT_MIN_BY` und `MADHABS` (Verbotszeiten je Rechtsschule), `ACCENTS` (24 Grundfarben), `LA_STYLES` (Stile der Live-Aktivität), `IMPRINT` (Angaben des Impressums, nicht übersetzt)
+   - Seiten: `homePage()`, `prayerRow()`, `topBarHTML()`, `qiblaPage()`, `guidePage()`, `versesPage()`, `qadaPage()`, `PAGES` (Einstellungen, darin `style()`, `madhab()` und `imprint()`), `laBanner()`/`diExpanded()` (Live-Aktivität, Stil über `laAttr()` und die Variablen `--la-*` im Block „Stil“), `cwCarPlayHTML()` (Ansicht „CarPlay“ seit Phase 19: `laSmall()`, `cpwNext()`, `cpwArc()`, `ARCS.cpw`/`lasm`, `LAS`), `cwWatchHTML()` (Ansicht „Apple Watch“ seit Phase 21: `wNowHTML()`, `wListHTML()`, `wQiblaHTML()`, `wDialSVG()`, `wEmptyHTML()`, `ARCS.wapp`)
 
 Werte und Formeln von dort übernehmen, nicht schätzen. Bei Widerspruch gilt: Spec > Screenshot > HTML. Ist etwas unklar, frag nach oder trag es in `docs/OPEN-QUESTIONS.md` ein – nicht raten.
 
@@ -48,7 +48,7 @@ Nur in DEBUG: Startargumente, mit denen sich jeder Referenz-Screenshot nachstell
 -debugHighLatitude            # Berlin, 21. Juni
 -debugLocationDenied  -debugOffline
 -debugTab today|qibla|guide|verses|qada|settings
-          method|asr|madhab|hl|adjust|perPrayer|reminder|live|alarm|sound|appearance|style|language|privacy|licenses|support|adhan|city|kerahat   # Seiten der Einstellungen (PAGES; licenses nur in der App), adhan = Adhan-Sheet, city = Stadt-Sheet, kerahat = Blatt „Was sind Verbotszeiten?“
+          method|asr|madhab|hl|adjust|perPrayer|reminder|live|alarm|sound|appearance|style|language|privacy|imprint|licenses|support|adhan|city|kerahat   # Seiten der Einstellungen (PAGES; licenses nur in der App, imprint = Impressum seit Phase 25), adhan = Adhan-Sheet, city = Stadt-Sheet, kerahat = Blatt „Was sind Verbotszeiten?“
 -debugOnboarding 1|2|3|4|5    # Onboarding ab diesem Schritt, auch wenn es schon durchlaufen ist (3 = Rechtsschule, seit dem Nachtrag zu Phase 18)
 -debugMadhab hanafi|maliki|shafii|hanbali   # Rechtsschule für die Verbotszeiten (Spec § 11.6)
 -debugAccent teal|green|…|sand   # Grundfarbe, Kennungen wie ACCENTS im Prototyp (Spec § 11.7)

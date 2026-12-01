@@ -2,7 +2,7 @@
 
 Hier steht, was für die erste Beta und vor dem App Store noch fehlt, was eine Entscheidung braucht und was entschieden ist. Darunter steht je Phase, was die App annimmt und wo sie von den Referenzbildern abweicht. Die offenen Designfragen der Spec selbst stehen in `design/prayer-times-design-spec.md` § 6.
 
-Stand: 01.12.2026, abends: Phase 24 (Unterstützen mit Zahlung, Spec v0.16 § 15) ist gebaut auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`) und am selben Abend abgenommen („Abnehmen“, nach „Erst ansehen“ im Simulator); auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht, zusammen mit Phase 21 (Annahmen unten); dazu sind die Rechte der Vers-Übersetzungen nachgetragen. Davor am selben Tag: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen, per Fast-Forward in `main` gebracht und mit Phase 24 gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
+Stand: 01.12.2026, spät abends: Phase 25 (Impressum nach § 5 DDG, Spec v0.17 § 16) ist gebaut auf `claude/intelligent-mcnulty-440f78` (ab `main` = `fc37785`) und wartet auf die Abnahme; nichts gepusht, `docs/IMPRESSUM.md` geht mit der Phase nach `main` (Entscheidungen unter „Impressum“, Annahmen unten). Davor am selben Abend: Phase 24 (Unterstützen mit Zahlung, Spec v0.16 § 15) ist gebaut auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`) und am selben Abend abgenommen („Abnehmen“, nach „Erst ansehen“ im Simulator); auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht, zusammen mit Phase 21 (Annahmen unten); dazu sind die Rechte der Vers-Übersetzungen nachgetragen. Davor am selben Tag: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen, per Fast-Forward in `main` gebracht und mit Phase 24 gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
 
 ## Für die erste Beta
 
@@ -71,6 +71,19 @@ Nach den Vorschlägen vom 24.11.2026 (Prototyp https://claude.ai/artifact/QM1rUz
 | Erinnerung | „Banner in der App (Empfohlen)“; „Mit laufendem Abo nie. Das erste Mal 10 Tage nach dem ersten Start. Nach einer einmaligen Unterstützung 180 Tage Ruhe, danach wieder alle 10 Tage.“ (01.12.2026) | `SupportReminder` (PrayerCore) |
 | Nutzungsbedingungen | „Apples Standard-EULA (Empfohlen)“ (01.12.2026) | Link unter „Monatlich unterstützen“ |
 | Produkte anlegen | „Skript mit API-Schlüssel (Empfohlen)“ (01.12.2026) | Schlüssel und `.p8` legt der Nutzer an, außerhalb des Repos; das Skript legt erst nach seinem Go an |
+
+## Impressum, entschieden am 01.12.2026
+
+Mit den Käufen ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG. Recherche am 01.12.2026 in der Hauptsitzung (`docs/vorschlaege/2026-12-01/impressum.md`, nicht im Repo; keine Rechtsberatung): Ein Postfach reicht nicht, gebraucht werden Name, ladungsfähige Anschrift, E-Mail und ein zweiter schneller Kontaktweg; das Impressum gehört in die App (höchstens zwei Schritte) und auf die Store-Seite. Beschreibung in Spec § 16, Bau in Phase 25.
+
+| Frage | Antwort des Nutzers | Umsetzung |
+|---|---|---|
+| Anschrift | die Wohnanschrift, weil ein Postfach nicht reicht (Hauptsitzung); „Hauptstraße 4, 77855 Achern“ (Phase 25) | Impressum in der App, im Prototyp und in `docs/IMPRESSUM.md`; dieselbe Anschrift für Apples Händlerangaben, die der Nutzer selbst einträgt |
+| Telefon | eine eigene Nummer für Vaqt (Hauptsitzung); „+49 170 5913978“ (Phase 25) | zweiter Kontaktweg neben der E-Mail; dieselbe Nummer bei Apple |
+| USt-IdNr. oder W-IdNr. | „Keine von beiden“ | keine Zeile; gibt es später eine, kommt sie an alle Stellen |
+| Datenschutzerklärung mit Anschrift (Art. 13 DSGVO)? | „Nein, wie bisher“ | `docs/DATENSCHUTZ.md` und `docs/PRIVACY.md` nennen weiter nur Name und E-Mail |
+| Umsetzung | eigene kleine Phase 25: erst Prototyp und Spec, gebaut nach dem Go, alles vor dem Release (Hauptsitzung); Go mit „Go, so bauen (Empfohlen)“ | Spec v0.17 § 16 |
+| `docs/IMPRESSUM.md` vorab allein online? | „Erst mit Phase 25“ | geht nach der Abnahme zusammen mit der App nach `main` |
 
 ## Änderungen vor der Golden Beta, entschieden am 24.11.2026
 
@@ -274,7 +287,8 @@ Offen bzw. Annahmen:
 
 - **Produkte anlegen:** mit dem Skript für App Store Connect, erst nach dem Go des Nutzers; die 13 hohen Stufen (ab 1 499,99 €) erst nach Apples Freigabe hoher Preispunkte (Antrag stellt der Nutzer). Danach die Anzeigenamen in allen Sprachen, die Bildschirmfotos und den Hinweis für die Prüfung eintragen (`docs/APP-STORE.md`).
 - **Länder der Käufe:** Laut Anhang B zum Vertrag (Stand 18.11.2026) führt Apple die Umsatzsteuer der Kunden nicht in allen Ländern selbst ab, darunter Pakistan, Jordanien, Kuwait, Katar, Algerien, Tunesien, Irak und Libanon; für Brasilien gilt laut Anhang C dasselbe. Zu entscheiden: Käufe überall anbieten oder nur in den Ländern aus Anhang B (die App selbst bleibt überall). Die Frage gehört zum Steuerberater, zusammen mit der Umsatzsteuer auf die Auszahlungen aus Irland (Anhang C, Abschnitt 16).
-- **Händlerstatus nach dem Digital Services Act:** in App Store Connect festlegen (der Nutzer entscheidet; als Händler erscheinen Adresse und Kontakt im EU-App-Store).
+- **Händlerstatus nach dem Digital Services Act:** in App Store Connect festlegen (der Nutzer entscheidet; als Händler erscheinen Adresse und Kontakt im EU-App-Store). Seit dem 01.12.2026: als Händler, mit derselben Anschrift und Telefonnummer wie im Impressum (unten); eintragen tut der Nutzer selbst.
+- **Impressum** (Phase 25, Spec § 16): in der App unter Einstellungen › Über › Impressum, im Netz `docs/IMPRESSUM.md`. Noch zu tun: die Seite mit Phase 25 nach `main` pushen, dann in App Store Connect die Support-URL und die Zeile „Impressum: …“ in der Beschreibung eintragen (`docs/APP-STORE.md`, „Impressum und Support-URL“).
 - **Steuerformulare:** W-8BEN und Steuerangaben in App Store Connect füllt der Nutzer selbst aus.
 - **Am Gerät in der Sandbox:** Kauf, Abbruch, „Kaufen mit Erlaubnis der Eltern“, Abo abschließen, kündigen und auslaufen lassen, Käufe wiederherstellen, das goldene Icon und sein Rückfall nach dem Ende des Abos – sobald der Vertrag aktiv ist und die Produkte angelegt sind.
 - **Texte im App Store und in TestFlight:** „kostenlos“ statt „gemeinnützig“, Links zur EULA und zur Datenschutzerklärung (`docs/APP-STORE.md`).
@@ -634,6 +648,34 @@ Die Berliner Mock-Zeiten passen eher zum 6./7. November. Die übrigen vier Städ
 | Ausrichtung | „Ja, so lassen“ | nur Hochformat. Phase 10: Die Info.plist bleibt so; auf dem inneren Display des iPhone Duo zeigt iOS die App trotzdem quer und hoch (siehe „Annahmen in Phase 10“). |
 | Nachholen | „Ja, so lassen“ | Die App startet leer: kein Zeitraum, nichts offen, 5 Gebete pro Tag, ohne Witr. `iphone/60` und `61` zeigen die Beispielzahlen des Prototyps; die gibt es nur in DEBUG (`QadaLedger.prototypeSample`). Annahme für Phase 6: Mit `-debugFixtureTimes` zeigt die Seite sie. |
 | JAKIM und Kemenag | „Ja, so lassen“ | reine Winkel 20°/18°. Vor der Veröffentlichung gegen offizielle Tabellen zu prüfen, siehe oben. |
+
+## Annahmen in Phase 25
+
+Gebaut am 01.12.2026 auf `claude/intelligent-mcnulty-440f78` (ab `main` = `fc37785`), Spec v0.17 § 16. Abgleich im Simulator (iPhone 18 Pro, iOS 27.2) in `docs/REFERENCE-CHECK.md`.
+
+### Was mit den Referenzbildern übereinstimmt
+- **Seite „Impressum“** (`iphone/89-settings-imprint`, hell und dunkel): Köpfe „Angaben gemäß § 5 DDG“ und „Kontakt“, Name und Anschrift in vier Zeilen, „E-Mail“ und „Telefon“ mit dem Wert in der Grundfarbe; die Gruppen liegen wie auf den übrigen Unterseiten 17 pt tiefer (Leiste des Systems), sonst auf 1–2 pt.
+- **Einstellungen unten** (`72-settings-bottom`): die Zeile „Impressum“ unter „Datenschutz“; Antippen öffnet die Seite (UI-Skript `phase-25-imprint.txt`). Von jedem Tab sind es damit zwei Schritte.
+- **Arabisch:** Die Seite spiegelt sich; „77855 Achern“, E-Mail und Telefon behalten ihre Reihenfolge.
+
+### Was abweicht und bleibt
+- **Lizenzen:** Zwischen „Impressum“ und „Version“ steht in der App „Lizenzen“, die es seit Phase 13 nur in der App gibt.
+- **Trennlinie** zwischen E-Mail und Telefon: Sie endet wie in allen Listen der App 16 pt vor dem rechten Rand; im Prototyp reicht sie bis an den Rand.
+- **Schrift:** SF Pro gegen die Schrift der Referenzbilder, wie in allen Phasen.
+
+### Annahmen in der Umsetzung
+- **Deutsch in jeder Sprache:** auch die Köpfe und „E-Mail“, „Telefon“; übersetzt ist nur der Titel `imprint`, wie bei den Lizenztexten auf Englisch. Für VoiceOver sind die Texte als Deutsch markiert (`AttributedString.languageIdentifier`).
+- **Der Titel in 15 Sprachen** ist ein Entwurf (TR „Künye“, EN „Legal Notice“, ES „Aviso legal“, FR „Mentions légales“, RU „Выходные данные“ …); die zwölf ab FR stehen als „Needs Review“ im Katalog.
+- **Von rechts nach links** isoliert die App jede Zeile der Anschrift (U+2066 … U+2069), sonst stünde dort „Achern 77855“. Das tut sie nur dann, damit eine kopierte Anschrift sonst keine unsichtbaren Zeichen enthält; E-Mail und Telefon sind immer isoliert.
+- **Große Schrift:** Ab den AX-Größen stehen Titel und Wert der beiden Kontaktzeilen untereinander und der Wert bleibt in einer Zeile. Ohne das brach iOS bei AX1 die Adresse als „vaqt@m-yil- / maz.com“ um, mit einem Trennstrich, der wie ein Teil der Adresse aussieht. Bei AX5 wird die Adresse auf rund 70 % verkleinert und ist dann noch größer als bei AX1; Spec § 16.2 und der Prototyp („Große Schrift“) sind nachgezogen.
+- **Prüfung der Bedienungshilfen:** Xcode meldet für „Telefon“ und die Nummer „Dynamic Type font sizes are partially unsupported“; beide wachsen mit der Schrift (Aufnahmen bei AX1, AX3 und AX5). Als Hinweis gewertet wie die Meldungen dieser Art seit Phase 11.
+- **Telefon** als `tel:+491705913978`: iOS fragt vor dem Anruf. **E-Mail** öffnet Mail.
+- **`docs/IMPRESSUM.md`** hat unter den Angaben einen kurzen Absatz „Legal notice“ auf Englisch für die englische Store-Seite und Links zur Datenschutzerklärung; die Telefonnummer steht dort als Text.
+- **Kaltstart im Simulator:** Unter hoher Last des Macs (Lastmittel über 100 durch andere Sitzungen) brauchte die App 8–17 s bis zum ersten Bild, mit „Datenschutz“ ebenso; Aufnahmen deshalb mit `WAIT=20`.
+
+### Was sich im Simulator nicht prüfen lässt
+- Antippen von E-Mail und Telefon: Der Simulator hat weder Mail noch Telefon. Am Gerät: Mail öffnet sich mit der Adresse, beim Telefon fragt iOS, ob es anrufen soll.
+- VoiceOver mit deutscher Stimme, wenn die App in einer anderen Sprache läuft.
 
 ## Annahmen in Phase 24
 
