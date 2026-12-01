@@ -56,15 +56,19 @@ public struct AppStyle: Hashable, Codable, Sendable {
     public var liveActivity: LiveActivityStyle
     /// „Invertiert“: heller Grund, dunkle Schrift – für helle Hintergrundbilder.
     public var isInverted: Bool
+    /// „Goldenes App-Icon“ (Phase 24, Spec § 15.3): das Icon der Unterstützer statt dem der Grundfarbe, auch im
+    /// Zeichen `AppMark`. Nur solange das Abo läuft; endet es, schaltet die App es aus.
+    public var supporterIcon: Bool
 
     public init(
         accent: AccentColorID = .standard, tintsAppIcon: Bool = true, liveActivity: LiveActivityStyle = .full,
-        isInverted: Bool = false
+        isInverted: Bool = false, supporterIcon: Bool = false
     ) {
         self.accent = accent
         self.tintsAppIcon = tintsAppIcon
         self.liveActivity = liveActivity
         self.isInverted = isInverted
+        self.supporterIcon = supporterIcon
     }
 
     /// Petrol, Icon in der Grundfarbe, farbig, nicht invertiert.
@@ -75,14 +79,31 @@ public struct AppStyle: Hashable, Codable, Sendable {
         tintsAppIcon ? accent : .standard
     }
 
-    /// Der Name für `setAlternateIconName`: `nil` ist das Haupt-Icon in Petrol, sonst `AppIcon-<id>`.
-    public var alternateIconName: String? {
-        AppIconName.alternate(for: appIconAccent)
+    /// Welches Icon gilt: das der Grundfarbe oder das goldene der Unterstützer.
+    public var appIcon: AppIconArt {
+        supporterIcon ? .supporter : .accent(appIconAccent)
     }
 
-    /// Ob etwas vom Standard abweicht; dann gibt es „Standard wiederherstellen“.
+    /// Der Name für `setAlternateIconName`: `nil` ist das Haupt-Icon in Petrol, sonst `AppIcon-<id>` bzw.
+    /// `AppIcon-supporter`.
+    public var alternateIconName: String? {
+        switch appIcon {
+        case .accent(let accent): AppIconName.alternate(for: accent)
+        case .supporter: AppIconName.supporter
+        }
+    }
+
+    /// Ob etwas vom Standard abweicht; dann gibt es „Standard wiederherstellen“. Das goldene Icon zählt nicht mit:
+    /// Es ist ein Dank für das Abo, kein Teil des Stils (Spec § 15.3).
     public var isStandard: Bool {
-        self == .standard
+        var style = self
+        style.supporterIcon = false
+        return style == .standard
+    }
+
+    /// „Standard wiederherstellen“: alles auf den Standard, das goldene Icon bleibt, wie es ist.
+    public var restored: AppStyle {
+        AppStyle(supporterIcon: supporterIcon)
     }
 
     /// Unbekannte Werte – etwa aus einer späteren Fassung – gelten als Standard, statt das Ganze zu verwerfen.
@@ -93,16 +114,25 @@ public struct AppStyle: Hashable, Codable, Sendable {
         tintsAppIcon = (try? container.decodeIfPresent(Bool.self, forKey: .tintsAppIcon)) ?? true
         liveActivity = (try? container.decodeIfPresent(LiveActivityStyle.self, forKey: .liveActivity)) ?? .full
         isInverted = (try? container.decodeIfPresent(Bool.self, forKey: .isInverted)) ?? false
+        // Gespeichert vor Phase 24: aus.
+        supporterIcon = (try? container.decodeIfPresent(Bool.self, forKey: .supporterIcon)) ?? false
     }
 
     private enum CodingKeys: String, CodingKey {
-        case accent, tintsAppIcon, liveActivity, isInverted
+        case accent, tintsAppIcon, liveActivity, isInverted, supporterIcon
     }
+}
+
+/// Welches App-Icon gilt (Spec § 13.2, § 15.3): das einer Grundfarbe oder das goldene der Unterstützer.
+public enum AppIconArt: Hashable, Sendable {
+    case accent(AccentColorID)
+    case supporter
 }
 
 /// Die Namen der App-Icons (Phase 20, Spec § 13.2). iOS kann ein Icon nicht umfärben; die App bringt je Grundfarbe
 /// ein fertiges Icon mit: das Haupt-Icon `AppIcon` in Petrol (`App/AppIcon.icon`) und 23 alternative Icons
-/// `AppIcon-<id>` (`App/AlternateIcons/`, eingetragen in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`).
+/// `AppIcon-<id>` (`App/AlternateIcons/`, eingetragen in `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`). Dazu seit
+/// Phase 24 das goldene `AppIcon-supporter` für die Unterstützer mit Abo (Spec § 15.3).
 public enum AppIconName {
     /// Das Haupt-Icon; App Store und TestFlight zeigen immer dieses.
     public static let primary = "AppIcon"
@@ -112,8 +142,11 @@ public enum AppIconName {
         accent == .standard ? nil : "\(primary)-\(accent.rawValue)"
     }
 
-    /// Alle alternativen Icons in der Reihenfolge der Grundfarben.
+    /// Das goldene Icon der Unterstützer (Phase 24, Spec § 15.3, Entwurf A „Goldfläche“).
+    public static let supporter = "\(primary)-supporter"
+
+    /// Alle alternativen Icons: die der Grundfarben in ihrer Reihenfolge, dann das goldene.
     public static var alternates: [String] {
-        AccentColorID.allCases.compactMap(alternate(for:))
+        AccentColorID.allCases.compactMap(alternate(for:)) + [supporter]
     }
 }

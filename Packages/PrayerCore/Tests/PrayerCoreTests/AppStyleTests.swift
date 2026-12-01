@@ -36,13 +36,14 @@ struct AppStyleTests {
         }
     }
 
-    @Test("23 alternative Icons, eines je Grundfarbe außer Petrol, mit eindeutigen Namen")
+    @Test("24 alternative Icons: eines je Grundfarbe außer Petrol und das goldene, mit eindeutigen Namen")
     func alternateIconNames() {
         #expect(AppIconName.primary == "AppIcon")
-        #expect(AppIconName.alternates.count == AccentColorID.allCases.count - 1)
+        #expect(AppIconName.alternates.count == AccentColorID.allCases.count)
         #expect(Set(AppIconName.alternates).count == AppIconName.alternates.count)
         #expect(AppIconName.alternates.first == "AppIcon-green")
-        #expect(AppIconName.alternates.last == "AppIcon-sand")
+        #expect(AppIconName.alternates.dropLast().last == "AppIcon-sand")
+        #expect(AppIconName.alternates.last == "AppIcon-supporter")
         #expect(!AppIconName.alternates.contains("AppIcon-teal"))
         #expect(AppIconName.alternates.allSatisfy { $0.hasPrefix(AppIconName.primary + "-") })
     }
@@ -72,6 +73,24 @@ struct AppStyleTests {
         #expect(try decode(#"{"accent":"ocean","tintsAppIcon":false}"#) == AppStyle(accent: .ocean, tintsAppIcon: false))
         let style = AppStyle(accent: .sand, liveActivity: .mono, isInverted: true)
         #expect(try JSONDecoder().decode(AppStyle.self, from: JSONEncoder().encode(style)) == style)
+        // Vor Phase 24 gespeichert, ohne das goldene Icon: aus.
+        #expect(try !decode(#"{"accent":"ocean"}"#).supporterIcon)
+        let golden = AppStyle(accent: .ocean, supporterIcon: true)
+        #expect(try JSONDecoder().decode(AppStyle.self, from: JSONEncoder().encode(golden)) == golden)
+    }
+
+    @Test("goldenes Icon (Phase 24): Vorrang vor der Grundfarbe, zählt nicht für „Standard wiederherstellen“")
+    func supporterIcon() {
+        #expect(!AppStyle.standard.supporterIcon)
+        #expect(AppStyle.standard.appIcon == .accent(.teal))
+        let golden = AppStyle(accent: .ocean, supporterIcon: true)
+        #expect(golden.appIcon == .supporter)
+        #expect(golden.alternateIconName == "AppIcon-supporter")
+        #expect(AppStyle(accent: .ocean, tintsAppIcon: false, supporterIcon: true).alternateIconName == "AppIcon-supporter")
+        #expect(AppStyle(supporterIcon: true).isStandard)
+        #expect(!AppStyle(accent: .ocean, supporterIcon: true).isStandard)
+        #expect(golden.restored == AppStyle(supporterIcon: true))
+        #expect(AppStyle(accent: .wine, liveActivity: .arc).restored == .standard)
     }
 
     @Test("die Live-Aktivität trägt den Stil; ältere Inhalte ohne Stil lesen sich ohne")
