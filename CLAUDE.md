@@ -4,14 +4,14 @@ Gemeinnützige Gebetszeiten-App: werbefrei, ohne Tracking, ohne Konto. Name unte
 
 ## Quellen der Wahrheit
 
-1. `design/prayer-times-design-spec.md` – Design Spec v0.14: Tokens, Komponenten, Verhalten, Zustände, iPhone Duo (§ 8), offene Fragen (§ 6), Varianten (§ 7), Änderungen vor der Beta (§ 9), nach der ersten Beta (§ 10), vor der Golden Beta (§ 11, mit dem Nachtrag § 11.3–11.7: Klang, Stil, Rechtsschule, Onboarding) CarPlay und StandBy (§ 12, Phase 19) und das App-Icon (§ 13, Phase 20; seit v0.14 mit eigenen Symbolen statt SF Symbols).
+1. `design/prayer-times-design-spec.md` – Design Spec v0.15: Tokens, Komponenten, Verhalten, Zustände, iPhone Duo (§ 8), offene Fragen (§ 6), Varianten (§ 7), Änderungen vor der Beta (§ 9), nach der ersten Beta (§ 10), vor der Golden Beta (§ 11, mit dem Nachtrag § 11.3–11.7: Klang, Stil, Rechtsschule, Onboarding) CarPlay und StandBy (§ 12, Phase 19), das App-Icon (§ 13, Phase 20; seit v0.14 mit eigenen Symbolen statt SF Symbols) und die Apple Watch (§ 14, Phase 21).
 2. `design/screenshots/` – Referenzbilder je Bildschirm und Zustand. Übersicht: `design/screenshots/INDEX.md`. Seit Spec v0.8 nimmt `scripts/capture-prototype` sie aus dem Prototyp auf.
 3. `design/prayer-times-prototype.html` – Quelltext des Prototyps (~2 400 Zeilen, nicht komplett einlesen, gezielt suchen):
    - Tokens: `:root`-CSS am Anfang (Farben hell/dunkel, Abstände, Radien, Schriftgrößen)
    - alle Texte, 16 Sprachen (Spec § 9.10): JS-Objekt `T`
    - Logik: `todayTimes()`, `phase()`, `phaseKey()`, `kerahatWins()`, `activeKerahat()`, `guideState()`, `dayProgress()`, `ARCS` + `arcHTML()`, `qadaPage()`
    - Daten: `METHODS`, `RAKAH`, `GUIDE_STEPS`, `FORMULA`, `VERSES`, `KERAHAT_MIN`, `KERAHAT_MIN_BY` und `MADHABS` (Verbotszeiten je Rechtsschule), `ACCENTS` (24 Grundfarben), `LA_STYLES` (Stile der Live-Aktivität)
-   - Seiten: `homePage()`, `prayerRow()`, `topBarHTML()`, `qiblaPage()`, `guidePage()`, `versesPage()`, `qadaPage()`, `PAGES` (Einstellungen, darin `style()` und `madhab()`), `laBanner()`/`diExpanded()` (Live-Aktivität, Stil über `laAttr()` und die Variablen `--la-*` im Block „Stil“), `cwCarPlayHTML()` (Ansicht „CarPlay“ seit Phase 19: `laSmall()`, `cpwNext()`, `cpwArc()`, `ARCS.cpw`/`lasm`, `LAS`)
+   - Seiten: `homePage()`, `prayerRow()`, `topBarHTML()`, `qiblaPage()`, `guidePage()`, `versesPage()`, `qadaPage()`, `PAGES` (Einstellungen, darin `style()` und `madhab()`), `laBanner()`/`diExpanded()` (Live-Aktivität, Stil über `laAttr()` und die Variablen `--la-*` im Block „Stil“), `cwCarPlayHTML()` (Ansicht „CarPlay“ seit Phase 19: `laSmall()`, `cpwNext()`, `cpwArc()`, `ARCS.cpw`/`lasm`, `LAS`), `cwWatchHTML()` (Ansicht „Apple Watch“ seit Phase 21: `wNowHTML()`, `wListHTML()`, `wQiblaHTML()`, `wDialSVG()`, `wEmptyHTML()`, `ARCS.wapp`)
 
 Werte und Formeln von dort übernehmen, nicht schätzen. Bei Widerspruch gilt: Spec > Screenshot > HTML. Ist etwas unklar, frag nach oder trag es in `docs/OPEN-QUESTIONS.md` ein – nicht raten.
 
@@ -25,9 +25,9 @@ Werte und Formeln von dort übernehmen, nicht schätzen. Bei Widerspruch gilt: S
 ## Technik
 
 - Aktuelles Xcode, Swift 6 (strict concurrency), SwiftUI. Mindestversion **iOS 26** (Liquid Glass, geplante Live-Aktivitäten).
-- Struktur: App-Target + Widget-Extension (Widgets und Live Activity) + lokale Swift-Pakete:
+- Struktur: App-Target + Widget-Extension (Widgets und Live Activity) + seit Phase 21 die App auf der Apple Watch (Target `GebetszeitenWatch`, Ordner `Watch/`, watchOS 26, in die iPhone-App eingebettet) + lokale Swift-Pakete:
   - `PrayerCore` – reine Logik ohne UI: Berechnung, Tagesphase, Kerahat, Qibla, Hijri, Nachholen, Daten der Anleitung. Unit-Tests sind Pflicht.
-  - `DesignSystem` – Tokens (Palette, Layout, Typography), Glass-Bausteine, `DayArc`, Karten.
+  - `DesignSystem` – Tokens (Palette, Layout, Typography), Glass-Bausteine, `DayArc`, Karten. Baut seit Phase 21 auch für watchOS (Bausteine der Uhr unter `Watch/`); was es nur auf dem iPhone gibt, steht in `#if os(iOS)`.
   - `Features` – Bildschirme: Today, Qibla, Guide, Verses, Qada, Settings, Onboarding.
 - Einzige Fremdabhängigkeit: **Adhan Swift** (MIT) für die Gebetszeiten. Dazu eingebettet die Schriften **Amiri** und **Amiri Quran** (SIL OFL 1.1, seit Phase 13); Seit Phase 18 kommen fremde Inhalte dazu (Spec § 11): die Adhan-Aufnahme von DARSA TV (CC BY), der arabische Verstext nach Tanzil (CC BY 3.0) und die Ausschnitte der Vers-Übersetzungen (vorläufige Auswahl, bei Tanzil nur für nicht kommerzielle Zwecke). Herkunft, Versionen, Bedingungen und Prüfsummen in `docs/THIRD-PARTY.md`, Lizenzen und Hinweise in der App unter Einstellungen › Über › Lizenzen. Keine Analytics, keine Crash-Reporter von Dritten, kein eigener Server. Netzwerk nur über Apple-Dienste (Ortssuche, Geocoding).
 - Daten bleiben auf dem Gerät (`@AppStorage`/UserDefaults, auch für das Nachholen – entschieden am 12.11.2026 statt SwiftData). App Group für Widgets und Live Activity.
@@ -66,6 +66,16 @@ Nur in DEBUG: Startargumente, mit denen sich jeder Referenz-Screenshot nachstell
 -debugCatalog arc|rows|glass|cards|compass|guide|steps|verses|qada|settings|onboarding|adhan|widgets|live|carplay|all   # Katalog der Bausteine statt der App, für den Abgleich (make compare, make compare-system); carplay = kleine Widgets ohne Hintergrund (Phase 19)
 ```
 
+Auf der Apple Watch (seit Phase 21, `WatchLaunchOptions`) gelten dieselben Argumente, soweit sie dort etwas bedeuten: `-debugFixtureTimes`, `-debugDate`, `-debugTime`, `-debugCity`, `-debugHighLatitude`, `-debugMadhab`, `-debugAccent`, `-debugQiblaHeading`; dazu nur für die Uhr:
+
+```
+-debugTab now|today|qibla     # Seite der Uhr beim Start (watch/w-10, w-20, w-30)
+-debugNoState                 # die Seite ohne Stand vom iPhone (watch/w-40)
+-debugNoCompass               # eine Uhr ohne Kompass, ohne Seite „Qibla“
+```
+
+Ohne Mock-Zeiten nimmt die Uhr den Stand, den das iPhone schickt – mit Mock-Zeiten und Debug-Uhr, wenn das iPhone so gestartet ist.
+
 Uhrzeit, Datum und Ort laufen über eine injizierbare `Clock`/`LocationSource`, nie direkt über `Date()` oder `CLLocationManager` in den Views.
 
 ## Arbeitsweise
@@ -77,6 +87,6 @@ Uhrzeit, Datum und Ort laufen über eine injizierbare `Clock`/`LocationSource`, 
   3. Screenshot mit `xcrun simctl io booted screenshot` aufnehmen.
   4. Neben die Referenz aus `design/screenshots/` legen.
   5. Abweichungen bei Abständen, Größen, Farben, Texten und Zuständen auflisten und beheben.
-- Befehle: `make build`, `make test`, `make run`, `make screenshot` (Übersicht mit `make help`, Einzelheiten in `README.md`). Andere Sprachen: `make run LANGUAGE=ar`, Abgleich mit dem Prototyp in derselben Sprache `make compare-language LANGUAGE=ar`. Das Xcode-Projekt entsteht mit `make project` aus `project.yml`. Die Build-Daten liegen auf der externen Platte „Extern“ (`/Volumes/Extern/Builds/NamazVakti`), weil die interne Platte knapp ist – `xcodebuild` deshalb nicht ohne `-derivedDataPath` aufrufen.
+- Befehle: `make build`, `make test`, `make run`, `make screenshot` (Übersicht mit `make help`, Einzelheiten in `README.md`). `make test` testet seit Phase 21 auch auf dem Simulator der Uhr (Apple Watch Series 12, 46 mm, gekoppelt mit dem iPhone 18 Pro); die Uhr allein: `make test-watch`, `make run-watch`, `make compare-watch`. Andere Sprachen: `make run LANGUAGE=ar`, Abgleich mit dem Prototyp in derselben Sprache `make compare-language LANGUAGE=ar`. Das Xcode-Projekt entsteht mit `make project` aus `project.yml`. Die Build-Daten liegen auf der externen Platte „Extern“ (`/Volumes/Extern/Builds/NamazVakti`), weil die interne Platte knapp ist – `xcodebuild` deshalb nicht ohne `-derivedDataPath` aufrufen.
 - Kleine Commits pro abgeschlossenem Schritt, Phase im Commit-Text (`Phase 3: Zeiten-Seite – Gebetskarten`).
 - Keine neuen Funktionen über Spec und Screenshots hinaus.

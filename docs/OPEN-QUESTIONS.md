@@ -2,7 +2,7 @@
 
 Hier steht, was für die erste Beta und vor dem App Store noch fehlt, was eine Entscheidung braucht und was entschieden ist. Darunter steht je Phase, was die App annimmt und wo sie von den Referenzbildern abweicht. Die offenen Designfragen der Spec selbst stehen in `design/prayer-times-design-spec.md` § 6.
 
-Stand: 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
+Stand: 01.12.2026: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, nicht abgenommen und nicht in `main` (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
 
 ## Für die erste Beta
 
@@ -99,7 +99,7 @@ Nach dem Vorschlag „CarPlay und Apple Watch“ vom 24.11.2026 (Prototyp https:
 |---|---|
 | Eigene CarPlay-App | Nein. Gebetszeiten passen in keine Kategorie; die Berechtigung „Audio“ wird nicht beantragt. |
 | CarPlay | Phase 19: beide kleinen Widgets („Nächstes Gebet“ angepasst, neu „Tagesbogen“) und die Live-Aktivität „klein“ (Spec § 12). |
-| Apple Watch | Phasen 21 bis 23 (bis 26.11.2026: 20 bis 22; Phase 20 wurde das App-Icon), nacheinander, jede in einer eigenen Sitzung: App (rechnet selbst, Einstellungen vom iPhone, Qibla mit Kompass), Komplikationen und Smart Stack, Feinschliff am Gerät. Nur zusammen mit der iPhone-App, watchOS 26. |
+| Apple Watch | Phasen 21 bis 23 (bis 26.11.2026: 20 bis 22; Phase 20 wurde das App-Icon), nacheinander, jede in einer eigenen Sitzung: App (rechnet selbst, Einstellungen vom iPhone, Qibla mit Kompass), Komplikationen und Smart Stack, Feinschliff am Gerät. Nur zusammen mit der iPhone-App, watchOS 26. Phase 21 gestartet am 01.12.2026 („Jetzt starten“), gebaut am selben Tag (Spec § 14, „Annahmen in Phase 21“). |
 | Zeitpunkt | Nach der Abnahme von Phase 18; geplant war Phase 19 erst fürs erste Update nach dem Release am 29.11.2026. Am 26.11.2026 anders entschieden: Phase 19 kommt mit Phase 20 (App-Icon) in die Golden Beta 0.9.1 (Build 7) und damit vor den Release („Abnahmen“ unten). Die Uhr bleibt danach. |
 | „Tagesbogen“ in StandBy und CarPlay | Nach dem Test am Gerät (25.11.2026, „Da sind 7 Punkte auf dem Widget und der Halbkreis bringt ja auch mal gar nichts.“) auf die Frage, was er dort zeigen soll: „Wie „Nächstes Gebet““. Ohne Hintergrund also dieselbe große Anordnung, kein Bogen; dort in der Galerie hinten. Auf dem Home-Bildschirm bleibt der Bogen (Spec § 12.2). |
 
@@ -605,6 +605,42 @@ Die Berliner Mock-Zeiten passen eher zum 6./7. November. Die übrigen vier Städ
 | Ausrichtung | „Ja, so lassen“ | nur Hochformat. Phase 10: Die Info.plist bleibt so; auf dem inneren Display des iPhone Duo zeigt iOS die App trotzdem quer und hoch (siehe „Annahmen in Phase 10“). |
 | Nachholen | „Ja, so lassen“ | Die App startet leer: kein Zeitraum, nichts offen, 5 Gebete pro Tag, ohne Witr. `iphone/60` und `61` zeigen die Beispielzahlen des Prototyps; die gibt es nur in DEBUG (`QadaLedger.prototypeSample`). Annahme für Phase 6: Mit `-debugFixtureTimes` zeigt die Seite sie. |
 | JAKIM und Kemenag | „Ja, so lassen“ | reine Winkel 20°/18°. Vor der Veröffentlichung gegen offizielle Tabellen zu prüfen, siehe oben. |
+
+## Annahmen in Phase 21
+
+Gebaut am 01.12.2026 auf `claude/phase-21-watch-1dec56` (ab `main` = `59e08b7`), Spec v0.15 § 14. Tests grün: auf dem iPhone-Simulator 1161 (PrayerCore 505, DesignSystem 287, Features 369; vorher 1144), auf dem Simulator der Uhr 13 (`GebetszeitenWatchTests`) und PrayerCore noch einmal (505). `make check-strings` und `make check-icons` in Ordnung, `make build` ohne Warnungen. Simulator der Uhr: Apple Watch Series 12 (46 mm), watchOS 27.2, gekoppelt mit dem iPhone 18 Pro.
+
+### Was mit den Referenzbildern übereinstimmt
+- **Alle 13 Zustände** (`make compare-watch`, `watch/w-10`–`w-40`): Lage von Titel, Bogen, Countdown, Verbotszeit, Datum, Zeilen der Liste, Kompass, Status und Hinweisen stimmt auf 1–2 pt; 5–12 % der Pixel weichen ab. Das sind die Schrift (die Uhr schreibt SF Compact, der Prototyp im Browser SF Pro), die Symbole (SF Symbols statt der Zeichnungen des Prototyps) und die Uhrzeit oben rechts (siehe unten).
+- **Abgleich mit dem iPhone** (beide Simulatoren gekoppelt): Das iPhone schickt den Stand nach dem Start, sobald die Verbindung steht („Stand an die Uhr geschickt (514 Bytes)“ im Protokoll, Kategorie `watch`). Die Uhr ohne eigene Argumente zeigt ihn: Ozean, Maliki (kein Fenster vor Dhuhr, 20 Minuten nach Sonnenaufgang und vor Maghrib), die Mock-Zeiten und die Debug-Uhr des iPhones. Mit der App auf der Uhr im Vordergrund das iPhone neu gestartet mit Türkisch, Orange, Hanafi und 16:05: Die Uhr zeigt nach wenigen Sekunden Türkisch, den Titel in Orange, die Verbotszeit violett und „Kerahat · bitiş 16:27“.
+- **Übrige Referenzbilder:** Alle Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen (`docs/REFERENCE-CHECK.md`); gleich bis auf das bekannte Rauschen.
+
+### Was abweicht und bleibt
+- **Kopf:** Titel, Uhrzeit und Punkte der Seiten zeichnet watchOS. Der Prototyp zeigt sie jetzt so, wie watchOS 27.2 sie im Simulator zeichnet: Uhrzeit oben rechts, Titel darunter links, drei Punkte zu 6 pt oben rechts; der Inhalt beginnt 43,5 pt unter der Oberkante, die Liste bei 64 pt und 11 statt 9 pt vom Rand (watchOS rückt scrollbare Inhalte 2 pt ein). Der Vorschlag vom 24.11.2026 hatte Titel und Uhrzeit in einer Zeile und die Punkte mittig.
+- **Uhrzeit im Simulator:** Der Simulator der Uhr kennt kein `status_bar override` („Operation not supported“); oben rechts steht die Zeit des Macs statt 14:25.
+- **Countdown:** läuft ab dem Start; die Aufnahme kommt einige Sekunden nach 14:25 (2:01:56 statt 2:01:59).
+- **„Sonnenaufgang“** passt auf der Uhr ganz in die Zeile (SF Compact ist schmaler); der Prototyp kürzt es zu „Sonnenaufg…“.
+- **Symbol ohne Stand:** das SF Symbol `iphone` statt der Umrisszeichnung des Prototyps.
+
+### Annahmen in der Umsetzung
+- **Titel als Eintrag der Werkzeugleiste** (`topBarLeading`) statt `navigationTitle`: Der Titel des Systems nimmt auf der Uhr immer die Farbe des Assets `AccentColor` (gemessen `#1F7A6D`, das helle Petrol – auch mit `tint`, `foregroundStyle` und einer anderen Grundfarbe) und steht rechts unter der Uhrzeit. Die Grundfarbe aus „Stil“ gilt laut Entscheidung auch auf der Uhr; der Eintrag zeigt sie, links wie im Vorschlag, und trägt für VoiceOver die Eigenschaft Überschrift. Mit einem eigenen `NavigationStack` je Seite käme ein großer Titel, der die Seite „Jetzt“ zu weit nach unten schiebt.
+- **Ein `NavigationStack` um den `TabView`** mit `.verticalPage`: Die Krone blättert; in der Liste rollt sie erst die Liste und blättert an ihrem Ende weiter.
+- **App Group der Uhr mit derselben Kennung** wie auf dem iPhone (`group.de.mehmetyilmaz.gebetszeiten`): App Groups gelten je Gerät, der Speicher ist getrennt. Beim ersten signierten Build für eine echte Uhr muss das Profil der Uhr-App die App Group tragen (automatische Signierung legt das an).
+- **Icon der Uhr:** das Icon des iPhones in Petrol (`App/AppIcon.icon`, Icon Composer zeichnet es rund). Alternative Icons gibt es auf watchOS nicht; die Grundfarbe gilt dort nicht fürs Icon.
+- **Kompass mit magnetisch Nord:** Die Uhr fragt nicht nach dem Standort (Bauplan: der Ort kommt vom iPhone). Ohne Standort kennt Core Location nur magnetisch Nord; die Richtung weicht dann um die örtliche Missweisung ab (Berlin etwa 5° Ost, in Nordamerika bis 15–20°). Der Toleranzbereich (±40°) fängt das auf, „Du blickst Richtung Qibla“ (±3°) nicht immer. Für Phase 23 zu klären: so lassen, eine Standortfreigabe nur für den Kompass, oder die Missweisung am Ort des iPhones selbst rechnen.
+- **Ein Stand ohne Ort** gilt wie keiner: Die Uhr zeigt „Öffne Vaqt einmal auf dem iPhone.“ – dort fragt die App nach Standort oder Stadt. Lassen sich am Ort keine Zeiten rechnen (Polartag), steht die Stadt mit `noTimes` da (Spec § 14.5).
+- **Takt:** Die Seiten bauen sich zu jeder vollen Minute der App-Uhr neu auf (`AppMinuteSchedule`); Gebets- und Verbotszeiten liegen auf vollen Minuten. Den Countdown zählt das System (`Text(timerInterval:)`), auch im Always On.
+- **Sprache:** die des iPhones (`WidgetState.language`), mit der Region der Uhr, wenn sie dieselbe Sprache spricht, sonst der aus `LOC` (wie in den Widgets).
+- **Debug-Stand vom iPhone:** Startet das iPhone mit `-debugFixtureTimes` oder `-debugTime`, übernimmt die Uhr Mock-Zeiten und Uhr (nur DEBUG); so zeigen gekoppelte Simulatoren dieselben Zahlen.
+- **Uhr-App im Simulator:** `simctl install` der iPhone-App bringt die App nicht auf die gekoppelte Uhr; `make run-watch` und `make compare-watch` installieren sie direkt. Am Gerät übernimmt das die Watch-App des iPhones.
+- **`DesignSystem` auf watchOS:** Statt eines eigenen Pakets `DesignCore` baut das ganze Paket auch für watchOS; ausgeklammert sind ActivityKit, die Systemfarben von UIKit (auf der Uhr feste dunkle Werte aus `[data-theme="dark"]`), Leiste und Falz des Duo sowie vier Modifikatoren (`PlatformModifiers.swift`). Die Seiten des iPhones liegen damit ungenutzt in der Uhr-App: Debug-Build 37 MB samt Schriften, `AppMark` und Texten; die Größe im Release-Archiv misst Phase 23.
+- **Datenschutz:** Die Uhr erfasst nichts Neues; der Ort geht nur vom iPhone zur eigenen Uhr (WatchConnectivity verschlüsselt). Eigenes Manifest `Watch/PrivacyInfo.xcprivacy` (UserDefaults der App Group, 1C8F.1) und `ITSAppUsesNonExemptEncryption` wie in der App.
+
+### Was sich im Simulator nicht prüfen lässt
+- Kompass und Haptik (der Simulator hat keinen Kompass; die Seite „Qibla“ erscheint dort nur mit `-debugQiblaHeading` oder Mock-Zeiten), welche Uhren `headingAvailable()` melden.
+- Der Abgleich, wenn die App auf iPhone oder Uhr nicht läuft, und nach dem Wechsel auf eine andere Uhr.
+- Always On, Dynamic Type der Uhr, VoiceOver, von rechts nach links: Phase 23.
+- Die Live-Aktivität „klein“ im Smart Stack der Uhr (aus Phase 19) und die weitergeleiteten Mitteilungen: Phase 23 am Gerät.
 
 ## Annahmen in Phase 20
 

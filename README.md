@@ -34,8 +34,9 @@ open Gebetszeiten.xcodeproj
 
 | Befehl | Wirkung |
 |---|---|
-| `make build` | App für den Simulator bauen |
-| `make test` | prüfen, ob die Texte zum Prototyp passen, dann alle Tests im Simulator |
+| `make build` | App für den Simulator bauen, samt der App für die Apple Watch, die sie einbettet |
+| `make test` | prüfen, ob die Texte zum Prototyp passen, dann alle Tests im Simulator – erst iPhone, dann Apple Watch |
+| `make test-watch` | nur die Tests der Uhr und `PrayerCore` auf watchOS (Phase 21) |
 | `make test-core` | nur `PrayerCore`, ohne Simulator |
 | `make coverage` | Testabdeckung von `PrayerCore` je Datei |
 | `make run` | App im Simulator starten, im Zustand des Haupt-Screenshots `iphone/10` |
@@ -52,6 +53,8 @@ open Gebetszeiten.xcodeproj
 | `make compare-system` | Widgets und Live-Aktivität im Katalog in den Zuständen von `system/90`, `91`, `93`–`96`, den Stilen `97`–`99` (Nachtrag zu Phase 18) und den Tafeln `carplay/cp-40`–`cp-52` (Phase 19) aufnehmen und neben die Referenz legen |
 | `make compare-language` | eine Sprache gegen den Prototyp in derselben Sprache: 20 Zustände (Onboarding, Zeiten, Qibla, Anleitung, Durchlauf, Verse, Nachholen, Einstellungen, Widgets, Live-Aktivität) aus dem Prototyp und der App nebeneinander (`LANGUAGE=ar STATES='10 43'`, `REGION=ar_SA` für eine andere Region; Phase 15) |
 | `make compare-duo` | auf dem Simulator „iPhone Duo“ die Zustände von `duo/open-*` (`MODE=open`, aufgeklappt und quer) oder `duo/closed-*` (`MODE=closed`) aufnehmen und neben die Referenz legen; auf- und zuklappen in Device Hub |
+| `make run-watch` | die App der Uhr im Simulator „Apple Watch Series 12 (46mm)“ starten, im Zustand von `watch/w-10` (`WATCH_ARGS='…'` für andere) |
+| `make compare-watch` | die App der Uhr in den Zuständen von `watch/w-10`–`w-40` aufnehmen und neben die Referenz legen (`STATES='10 30'` für einzelne; Phase 21) |
 | `make harness` | Skripte des UI-Hilfsprojekts ausführen, das antippt, wischt und aufnimmt (`SCRIPTS='scripts/ui-harness/scripts/iphone-61-qada.txt'`) – für Zustände mit Tipp |
 | `make capture` | jeden Bildschirm ganz aufnehmen, in allen 16 Sprachen, Schriftgrößen, hell und dunkel, RTL, mit der Prüfung der Bedienungshilfen von Xcode und einem Kontaktbogen (`VARIANTS='de tr-ax5 ar fa-dark de-rtl'`) |
 | `make strings` | String Catalog und `L10n.swift` aus dem Prototyp neu erzeugen |
@@ -448,6 +451,19 @@ Das Protokoll der App nennt in DEBUG, welche Aktivitäten es gibt und was die Ap
 ```bash
 xcrun simctl spawn booted log show --last 15m --predicate "subsystem == \"$(scripts/bundle-id)\" AND (category == \"liveActivity\" OR category == \"widgets\")"
 ```
+
+## Apple Watch
+
+Seit Phase 21 (Spec § 14) gibt es die App auf der Uhr: Target `GebetszeitenWatch`, Quellen in `Watch/`, von der iPhone-App eingebettet und nur mit ihr installierbar. Sie rechnet selbst (`WatchStore` mit `WatchDay` aus dem DesignSystem); Ort, Einstellungen, Sprache und Stil schickt das iPhone über WatchConnectivity (`WatchSync` in `Features/Outside/`, Format `WatchContext`). Drei Seiten – „Jetzt“, „Heute“, „Qibla“ (nur mit Kompass) –, ohne Stand der Hinweis, Vaqt einmal auf dem iPhone zu öffnen.
+
+Der Simulator der Uhr ist mit dem iPhone 18 Pro gekoppelt (`xcrun simctl list pairs`). Den Abgleich beider zeigt das Protokoll:
+
+```bash
+xcrun simctl spawn 'iPhone 18 Pro' log show --last 10m --predicate "subsystem == \"$(scripts/bundle-id)\" AND category == \"watch\""
+xcrun simctl spawn 'Apple Watch Series 12 (46mm)' log show --last 10m --predicate "category == \"watch\""
+```
+
+Der Simulator der Uhr kennt kein `status_bar override`: Oben rechts steht die Uhrzeit des Macs. Er hat keinen Kompass; die Seite „Qibla“ erscheint mit `-debugQiblaHeading` oder `-debugFixtureTimes`.
 
 ## iPhone Duo
 

@@ -1,5 +1,17 @@
 # Schlussabgleich der Referenzbilder
 
+## Phase 21 (01.12.2026, Apple Watch, Spec v0.15 § 14)
+
+Neu ist der Ordner `design/screenshots/watch/` (13 Zustände, `scripts/capture-prototype w-`). Die übrigen 138 Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen: 95 gleich, die übrigen bis auf das Rauschen der Aufnahme (Live-Aktivität bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4700 – genauso weit weichen zwei Aufnahmen desselben Prototyps voneinander ab). Unterwegs gefunden und behoben: Die Klasse `.w-city` der Uhr überschrieb den Ort im kleinen Widget des iPhones (heißt jetzt `.w-place`). Die Referenzbilder selbst weichen von heutigen Aufnahmen auch des unveränderten Prototyps teils ab (`carplay/cp-20` rund 4500 Pixel); sie bleiben.
+
+| Bild | Befehl | Ergebnis |
+|---|---|---|
+| `watch/w-10`–`w-14` (Jetzt) | `make compare-watch STATES='10 11 12 13 14'` | stimmt – Ort, Bogen, „Maghrib · 16:27“, Countdown, Verbotszeit und Datum liegen auf 1–2 pt; Ozean und Orange (violette Verbotszeit) wie im Prototyp; 5,1–7,6 % der Pixel (Schrift SF Compact statt SF Pro, Symbole, Uhrzeit des Macs oben rechts, Countdown einige Sekunden weiter) |
+| `watch/w-20`–`w-22` (Heute) | `make compare-watch STATES='20 21 22'` | stimmt – Zeilen bei 64–100, 104–149, 153–198 pt (Referenz 153–197), Verbotszeiten nach Rechtsschule, laufende fett; 9,3–11,5 % der Pixel (Schrift: „Sonnenaufgang“ passt in der App ganz in die Zeile, der Prototyp kürzt) |
+| `watch/w-30`–`w-33` (Qibla) | `make compare-watch STATES='30 31 32 33'` | stimmt – Kompass, Keil, Nadel, Kaaba-Marke, Status und die beiden Zeilen darunter; 5,5–7,0 % der Pixel (Schrift, Haken) |
+| `watch/w-40` (ohne Stand) | `make compare-watch STATES='40'` | stimmt – Titel, Symbol und Hinweis; 5,4 % der Pixel (SF Symbol `iphone` statt der Umrisszeichnung) |
+| Abgleich iPhone ↔ Uhr | beide Simulatoren gekoppelt, iPhone mit `-debugFixtureTimes -debugTime 14:25 -debugAccent ocean -debugMadhab maliki`, Uhr ohne Argumente | stimmt – die Uhr zeigt den Stand des iPhones (Ozean, Maliki, Mock-Zeiten, 14:25); nach dem Neustart des iPhones mit Türkisch, Orange, Hanafi und 16:05 wechselt die laufende Uhr-App binnen Sekunden |
+
 ## Phase 20, Nachtrag (26.11.2026, eigene Symbole im App-Icon, Spec v0.14 § 13.1)
 
 Neu aus dem Prototyp sind alle Bilder mit dem Icon (`design/screenshots/INDEX.md`, Absatz „Spec v0.14“): `iphone/01`, `72` (je hell und dunkel), `87*`, `system/91`–`99`, `carplay/cp-21`, `cp-40`–`cp-43`. Alle 138 Zustände des Prototyps aufgenommen und Pixel für Pixel verglichen, die übrigen sind gleich (`iphone/16-home-after-isha-dark`: Rauschen in wenigen Pixeln, bleibt).
