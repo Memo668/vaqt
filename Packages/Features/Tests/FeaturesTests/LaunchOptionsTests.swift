@@ -234,7 +234,7 @@ struct LaunchOptionsTests {
         let pages = LaunchOptions.Page.allCases.compactMap { page in page.settingsRoute.map { (page, $0) } }
         #expect(pages.map(\.0.rawValue) == [
             "settings", "method", "asr", "madhab", "hl", "adjust", "perPrayer", "reminder", "live", "alarm", "sound", "appearance",
-            "style", "language", "privacy", "licenses", "support", "adhan",
+            "style", "language", "privacy", "imprint", "licenses", "support", "adhan",
         ])
         for (page, route) in pages where page != .adhan {
             #expect(route.rawValue == page.rawValue)

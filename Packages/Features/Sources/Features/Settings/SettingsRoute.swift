@@ -36,6 +36,8 @@ public enum SettingsRoute: String, CaseIterable, Hashable, Sendable {
     case language
     /// Einstellungen › Datenschutz (`privacy`).
     case privacy
+    /// Einstellungen › Impressum (`imprint`, Spec § 16): die Angaben nach § 5 DDG, auf Deutsch in jeder Sprache.
+    case imprint
     /// Einstellungen › Lizenzen (Spec § 9.7) – nur in der App, der Prototyp hat die Seite nicht.
     case licenses
     /// Einstellungen › Unterstützen (`support`, Spec § 9.9).
@@ -59,6 +61,7 @@ public enum SettingsRoute: String, CaseIterable, Hashable, Sendable {
         case .style: L10n.style
         case .language: L10n.language
         case .privacy: L10n.privacy
+        case .imprint: L10n.imprint
         case .licenses: L10n.licenses
         case .support: L10n.supportTitle
         }

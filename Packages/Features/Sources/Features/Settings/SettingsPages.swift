@@ -34,6 +34,7 @@ struct SettingsDestination: View {
         case .style: StylePage()
         case .language: LanguagePage()
         case .privacy: PrivacyPage()
+        case .imprint: ImprintPage()
         case .licenses: LicensesPage()
         case .support: SupportPage()
         }
@@ -210,6 +211,11 @@ struct SettingsPage: View {
             }
             NavigationLink(value: SettingsRoute.privacy) {
                 ValueRowLabel(L10n.privacy, value: L10n.privacyValue)
+            }
+            .listRowMetrics()
+            // Spec § 16: das Impressum nach § 5 DDG – von jedem Tab zwei Schritte, der Einstellungskreis und diese Zeile.
+            NavigationLink(value: SettingsRoute.imprint) {
+                ValueRowLabel(L10n.imprint, value: nil)
             }
             .listRowMetrics()
             // Spec § 9.7: Lizenzen der Schriften Amiri und Amiri Quran (OFL) und von Adhan Swift (MIT).
@@ -666,6 +672,44 @@ struct PrivacyPage: View {
                 .padding(.top, SettingsMetrics.subpageGap)
         }
         .background(Palette.backgroundGrouped)
+    }
+}
+
+/// Einstellungen › Impressum (`PAGES.imprint`, Spec § 16): „Angaben gemäß § 5 DDG“ mit Name und Anschrift in einer
+/// Zeile, auswählbar zum Kopieren; „Kontakt“ mit E-Mail und Telefon als Link. Auf Deutsch in jeder Sprache, nur der Titel
+/// ist übersetzt; VoiceOver liest die Seite mit deutscher Stimme. Von rechts nach links spiegelt sie wie die übrigen
+/// Seiten, die Zeilen der Anschrift behalten dann ihre Reihenfolge („77855 Achern“).
+struct ImprintPage: View {
+    @Environment(\.layoutDirection) private var layoutDirection
+
+    var body: some View {
+        SettingsList {
+            Section {
+                Text(Imprint.german(address))
+                    .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
+                    .foregroundStyle(Palette.label)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .textSelection(.enabled)
+                    .listRowMetrics()
+            } header: {
+                ListSectionHeader(Imprint.german(Imprint.basis))
+            }
+            Section {
+                LinkValueRow(Imprint.emailLabel, value: Imprint.email, destination: Imprint.emailURL, language: Imprint.language)
+                    .listRowMetrics()
+                LinkValueRow(Imprint.phoneLabel, value: Imprint.phone, destination: Imprint.phoneURL, language: Imprint.language)
+                    .listRowMetrics()
+            } header: {
+                ListSectionHeader(Imprint.german(Imprint.contact))
+            }
+        }
+    }
+
+    /// Name und Anschrift, je Zeile; von rechts nach links jede Zeile für sich von links nach rechts. Von links nach rechts
+    /// ohne die unsichtbaren Zeichen, damit eine kopierte Anschrift sauber bleibt.
+    private var address: String {
+        let lines = Imprint.addressLines
+        return (layoutDirection == .rightToLeft ? lines.map(\.isolatedLeftToRight) : lines).joined(separator: "\n")
     }
 }
 

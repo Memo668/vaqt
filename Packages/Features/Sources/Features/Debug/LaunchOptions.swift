@@ -15,7 +15,7 @@ import PrayerCore
 /// -debugHighLatitude            Berlin, 21. Juni
 /// -debugLocationDenied  -debugOffline
 /// -debugTab today|qibla|guide|verses|qada|settings
-///           method|asr|hl|adjust|perPrayer|reminder|live|alarm|sound|appearance|language|privacy|licenses|support|adhan|city
+///           method|asr|hl|adjust|perPrayer|reminder|live|alarm|sound|appearance|language|privacy|imprint|licenses|support|adhan|city
 /// -debugOnboarding 1|2|3|4      Onboarding ab diesem Schritt, auch wenn es schon durchlaufen ist
 /// -debugDayOffset 1             Zeiten-Seite zeigt einen anderen Tag, −365 bis 365 (Spec § 9.4)
 /// -debugWalk dhuhr              „Gebet Schritt für Schritt“ für dieses Gebet offen, über der Anleitung (Spec § 9.6)
@@ -39,7 +39,8 @@ public struct LaunchOptions: Equatable, Sendable {
     /// Stadt-Sheet über der Zeiten-Seite.
     public enum Page: String, CaseIterable, Sendable {
         case today, qibla, guide, verses, qada, settings
-        case method, asr, madhab, hl, adjust, perPrayer, reminder, live, alarm, sound, appearance, style, language, privacy, licenses, support
+        // `imprint`: Einstellungen › Impressum (`iphone/89-settings-imprint`, Spec § 16).
+        case method, asr, madhab, hl, adjust, perPrayer, reminder, live, alarm, sound, appearance, style, language, privacy, imprint, licenses, support
         case adhan
         /// Das Stadt-Sheet über der Zeiten-Seite (`iphone/85`, `duo/closed-85`, `duo/open-85`).
         case city
