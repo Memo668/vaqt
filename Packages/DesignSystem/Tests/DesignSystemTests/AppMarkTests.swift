@@ -28,8 +28,12 @@ struct AppMarkTests {
     /// Das Bild einer Grundfarbe im hellen oder dunklen Erscheinungsbild als RGBA-Pixel (8 Bit, nicht vormultipliziert
     /// gelesen über einen vormultiplizierten Kontext – für deckende Pixel gleich).
     private func pixels(_ accent: AccentColorID, dark: Bool) throws -> (width: Int, height: Int, data: [UInt8]) {
+        try pixels(named: AppMarkMetrics.imageName(for: accent), dark: dark)
+    }
+
+    private func pixels(named name: String, dark: Bool) throws -> (width: Int, height: Int, data: [UInt8]) {
         let traits = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
-        let image = try #require(UIImage(named: AppMarkMetrics.imageName(for: accent), in: .module, compatibleWith: traits))
+        let image = try #require(UIImage(named: name, in: .module, compatibleWith: traits))
         let cgImage = try #require(image.cgImage)
         let (width, height) = (cgImage.width, cgImage.height)
         var data = [UInt8](repeating: 0, count: width * height * 4)
@@ -70,6 +74,44 @@ struct AppMarkTests {
         #expect(store.accent == .ocean && store.iconAccent == .teal)
         store.apply(.standard)
         #expect(store.accent == .teal && store.iconAccent == .teal)
+    }
+
+    @Test("das goldene Icon der Unterstützer hat Vorrang vor der Grundfarbe (Spec § 15.3)")
+    func storeFollowsSupporterIcon() {
+        let store = AccentStore()
+        #expect(store.iconArt == .accent(.teal) && !store.supporterIcon)
+        store.apply(AppStyle(accent: .ocean, supporterIcon: true))
+        #expect(store.iconArt == .supporter && store.accent == .ocean && store.iconAccent == .ocean)
+        store.apply(AppStyle(accent: .ocean))
+        #expect(store.iconArt == .accent(.ocean))
+    }
+
+    @Test("der Bildsatz des goldenen Icons heißt wie das Icon: AppMark-supporter zu AppIcon-supporter")
+    func supporterImageName() {
+        #expect(AppMarkMetrics.imageName(for: .supporter) == "AppMark-supporter")
+        #expect(AppMarkMetrics.imageName(for: AppIconArt.supporter).replacingOccurrences(of: "AppMark", with: "AppIcon")
+            == AppIconName.supporter)
+        #expect(AppMarkMetrics.imageName(for: AppIconArt.accent(.teal)) == "AppMark")
+        #expect(AppMarkMetrics.imageName(for: AppIconArt.accent(.wine)) == "AppMark-wine")
+    }
+
+    @Test("das goldene Icon hell und dunkel, 360 px: oben Gold (hell #F9DA7A, dunkel Bronze), die Ecke durchsichtig, anders als Gold")
+    func supporterImages() throws {
+        for dark in [false, true] {
+            let image = try pixels(named: "AppMark-supporter", dark: dark)
+            #expect(image.width == 360 && image.height == 360)
+            let ground = pixel(image, x: 180, y: 30)
+            #expect(ground[3] == 255)
+            // Ein Goldton: Rot vor Grün vor Blau, deutlich gelb.
+            #expect(Int(ground[0]) > Int(ground[1]) && Int(ground[1]) > Int(ground[2]) + 40)
+            if dark {
+                #expect(ground[0] < 160)
+            } else {
+                #expect(ground[0] > 230)
+            }
+            #expect(pixel(image, x: 2, y: 2)[3] == 0)
+            #expect(try pixels(named: "AppMark-supporter", dark: dark).data != pixels(.gold, dark: dark).data)
+        }
     }
 
     // MARK: - Bilder

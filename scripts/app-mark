@@ -8,13 +8,15 @@ und als 8-Bit-PNG gespeichert (ictool schreibt 16 Bit, das wäre etwa viermal so
   Quelle                                        Ziel (Packages/DesignSystem/Sources/DesignSystem/Resources/Brand.xcassets/)
   App/AppIcon.icon                    (Petrol)  AppMark.imageset/AppMark.png, AppMark-dark.png
   App/AlternateIcons/AppIcon-<id>.icon          AppMark-<id>.imageset/AppMark-<id>.png, AppMark-<id>-dark.png
+  App/AlternateIcons/AppIcon-supporter.icon     AppMark-supporter.imageset/… (das goldene Icon, Phase 24, Spec § 15.3)
 
 <id> wie `AccentColorID` (PrayerCore). Aufruf:
 
-  scripts/app-mark                 alle 24 Grundfarben neu rendern
-  scripts/app-mark teal green      nur diese
-  scripts/app-mark --check         ohne ictool prüfen: zu jeder Grundfarbe ein Icon und ein Bildsatz mit beiden Bildern,
-                                   und project.yml nennt die 23 alternativen Icons (make check-icons, vor make test)
+  scripts/app-mark                 alle 24 Grundfarben und das goldene Icon neu rendern
+  scripts/app-mark teal supporter  nur diese
+  scripts/app-mark --check         ohne ictool prüfen: zu jeder Grundfarbe und zum goldenen Icon ein Icon und ein
+                                   Bildsatz mit beiden Bildern, und project.yml nennt die 24 alternativen Icons
+                                   (make check-icons, vor make test)
 
 ictool rendert nicht ganz bitgleich; zwei Läufe ergeben deshalb nicht immer dieselben Dateien.
 """
@@ -33,6 +35,7 @@ ASSETS = ROOT / 'Packages/DesignSystem/Sources/DesignSystem/Resources/Brand.xcas
 SIDE = 360                 # 120 pt im Onboarding mit dreifacher Auflösung
 GENERATION = '27'          # Darstellung von iOS 27; iOS 26 rendert etwas flacher
 STANDARD = 'teal'          # Petrol: das Haupt-Icon AppIcon und der Bildsatz AppMark
+EXTRA = ['supporter']      # das goldene Icon der Unterstützer (`AppIconName.supporter`), nach den Grundfarben
 
 
 def accents():
@@ -165,7 +168,8 @@ def check(ids):
     listed = re.search(r'ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: >-\n((?:\s+AppIcon-[\w -]+\n)+)', (ROOT / 'project.yml').read_text())
     expected = [f'AppIcon-{a}' for a in ids if a != STANDARD]
     if not listed or listed.group(1).split() != expected:
-        problems.append('project.yml: ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES nennt nicht die 23 Icons in der Reihenfolge von AccentColorID')
+        problems.append('project.yml: ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES nennt nicht die 24 Icons '
+                        '(die Grundfarben in der Reihenfolge von AccentColorID, dann das goldene)')
     known = {f'{image_name(a)}.imageset' for a in ids}
     extra = sorted(p.name for p in ASSETS.glob('AppMark*.imageset') if p.name not in known)
     extra += sorted(p.name for p in (ROOT / 'App/AlternateIcons').glob('*.icon') if p.stem.removeprefix('AppIcon-') not in ids)
@@ -174,16 +178,16 @@ def check(ids):
         print(f'app-mark: {line}', file=sys.stderr)
     if problems:
         sys.exit(1)
-    print(f'app-mark: {len(ids)} Grundfarben, je Icon und Bildsatz hell und dunkel ({SIDE} px)')
+    print(f'app-mark: {len(ids) - len(EXTRA)} Grundfarben und das goldene Icon, je Icon und Bildsatz hell und dunkel ({SIDE} px)')
 
 
 def main():
-    ids, args = accents(), sys.argv[1:]
+    ids, args = accents() + EXTRA, sys.argv[1:]
     if args == ['--check']:
         return check(ids)
     unknown = [a for a in args if a not in ids]
     if unknown:
-        sys.exit(f'app-mark: unbekannte Grundfarbe {", ".join(unknown)} (bekannt: {", ".join(ids)})')
+        sys.exit(f'app-mark: unbekanntes Icon {", ".join(unknown)} (bekannt: {", ".join(ids)})')
     tool = find_ictool()
     with tempfile.TemporaryDirectory() as tmp:
         for accent in args or ids:

@@ -120,13 +120,35 @@ public final class AccentStore: Observable, Sendable {
     private let registrar = ObservationRegistrar()
     private let storage = Mutex(AccentColorID.standard)
     private let iconStorage = Mutex(AccentColorID.standard)
+    private let supporterStorage = Mutex(false)
 
     public init() {}
 
-    /// Übernimmt Grundfarbe und Farbe des App-Icons aus dem Stil (Spec § 11.7, § 13.2).
+    /// Übernimmt Grundfarbe und Farbe des App-Icons aus dem Stil (Spec § 11.7, § 13.2, § 15.3).
     public func apply(_ style: AppStyle) {
         accent = style.accent
         iconAccent = style.appIconAccent
+        supporterIcon = style.supporterIcon
+    }
+
+    /// Welches Icon das Zeichen `AppMark` zeigt: das der Grundfarbe oder das goldene der Unterstützer.
+    public var iconArt: AppIconArt {
+        supporterIcon ? .supporter : .accent(iconAccent)
+    }
+
+    /// Ob das goldene Icon der Unterstützer gilt (`AppStyle.supporterIcon`, seit Phase 24); dann zeigt `AppMark` es
+    /// statt dem der Grundfarbe.
+    public var supporterIcon: Bool {
+        get {
+            registrar.access(self, keyPath: \.supporterIcon)
+            return supporterStorage.withLock { $0 }
+        }
+        set {
+            guard supporterStorage.withLock({ $0 }) != newValue else { return }
+            registrar.withMutation(of: self, keyPath: \.supporterIcon) {
+                supporterStorage.withLock { $0 = newValue }
+            }
+        }
     }
 
     /// Die Grundfarbe des Zeichens `AppMark` – wie das Icon auf dem Home-Bildschirm: die Grundfarbe, bei

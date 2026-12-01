@@ -10,8 +10,9 @@ import SwiftUI
 /// `AppMark` für Petrol (`App/AppIcon.icon`), `AppMark-<id>` für die übrigen (`App/AlternateIcons/`). Ändert sich
 /// ein Icon, die Bildsätze mit `scripts/app-mark` neu erzeugen.
 ///
-/// Welcher Bildsatz gilt, sagt `AccentStore.iconAccent`: die Grundfarbe, bei ausgeschaltetem Schalter „App-Icon in
-/// der Grundfarbe“ Petrol – wie das Icon auf dem Home-Bildschirm.
+/// Welcher Bildsatz gilt, sagt `AccentStore.iconArt`: die Grundfarbe, bei ausgeschaltetem Schalter „App-Icon in
+/// der Grundfarbe“ Petrol – wie das Icon auf dem Home-Bildschirm. Seit Phase 24 auch das goldene Icon der Unterstützer
+/// (`AppMark-supporter`, Spec § 15.3).
 public struct AppMark: View {
 
     /// Größe des Zeichens.
@@ -38,7 +39,7 @@ public struct AppMark: View {
     public var body: some View {
         let side = AppMarkMetrics.side(for: size)
         let shape = RoundedRectangle(cornerRadius: AppMarkMetrics.cornerRadius(for: size), style: .continuous)
-        Image(AppMarkMetrics.imageName(for: AccentStore.shared.iconAccent), bundle: .module)
+        Image(AppMarkMetrics.imageName(for: AccentStore.shared.iconArt), bundle: .module)
             .resizable()
             .interpolation(.high)
             .frame(width: side, height: side)
@@ -64,6 +65,14 @@ enum AppMarkMetrics {
     /// Der Bildsatz einer Grundfarbe: `AppMark` für Petrol, sonst `AppMark-<id>` (`scripts/app-mark`).
     nonisolated static func imageName(for accent: AccentColorID) -> String {
         accent == .standard ? "AppMark" : "AppMark-\(accent.rawValue)"
+    }
+
+    /// Der Bildsatz eines Icons: der einer Grundfarbe oder `AppMark-supporter` für das goldene.
+    nonisolated static func imageName(for art: AppIconArt) -> String {
+        switch art {
+        case .accent(let accent): imageName(for: accent)
+        case .supporter: "AppMark-supporter"
+        }
     }
 
     static func side(for size: AppMark.Size) -> CGFloat {

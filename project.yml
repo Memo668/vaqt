@@ -64,12 +64,14 @@ targets:
         # schwarz, der Tagesbogen in Petrol mit der Glas-Linse auf dem oberen Punkt. Der Name passt zur Datei.
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Je weitere Grundfarbe ein alternatives Icon (App/AlternateIcons/AppIcon-<id>.icon, <id> wie
-        # AccentColorID). Die App wechselt es beim Verlassen von Einstellungen › Stil (Spec § 11.7).
+        # AccentColorID). Die App wechselt es beim Verlassen von Einstellungen › Stil (Spec § 11.7). Dazu seit
+        # Phase 24 das goldene Icon der Unterstützer mit Abo, AppIcon-supporter (Spec § 15.3).
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: >-
           AppIcon-green AppIcon-blue AppIcon-violet AppIcon-berry AppIcon-graphite
           AppIcon-cyan AppIcon-grass AppIcon-indigo AppIcon-orchid AppIcon-orange AppIcon-gold
           AppIcon-ocean AppIcon-forest AppIcon-navy AppIcon-plum AppIcon-wine AppIcon-mono
           AppIcon-mint AppIcon-sage AppIcon-ice AppIcon-lavender AppIcon-mauve AppIcon-sand
+          AppIcon-supporter
         # actool legt je Icon drei fertige Bilder 1024 × 1024 ab (hell, dunkel, getönt), zusammen rund 2 MB;
         # „space“ macht Assets.car etwa 13 % kleiner (gemessen in Phase 20).
         ASSETCATALOG_COMPILER_OPTIMIZATION: space
