@@ -5,7 +5,7 @@ import PackageDescription
 // macOS steht nur in der Liste, damit `swift test` ohne Simulator läuft.
 let package = Package(
     name: "PrayerCore",
-    platforms: [.iOS("26.0"), .macOS(.v14)],
+    platforms: [.iOS("26.0"), .macOS(.v14), .watchOS("26.0")],
     products: [
         .library(name: "PrayerCore", targets: ["PrayerCore"]),
     ],

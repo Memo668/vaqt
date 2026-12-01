@@ -295,12 +295,17 @@ extension View {
     /// Eine Liste des Systems wie die Gruppen des Prototyps: Zeilen mindestens 44 pt hoch statt der 52 pt
     /// von iOS 26, 32 pt zwischen den Gruppen (`.group-wrap`: `margin-bottom: 32px`), Akzentfarbe.
     public func groupedListMetrics() -> some View {
+        #if os(iOS)
         listStyle(.insetGrouped)
             .listSectionSpacing(ListRowMetrics.sectionSpacing)
             .environment(\.defaultMinListRowHeight, Layout.minRowHeight)
             // Kopf und Fuß sind so hoch wie ihr Text samt Abstand; die Liste gäbe ihnen sonst 28 pt.
             .environment(\.defaultMinListHeaderHeight, 0)
             .tint(Palette.accent)
+        #else
+        listStyle(.plain)
+            .tint(Palette.accent)
+        #endif
     }
 }
 

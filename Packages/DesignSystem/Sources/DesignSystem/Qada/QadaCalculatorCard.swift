@@ -132,7 +132,7 @@ public struct QadaCalculatorCard: View {
                 Text(L10n.qcMan).tag(QadaLedger.Person.man)
                 Text(L10n.qcWoman).tag(QadaLedger.Person.woman)
             }
-            .pickerStyle(.segmented)
+            .segmentedPickerStyle()
             .labelsHidden()
             if ledger.person == .woman {
                 HStack(spacing: QadaCalculatorMetrics.fieldGap) {

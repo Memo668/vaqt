@@ -1,3 +1,5 @@
+// Live-Aktivitäten gibt es nur auf dem iPhone; die Uhr zeigt die des iPhones von selbst (Spec § 14).
+#if os(iOS)
 import ActivityKit
 import Foundation
 import PrayerCore
@@ -20,3 +22,5 @@ public struct PrayerActivityAttributes: ActivityAttributes {
         self.start = start
     }
 }
+
+#endif

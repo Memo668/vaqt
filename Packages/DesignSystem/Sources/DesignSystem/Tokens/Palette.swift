@@ -50,12 +50,17 @@ public enum Palette {
 
     /// `--label-2` (textSecondary): hell `#6C6C70` – 4,7 : 1 auf der Seite, 5,2 : 1 auf einer Karte;
     /// die Sekundärfarbe des Systems käme hell nur auf etwa 3,4 : 1. Dunkel gilt die Systemfarbe.
+    #if os(iOS)
     public static let textSecondary = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
             ? UIColor.secondaryLabel.resolvedColor(with: traits)
             : Values.textSecondaryLight.uiColor
     })
+    #else
+    public static let textSecondary = Color(Values.Watch.textSecondary)
+    #endif
 
+    #if os(iOS)
     /// `--label-3`: z. B. das Symbol einer vergangenen Zeile oder eine ausgeschaltete Glocke.
     public static let labelTertiary = Color(uiColor: .tertiaryLabel)
 
@@ -64,9 +69,15 @@ public enum Palette {
 
     /// `--red`: das Rot des Systems – das „N“ auf der Skala des Kompasses.
     public static let red = Color(uiColor: .systemRed)
+    #else
+    public static let labelTertiary = Color(Values.Watch.labelTertiary)
+    public static let labelQuaternary = Color(Values.Watch.labelQuaternary)
+    public static let red = Color(Values.Watch.red)
+    #endif
 
     // MARK: - Flächen
 
+    #if os(iOS)
     /// `--bg`: der Hintergrund des Onboardings, `#FFFFFF` hell und `#000000` dunkel.
     public static let background = Color(uiColor: .systemBackground)
 
@@ -87,6 +98,15 @@ public enum Palette {
 
     /// `--fill-4`: z. B. die Fakten-Kachel und die gedrückte Glocke.
     public static let fillQuaternary = Color(uiColor: .quaternarySystemFill)
+    #else
+    public static let background = Color(RGBA.black)
+    public static let backgroundGrouped = Color(Values.backgroundGroupedDark)
+    public static let backgroundCell = Color(Values.backgroundCellDark)
+    public static let separator = Color(Values.Watch.separator)
+    public static let fillSecondary = Color(Values.Watch.fillSecondary)
+    public static let fillTertiary = Color(Values.Watch.fillTertiary)
+    public static let fillQuaternary = Color(Values.Watch.fillQuaternary)
+    #endif
 
     /// `--seg-thumb`: der gewählte Teil der Segmente, `#FFFFFF` hell und `#636366` dunkel.
     public static let segmentThumb = Color(light: Values.segmentThumbLight, dark: Values.segmentThumbDark)
@@ -122,11 +142,15 @@ public enum Palette {
 
     /// Sekundärschrift auf der Karte des laufenden Gebets, z. B. die Kerahat-Zeile: hell 8 % dunkler
     /// (4,9 statt 4,3 : 1), dunkel die Systemfarbe.
+    #if os(iOS)
     public static let currentRowTextSecondary = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
             ? UIColor.secondaryLabel.resolvedColor(with: traits)
             : Values.textSecondaryLight.mixed(Values.currentRowTextShare, with: RGBA.black).uiColor
     })
+    #else
+    public static let currentRowTextSecondary = Color(Values.Watch.textSecondary)
+    #endif
 
     /// Die laufende Kerahat-Zeile auf der Karte des laufenden Gebets: hell 8 % dunkler (4,7 statt 4,2 : 1).
     public static var currentRowKerahatText: Color {
@@ -252,5 +276,24 @@ public enum Palette {
         /// Orange der Live-Aktivität in der Verbotszeit (Spec § 10.3).
         public static let liveActivityProhibited = RGBA(hex: 0xEC8530)
         public static let liveActivityProhibitedDeep = RGBA(hex: 0xC4661F)
+
+        /// Die Systemfarben, die die Uhr nicht hat, mit ihren dunklen Werten aus dem `:root`-CSS des Prototyps
+        /// (`[data-theme="dark"]`). Die Uhr ist immer dunkel (Spec § 14).
+        public enum Watch {
+            /// `--label-2`: rgba(235, 235, 245, 0,6).
+            public static let textSecondary = RGBA(hex: 0xEBEBF5, alpha: 0.6)
+            /// `--label-3`.
+            public static let labelTertiary = RGBA(hex: 0xEBEBF5, alpha: 0.3)
+            /// `--label-4`.
+            public static let labelQuaternary = RGBA(hex: 0xEBEBF5, alpha: 0.16)
+            /// `--red`, dunkel.
+            public static let red = RGBA(hex: 0xFF453A)
+            /// `--separator`: rgba(84, 84, 88, 0,65).
+            public static let separator = RGBA(hex: 0x545458, alpha: 0.65)
+            /// `--fill-2`, `--fill-3`, `--fill-4`.
+            public static let fillSecondary = RGBA(hex: 0x787880, alpha: 0.32)
+            public static let fillTertiary = RGBA(hex: 0x767680, alpha: 0.24)
+            public static let fillQuaternary = RGBA(hex: 0x767680, alpha: 0.18)
+        }
     }
 }

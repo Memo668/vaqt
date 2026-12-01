@@ -60,6 +60,7 @@ public struct RGBA: Hashable, Sendable {
         UIColor(red: red, green: green, blue: blue, alpha: alpha)
     }
 
+    #if os(iOS)
     /// Der Farbwert, den `color` im hellen oder dunklen Erscheinungsbild annimmt.
     public init(_ color: Color, dark: Bool) {
         let traits = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
@@ -68,15 +69,33 @@ public struct RGBA: Hashable, Sendable {
         resolved.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
         self.init(red: red, green: green, blue: blue, alpha: alpha)
     }
+    #else
+    /// Der Farbwert, den `color` im hellen oder dunklen Erscheinungsbild annimmt. Auf der Uhr gibt es keine
+    /// Trait Collection; SwiftUI löst die Farbe selbst auf.
+    public init(_ color: Color, dark: Bool) {
+        var environment = EnvironmentValues()
+        environment.colorScheme = dark ? .dark : .light
+        let resolved = color.resolve(in: environment)
+        self.init(
+            red: Double(resolved.red), green: Double(resolved.green), blue: Double(resolved.blue),
+            alpha: Double(resolved.opacity)
+        )
+    }
+    #endif
 }
 
 extension Color {
 
     /// Eine Farbe mit einem Wert für das helle und einem für das dunkle Erscheinungsbild.
     public init(light: RGBA, dark: RGBA) {
+        #if os(iOS)
         self.init(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark ? dark.uiColor : light.uiColor
         })
+        #else
+        // Die Uhr ist immer dunkel (Spec § 14).
+        self.init(dark)
+        #endif
     }
 
     /// Eine Farbe, die in beiden Erscheinungsbildern gleich ist.

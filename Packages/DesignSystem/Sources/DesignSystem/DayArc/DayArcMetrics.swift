@@ -117,6 +117,18 @@ public struct DayArcMetrics: Hashable, Sendable {
         timeFontSize: 0, timeScales: false, tabularTimes: false, contentBottomInset: 0, showsTimes: false
     )
 
+    /// `ARCS.wapp`: der Bogen der Seite „Jetzt“ auf der Apple Watch (Spec § 14.2, seit Phase 21), 196 × 124 pt: Gebete
+    /// 18 pt mit 11-pt-Symbol, das laufende 21 pt mit 12-pt-Symbol und Schein (14 pt), Spur 7 pt, Verbotszeiten 7 pt auf
+    /// der Spur, Knopf 5,5 pt; keine Uhrzeiten. Gebet und Countdown stehen 2 pt über der Unterkante (`.w-arc-t`).
+    public static let watch = DayArcMetrics(
+        size: CGSize(width: 196, height: 124), center: CGPoint(x: 98, y: 112), radius: 90, endAngle: 0.42,
+        markerRadius: 9, currentMarkerRadius: 10.5, symbolSize: 11, currentSymbolSize: 12,
+        glowRadius: 14, knobRadius: 5.5,
+        timeBox: .zero, timeGap: 0, timeBelow: 0, kerahatInset: 0,
+        trackWidth: 7, kerahatWidth: 7, kerahatOnTrack: true, ringWidth: 1.5,
+        timeFontSize: 0, timeScales: false, tabularTimes: false, contentBottomInset: 2, showsTimes: false
+    )
+
     // MARK: - Geometrie
 
     /// Winkel des Bogens im Bogenmaß.

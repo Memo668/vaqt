@@ -272,20 +272,8 @@ public struct LaunchOptions: Equatable, Sendable {
     /// und läuft weiter. Datum und Uhrzeit gelten in der Zeitzone der Stadt, ohne Stadt in der des Geräts.
     /// Fehlt das Datum, gilt heute; fehlt die Uhrzeit, gilt die aktuelle.
     public func makeClock(system: any AppClock = SystemClock(), deviceTimeZone: TimeZone = .current) -> any AppClock {
-        guard effectiveDate != nil || time != nil else { return system }
         let timeZone = effectiveCity.flatMap { TimeZone(identifier: $0.timeZoneIdentifier) } ?? deviceTimeZone
-        let systemNow = system.now
-        let today = CalendarDay(systemNow, in: timeZone)
-        let day = effectiveDate ?? today
-
-        let start: Date
-        if let time {
-            start = day.date(at: time, in: timeZone)
-        } else {
-            let sinceMidnight = systemNow.timeIntervalSince(today.date(at: .midnight, in: timeZone))
-            start = day.date(at: .midnight, in: timeZone).addingTimeInterval(sinceMidnight)
-        }
-        return DebugClock(startingAt: start, systemNow: systemNow)
+        return DebugClock.clock(day: effectiveDate, time: time, timeZone: timeZone, system: system)
     }
 
     /// Liest den Wert hinter einem Argument. Fehlt er oder passt er nicht, wird das als Problem notiert.

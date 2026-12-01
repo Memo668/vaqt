@@ -18,6 +18,12 @@ DEST := platform=iOS Simulator,name=$(SIM)
 # und quer) oder closed (außen). Auf- und zuklappen geht nur in Device Hub.
 DUO_SIM ?= iPhone Duo
 MODE    ?= open
+# Simulator der Apple Watch (Phase 21): 46 mm wie die Referenzbilder design/screenshots/watch/ (208 × 248 pt), gekoppelt
+# mit SIM. Ein anderer: make test WATCH_SIM='Apple Watch Ultra 4 (49mm)'
+WATCH_SIM  ?= Apple Watch Series 12 (46mm)
+WATCH_DEST := platform=watchOS Simulator,name=$(WATCH_SIM)
+# Startargumente der Uhr für `make run-watch`; Standard ist watch/w-10.
+WATCH_ARGS ?= -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25
 # Varianten für `make capture` (scripts/capture-matrix): <sprache>[-<größe>][-dark][-rtl]
 VARIANTS ?= de tr en es
 
@@ -26,6 +32,7 @@ BUILD_ROOT ?= $(if $(wildcard $(EXTERN)),$(EXTERN)/Builds/NamazVakti,$(HOME)/Lib
 DERIVED    := $(BUILD_ROOT)/DerivedData
 CORE_BUILD := $(BUILD_ROOT)/spm-PrayerCore
 APP        := $(DERIVED)/Build/Products/Debug-iphonesimulator/Gebetszeiten.app
+WATCH_APP  := $(DERIVED)/Build/Products/Debug-watchsimulator/GebetszeitenWatch.app
 # Release-Archiv für TestFlight (`make archive`), wie die Build-Daten auf der externen Platte.
 ARCHIVE    := $(BUILD_ROOT)/Archives/Gebetszeiten.xcarchive
 
@@ -56,8 +63,9 @@ TIME ?= 14:25
 SHOT ?= screenshots-out/screenshot.png
 
 XCODEBUILD := xcodebuild -project $(PROJECT) -scheme $(SCHEME) -destination '$(DEST)' -derivedDataPath '$(DERIVED)'
+XCODEBUILD_WATCH := xcodebuild -project $(PROJECT) -scheme GebetszeitenWatch -destination '$(WATCH_DEST)' -derivedDataPath '$(DERIVED)'
 
-.PHONY: help project strings check-strings check-icons build test test-core coverage archive boot run statusbar screenshot compare compare-today compare-qibla compare-guide compare-walk compare-verses compare-qada compare-settings compare-system compare-language compare-duo harness capture clean
+.PHONY: help project strings check-strings check-icons build test test-core test-watch coverage archive boot run boot-watch run-watch statusbar screenshot compare compare-today compare-qibla compare-guide compare-walk compare-verses compare-qada compare-settings compare-system compare-language compare-duo compare-watch harness capture clean
 
 help: ## Diese Übersicht
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -74,11 +82,15 @@ check-strings: ## Prüfen, ob String Catalog und L10n.swift zum Prototyp passen
 check-icons: ## Prüfen, ob App-Icons, Bildsatz AppMark und project.yml zu den Grundfarben passen (Phase 20)
 	scripts/app-mark --check
 
-build: project ## App für den Simulator bauen
+build: project ## App für den Simulator bauen (samt der App für die Apple Watch, die sie einbettet)
 	$(XCODEBUILD) build
 
-test: project check-strings check-icons ## Alle Tests im Simulator, vorher der Abgleich der Texte und Icons
+test: project check-strings check-icons ## Alle Tests: iPhone-Simulator, dann Uhr-Simulator; vorher der Abgleich der Texte und Icons
 	$(XCODEBUILD) test
+	$(XCODEBUILD_WATCH) test
+
+test-watch: project ## Nur die Tests der Uhr und PrayerCore auf watchOS (Phase 21)
+	$(XCODEBUILD_WATCH) test
 
 test-core: ## Nur PrayerCore, ohne Simulator
 	swift test --package-path Packages/PrayerCore --scratch-path '$(CORE_BUILD)'
@@ -105,6 +117,16 @@ run: build boot ## App im Simulator starten (LANGUAGE=tr, ARGS='…' für andere
 	xcrun simctl install '$(SIM)' '$(APP)'
 	xcrun simctl launch --terminate-running-process '$(SIM)' $(BUNDLE_ID) \
 	  -AppleLanguages '($(LANGUAGE))' -AppleLocale $(LOCALE) $(ARGS)
+
+boot-watch: ## Simulator der Uhr starten
+	xcrun simctl boot '$(WATCH_SIM)' 2>/dev/null || true
+	xcrun simctl bootstatus '$(WATCH_SIM)' -b
+
+run-watch: project boot-watch ## App der Uhr im Simulator starten (LANGUAGE=tr, WATCH_ARGS='…' für andere Zustände)
+	$(XCODEBUILD_WATCH) build
+	xcrun simctl install '$(WATCH_SIM)' '$(WATCH_APP)'
+	xcrun simctl launch --terminate-running-process '$(WATCH_SIM)' $(BUNDLE_ID).watchkitapp \
+	  -AppleLanguages '($(LANGUAGE))' -AppleLocale $(LOCALE) $(WATCH_ARGS)
 
 statusbar: ## Statusleiste wie in den Referenzbildern (TIME=14:25)
 	xcrun simctl status_bar '$(SIM)' override --time '$(TIME)' \
@@ -157,6 +179,11 @@ compare-language: build boot ## Eine Sprache gegen den Prototyp in derselben Spr
 compare-duo: build ## iPhone Duo wie in duo/* aufnehmen und danebenlegen (MODE=open|closed, STATES='10 85'); auf- und zuklappen in Device Hub
 	xcrun simctl install '$(DUO_SIM)' '$(APP)'
 	SIM='$(DUO_SIM)' scripts/compare-duo $(MODE) $(STATES)
+
+compare-watch: project boot-watch ## App der Uhr wie in den Referenzbildern watch/w-10–w-40 aufnehmen und danebenlegen (STATES='10 30' für einzelne)
+	$(XCODEBUILD_WATCH) build
+	xcrun simctl install '$(WATCH_SIM)' '$(WATCH_APP)'
+	WATCH_SIM='$(WATCH_SIM)' scripts/compare-watch $(STATES)
 
 harness: build boot ## Skripte des UI-Hilfsprojekts ausführen (SCRIPTS='scripts/ui-harness/scripts/iphone-61-qada.txt …')
 	xcrun simctl install '$(SIM)' '$(APP)'

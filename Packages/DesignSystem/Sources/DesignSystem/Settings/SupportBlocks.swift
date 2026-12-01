@@ -27,7 +27,7 @@ public struct IconRowLabel: View {
                 .frame(width: SupportMetrics.rowSymbolBox)
                 .accessibilityHidden(true)
             RowTitle(title, detail: detail)
-                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+                .separatorAlignedToLeading()
         }
     }
 }

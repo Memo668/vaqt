@@ -19,6 +19,9 @@ public enum DayArcStyle: Hashable, Sendable {
     case liveActivitySmall(LiveActivityLook)
     /// Der Bogen des kleinen Widgets „Tagesbogen“ in den Farben der Zeiten-Seite (`ARCS.cpw`, `.arc-cpw`; Spec § 12.2).
     case smallWidget
+    /// Der Bogen der Seite „Jetzt“ auf der Apple Watch in den Farben der Zeiten-Seite, dunkel (`ARCS.wapp`, `.arc-wapp`;
+    /// Spec § 14.2, seit Phase 21).
+    case watch
 
     public var metrics: DayArcMetrics {
         switch self {
@@ -27,6 +30,7 @@ public enum DayArcStyle: Hashable, Sendable {
         case .liveWidget: .liveWidget
         case .lockScreen, .liveActivitySmall: .lockScreen
         case .smallWidget: .smallWidget
+        case .watch: .watch
         }
     }
 
@@ -37,6 +41,7 @@ public enum DayArcStyle: Hashable, Sendable {
         case .lockScreen: .lockScreen
         case .liveActivitySmall(let look): .live(look.colors, knobStrokeWidth: DayArcColors.smallKnobStrokeWidth)
         case .smallWidget: .smallWidget
+        case .watch: .watch
         }
     }
 }
@@ -206,6 +211,23 @@ struct DayArcColors {
             kerahat: Palette.kerahat, kerahatOpacity: 0.92, kerahatPastOpacity: 0.42, kerahatActiveOpacity: 1,
             knob: .white, knobStroke: Palette.accent, knobStrokeWidth: 2, knobShadow: nil,
             // Die Symbole sind gut 9 pt groß; wie im Sperrbildschirm-Widget erst so kräftig wie im Prototyp (`sw: 2.4`).
+            symbolWeight: .heavy
+        )
+    }
+
+    /// `.arc-wapp`: die Seite „Jetzt“ der Uhr (Spec § 14.2) in den Farben der Zeiten-Seite – die Uhr ist immer dunkel.
+    /// Der Knopf ist weiß mit einem 1,5 pt breiten schwarzen Ring und ohne Schatten; der Ring um eng liegende Gebete ist
+    /// schwarz wie der Grund.
+    static var watch: DayArcColors {
+        DayArcColors(
+            track: Palette.arcTrack, done: Palette.accent,
+            markerUpcoming: Palette.arcTrack, symbolUpcoming: Palette.accent,
+            markerBegun: Palette.accent, symbolBegun: Palette.onAccent,
+            glow: Palette.accent.opacity(0.16), ring: Color(RGBA.black),
+            time: .clear, timeCurrent: .clear,
+            kerahat: Palette.kerahat, kerahatOpacity: 0.92, kerahatPastOpacity: 0.42, kerahatActiveOpacity: 1,
+            knob: .white, knobStroke: Color(RGBA.black), knobStrokeWidth: 1.5, knobShadow: nil,
+            // 11 pt große Symbole mit `sw: 2.3` – kräftiger als auf der Zeiten-Seite, wie im kleinen Widget.
             symbolWeight: .heavy
         )
     }

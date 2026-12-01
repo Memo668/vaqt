@@ -1,0 +1,65 @@
+#!/bin/bash
+# Abgleich der App auf der Apple Watch mit design/screenshots/watch/w-* (Phase 21, Spec § 14).
+#
+# Startet die App der Uhr im Simulator (Apple Watch Series 12, 46 mm, 208 × 248 pt wie die Referenzbilder) in jedem
+# Zustand der Referenzbilder, nimmt den Bildschirm auf und legt ihn mit scripts/compare-shot neben die Referenz: oben
+# Referenz, Mitte Aufnahme, unten Unterschied. Die App der Uhr muss gebaut und installiert sein:
+#
+#   make compare-watch                alle Zustände
+#   scripts/compare-watch 10 30       nur diese Referenzbilder
+#
+# Ergebnis in screenshots-out/watch/ (oder OUT=…): app-<nr>.png (Aufnahmen) und compare-<nr>.png.
+#
+# Was nicht gleich sein kann:
+#   - Die Uhrzeit oben rechts zeichnet watchOS; der Simulator der Uhr kennt kein `status_bar override`. Sie zeigt die
+#     Zeit des Macs, die Referenz 14:25.
+#   - Der Countdown läuft ab dem Start; die Aufnahme kommt einige Sekunden später als in der Referenz (2:01:59).
+#   - Die Schrift: Der Prototyp zeichnet mit SF Pro (der Browser hat SF Compact nicht), die Uhr mit SF Compact.
+#
+# Der Simulator lässt sich mit WATCH_SIM='…' wählen, wie im Makefile. Aufnahmen nicht direkt auf Extern ablegen:
+# `simctl io … screenshot` hängt dort.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+WATCH_SIM="${WATCH_SIM:-Apple Watch Series 12 (46mm)}"
+BUNDLE_ID="${BUNDLE_ID:-$("$ROOT/scripts/bundle-id").watchkitapp}"
+REF="$ROOT/design/screenshots/watch"
+OUT="${OUT:-$ROOT/screenshots-out/watch}"
+ZOOM="${ZOOM:-3}"
+WAIT="${WAIT:-4}"
+
+# Nummer | Datei des Referenzbilds | Argumente (dazu immer Deutsch, Mock-Zeiten und der 10.11.2026)
+STATES='
+10|w-10-now|-debugTime 14:25 -debugTab now
+11|w-11-now-kerahat|-debugTime 16:05 -debugTab now
+12|w-12-now-before-fajr|-debugTime 05:14 -debugTab now
+13|w-13-now-ocean|-debugTime 14:25 -debugTab now -debugAccent ocean
+14|w-14-now-kerahat-warm|-debugTime 16:05 -debugTab now -debugAccent orange
+20|w-20-today|-debugTime 14:25 -debugTab today
+21|w-21-today-kerahat|-debugTime 16:05 -debugTab today
+22|w-22-today-maliki|-debugTime 14:25 -debugTab today -debugMadhab maliki
+30|w-30-qibla|-debugTime 14:25 -debugTab qibla -debugQiblaHeading 98
+31|w-31-qibla-aligned|-debugTime 14:25 -debugTab qibla -debugQiblaHeading 137
+32|w-32-qibla-outside|-debugTime 14:25 -debugTab qibla -debugQiblaHeading 60
+33|w-33-qibla-mecca|-debugCity mecca -debugTime 15:42 -debugTab qibla -debugQiblaHeading 138
+40|w-40-no-state|-debugNoState -debugTime 14:25
+'
+
+mkdir -p "$OUT"
+xcrun simctl bootstatus "$WATCH_SIM" -b >/dev/null
+
+echo "$STATES" | while IFS='|' read -r number file arguments; do
+  [ -n "$number" ] || continue
+  if [ $# -gt 0 ] && ! printf '%s\n' "$@" | grep -qx "$number"; then continue; fi
+  case "$arguments" in *-debugNoState*) base=() ;; *) base=(-debugFixtureTimes) ;; esac
+  # shellcheck disable=SC2086
+  xcrun simctl launch --terminate-running-process "$WATCH_SIM" "$BUNDLE_ID" \
+    -AppleLanguages '(de)' -AppleLocale de_DE -debugDate 2026-11-10 ${base[@]+"${base[@]}"} $arguments >/dev/null
+  sleep "$WAIT"
+  xcrun simctl io "$WATCH_SIM" screenshot "$OUT/app-$number.png" >/dev/null 2>&1
+  printf '  watch/%-24s ' "$file"
+  "$ROOT/scripts/compare-shot" --ref "$REF/$file.png" --ref-rect 0,0,208,248 --ref-points 208 \
+    --shot "$OUT/app-$number.png" --shot-rect 0,0,208,248 --shot-points 208 \
+    --out "$OUT/compare-$number.png" --zoom "$ZOOM" | head -1
+done
+
+echo "Ergebnis in $OUT"

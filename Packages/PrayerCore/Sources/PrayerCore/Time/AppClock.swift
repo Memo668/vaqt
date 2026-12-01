@@ -64,5 +64,27 @@ public struct DebugClock: AppClock {
     public func deviceDate(for date: Date) -> Date {
         date.addingTimeInterval(-offset)
     }
+
+    /// Die Uhr zu `-debugDate` und `-debugTime` – für die App und, seit Phase 21, für die Uhr.
+    ///
+    /// Ohne Datum und Uhrzeit ist es `system`. Sonst beginnt die Uhr beim gewünschten Zeitpunkt und läuft weiter.
+    /// Datum und Uhrzeit gelten in `timeZone`. Fehlt das Datum, gilt heute; fehlt die Uhrzeit, gilt die aktuelle.
+    public static func clock(
+        day: CalendarDay?, time: ClockTime?, timeZone: TimeZone, system: any AppClock = SystemClock()
+    ) -> any AppClock {
+        guard day != nil || time != nil else { return system }
+        let systemNow = system.now
+        let today = CalendarDay(systemNow, in: timeZone)
+        let day = day ?? today
+
+        let start: Date
+        if let time {
+            start = day.date(at: time, in: timeZone)
+        } else {
+            let sinceMidnight = systemNow.timeIntervalSince(today.date(at: .midnight, in: timeZone))
+            start = day.date(at: .midnight, in: timeZone).addingTimeInterval(sinceMidnight)
+        }
+        return DebugClock(startingAt: start, systemNow: systemNow)
+    }
 }
 #endif

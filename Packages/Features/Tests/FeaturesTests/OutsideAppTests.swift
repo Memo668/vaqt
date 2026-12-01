@@ -241,7 +241,8 @@ struct OutsideAppTests {
         #expect(!environment.plansLiveActivities)
         #expect(environment.liveActivityDebugStart == nil)
         #expect(environment.liveActivityScheduler is SystemLiveActivityScheduler)
-        #expect(environment.widgetPublisher is AppGroupWidgetPublisher)
+        // Seit Phase 21 geht der Stand auch an die Uhr – mit Mock-Zeiten, damit ein gekoppelter Simulator dieselben Zahlen zeigt.
+        #expect(Self.publishesToAppGroupAndWatch(environment.widgetPublisher))
         #expect(environment.widgetDebug == WidgetSync.Debug(fixtureTimes: true, highLatitude: true))
     }
 
@@ -261,7 +262,14 @@ struct OutsideAppTests {
         #expect(environment.plansLiveActivities)
         #expect(environment.widgetDebug == nil)
         #expect(AppEnvironment.live.liveActivityScheduler is SystemLiveActivityScheduler)
-        #expect(AppEnvironment.live.widgetPublisher is AppGroupWidgetPublisher)
+        #expect(Self.publishesToAppGroupAndWatch(AppEnvironment.live.widgetPublisher))
+    }
+
+    /// Der Stand geht in die App Group (Widgets, Live-Aktivität) und an die Apple Watch (Phase 21, Spec § 14.1).
+    static func publishesToAppGroupAndWatch(_ publisher: any WidgetPublishing) -> Bool {
+        guard let combined = publisher as? CombinedWidgetPublisher else { return false }
+        return combined.publishers.contains { $0 is AppGroupWidgetPublisher }
+            && combined.publishers.contains { ($0 as? WatchSync) === WatchSync.shared }
     }
 }
 

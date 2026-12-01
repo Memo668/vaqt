@@ -27,14 +27,19 @@ extension View {
 
 private struct VerticalBarEdgeReader: ViewModifier {
     func body(content: Content) -> some View {
+        #if os(iOS)
         if #available(iOS 27.1, *) {
             content.modifier(SystemVerticalBarEdge())
         } else {
             content
         }
+        #else
+        content
+        #endif
     }
 }
 
+#if os(iOS)
 @available(iOS 27.1, *)
 private struct SystemVerticalBarEdge: ViewModifier {
     @Environment(\.toolbarVerticalEdge) private var edge
@@ -43,6 +48,7 @@ private struct SystemVerticalBarEdge: ViewModifier {
         content.environment(\.verticalBarEdge, edge)
     }
 }
+#endif
 
 private struct PageArrangementReader: ViewModifier {
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -91,6 +97,7 @@ struct ContentGeometry: Equatable, Sendable {
     init(_ proxy: GeometryProxy) {
         width = proxy.size.width
         height = proxy.size.height
+        #if os(iOS)
         if #available(iOS 27.1, *) {
             // Flach aufgeklappt meldet das System den Falz als inaktiv; die Spalten treffen sich dort
             // trotzdem (Design Spec § 8).
@@ -107,5 +114,9 @@ struct ContentGeometry: Equatable, Sendable {
         } else {
             fold = nil
         }
+        #else
+        // Die Uhr hat keinen Falz.
+        fold = nil
+        #endif
     }
 }

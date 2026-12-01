@@ -9,6 +9,8 @@ struct GebetszeitenApp: App {
     init() {
         // Mitteilungen auch bei offener App zeigen; der Delegate muss vor dem Ende des Starts stehen.
         NotificationPresenter.install()
+        // Die Verbindung zur Apple Watch, bevor der erste Stand hinausgeht (Spec § 14.1).
+        WatchSync.shared.activate()
     }
 
     var body: some Scene {

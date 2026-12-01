@@ -79,7 +79,7 @@ public struct GuideWalkScreen: View {
     private var topBar: some View {
         HStack(spacing: WalkMetrics.topBarGap) {
             GlassCircleButton(systemImage: "xmark", label: L10n.close, size: .regular, action: onClose)
-                .keyboardShortcut(.cancelAction)
+                .cancelShortcut()
                 .walkFocus(focus, .close)
             VStack(spacing: 0) {
                 Text(walk.prayer.localizedName)

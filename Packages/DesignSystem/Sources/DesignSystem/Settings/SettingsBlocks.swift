@@ -28,7 +28,7 @@ public struct PrayerNotificationRow: View {
                 .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
                 .foregroundStyle(Palette.label)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+                .separatorAlignedToLeading()
             SegmentedControl(
                 prayer.localizedName,
                 segments: BellState.allCases.map {

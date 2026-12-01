@@ -177,8 +177,13 @@ extension TypeScale {
 
     /// Die Maße des Textstils, wie das System sie für `size` vorgibt.
     func metrics(for size: DynamicTypeSize) -> Metrics {
+        #if os(iOS)
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
         let font = UIFont.preferredFont(forTextStyle: uiTextStyle, compatibleWith: traits)
+        #else
+        // Auf der Uhr gilt die Größe, die gerade eingestellt ist; ihre Seiten setzen die Schrift selbst (Spec § 14).
+        let font = UIFont.preferredFont(forTextStyle: uiTextStyle)
+        #endif
         return Metrics(
             pointSize: font.pointSize,
             lineHeight: font.lineHeight,

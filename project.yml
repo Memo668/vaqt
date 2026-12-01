@@ -11,6 +11,8 @@ options:
   bundleIdPrefix: com.example
   deploymentTarget:
     iOS: "26.0"
+    # Die App auf der Apple Watch (Phase 21, Spec § 14).
+    watchOS: "26.0"
   developmentLanguage: de
   createIntermediateGroups: true
   groupSortPosition: top
@@ -115,6 +117,8 @@ targets:
       - package: DesignSystem
       - package: PrayerCore
       - target: GebetszeitenWidgets
+      # Die App auf der Uhr (Phase 21): nur zusammen mit dieser App installierbar, deshalb eingebettet.
+      - target: GebetszeitenWatch
 
   GebetszeitenWidgets:
     type: app-extension
@@ -143,6 +147,64 @@ targets:
       properties:
         com.apple.security.application-groups: [$(APP_GROUP_ID)]
     dependencies:
+      - package: DesignSystem
+      - package: PrayerCore
+
+  # Die App auf der Apple Watch (Phase 21, Spec § 14): drei Seiten, sie rechnet selbst; Ort und Einstellungen schickt
+  # das iPhone über WatchConnectivity. Nur zusammen mit der iPhone-App installierbar (eingebettet, siehe oben).
+  GebetszeitenWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Watch
+      # Dasselbe Icon wie auf dem iPhone, rund (Icon Composer kennt watchOS); die Grundfarbe für den Start.
+      - path: App/AppIcon.icon
+      - path: App/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Im Archiv steckt die Uhr in der iPhone-App, nicht daneben.
+        SKIP_INSTALL: YES
+    info:
+      path: Watch/Info.plist
+      properties:
+        # Wie die App (Spec § 9.13).
+        CFBundleDisplayName: Vaqt
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [de, tr, en, es, fr, nl, bs, sq, ar, ur, id, ms, bn, fa, ru, it]
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(APP_BUNDLE_ID)
+        # Nur mit der App auf dem iPhone (Bauplan, entschieden am 25.11.2026).
+        WKRunsIndependentlyOfCompanionApp: false
+        # Die App Group der Uhr: Sie gilt nur auf der Uhr. Darin liegt der Stand vom iPhone – für die App und die
+        # Komplikationen (Phase 22). Dieselbe Kennung wie auf dem iPhone, damit WidgetState sie gleich findet.
+        AppGroupIdentifier: $(APP_GROUP_ID)
+        # Wie die App: keine eigene Verschlüsselung (docs/APP-STORE.md).
+        ITSAppUsesNonExemptEncryption: false
+    entitlements:
+      path: Watch/GebetszeitenWatch.entitlements
+      properties:
+        com.apple.security.application-groups: [$(APP_GROUP_ID)]
+    dependencies:
+      - package: DesignSystem
+      - package: PrayerCore
+
+  # Tests der Uhr im Simulator der Apple Watch: Stand annehmen und speichern, Debug-Startargumente (Phase 21).
+  GebetszeitenWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    sources:
+      - path: WatchTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).watchkitapp.tests
+        # Ein Test-Bundle braucht eine Info.plist; ohne eigene Einträge erzeugt Xcode sie.
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: GebetszeitenWatch
       - package: DesignSystem
       - package: PrayerCore
 
@@ -176,3 +238,23 @@ schemes:
         - package: Features/FeaturesTests
     archive:
       config: Release
+  # Die Uhr allein (Phase 21): Debug-Startargumente zum An- und Abhaken; Tests der Uhr und PrayerCore auf watchOS.
+  GebetszeitenWatch:
+    build:
+      targets:
+        GebetszeitenWatch: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "-debugFixtureTimes": false
+        "-debugDate 2026-11-10": false
+        "-debugTime 14:25": false
+        "-debugCity berlin": false
+        "-debugTab now": false
+        "-debugQiblaHeading 137": false
+        "-debugNoState": false
+    test:
+      config: Debug
+      targets:
+        - GebetszeitenWatchTests
+        - package: PrayerCore/PrayerCoreTests

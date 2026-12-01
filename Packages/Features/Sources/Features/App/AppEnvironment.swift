@@ -153,11 +153,17 @@ public struct AppEnvironment: Sendable {
             qadaStorage: .userDefaults(suiteName: nil),
             notificationAuthorizer: SystemNotificationAuthorizer(),
             notificationScheduler: SystemNotificationScheduler(),
-            widgetPublisher: AppGroupWidgetPublisher(suiteName: appGroupIdentifier),
+            widgetPublisher: outsidePublisher,
             liveActivityScheduler: SystemLiveActivityScheduler(),
             alarmScheduler: SystemFajrAlarmScheduler(),
             appIcons: .system
         )
+    }
+
+    /// Wohin der Stand geht: in die App Group für Widgets und Live-Aktivität und seit Phase 21 an die Apple Watch
+    /// (`WatchSync`, Spec § 14.1).
+    static var outsidePublisher: any WidgetPublishing {
+        CombinedWidgetPublisher([AppGroupWidgetPublisher(suiteName: appGroupIdentifier), WatchSync.shared])
     }
 
     /// Die Umgebung beim Start der App. In DEBUG-Builds gelten die Debug-Startargumente.
@@ -256,8 +262,8 @@ extension AppEnvironment {
         }
         asksForNotificationsAtLaunch = options.notifications
         // Die Widgets zeigen dieselben Zeiten wie die App: Mock-Zeiten und Debug-Uhr gehen mit in die App
-        // Group.
-        widgetPublisher = AppGroupWidgetPublisher(suiteName: Self.appGroupIdentifier)
+        // Group – und seit Phase 21 an die Uhr, damit ein gekoppelter Simulator dieselben Zahlen zeigt.
+        widgetPublisher = Self.outsidePublisher
         widgetDebug = options.fixtureTimes
             ? WidgetSync.Debug(fixtureTimes: true, highLatitude: options.highLatitude) : nil
         // Mit Mock-Zeiten plant die App Live-Aktivitäten nur mit `-debugLiveActivity`, damit Aufnahmen keine
