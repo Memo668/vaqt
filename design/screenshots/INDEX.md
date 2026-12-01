@@ -19,6 +19,8 @@ Wenn nichts anderes steht: Deutsch, hell, Berlin, 14:25 (Asr aktiv).
 
 **Spec v0.14 (Phase 20, Nachtrag, 26.11.2026, § 13.1):** Die Symbole im App-Icon sind eigene Zeichnungen („Vertraut“) statt SF Symbols. Neu aufgenommen sind alle Bilder mit dem Icon: `iphone/01-onboarding-1-welcome` und `72-settings-bottom` (je hell und dunkel), `87-settings-style*`, `system/91`–`99` (alle 22) und aus Phase 19 `carplay/cp-21` (hell und dunkel) und `cp-40`–`cp-43`. Die übrigen Bilder sind gleich geblieben: alle 138 Zustände aus dem neuen Prototyp aufgenommen und Pixel für Pixel verglichen; `iphone/16-home-after-isha-dark` weicht wie in v0.13 in wenigen Pixeln ab (Rauschen beim Zeichnen) und bleibt.
 
+**Spec v0.15 (Phase 21, 01.12.2026, § 14):** Neu ist der Ordner `watch/` mit der App auf der Apple Watch (Abschnitt unten), 208 × 248 pt (46 mm), 2x, ohne runde Ecken wie die Aufnahme des Simulators. Kopf, Uhrzeit und Punkte der Seiten wie in watchOS 27.2 gemessen. Die übrigen Bilder bleiben: Alle 138 bisherigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen – gleich bis auf das Rauschen der Aufnahme (einzelne Zustände der Live-Aktivität bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4700; so weichen auch zwei Aufnahmen desselben Prototyps voneinander ab).
+
 **Nachtrag 16.11.2026 (Spec § 9.14):** Der Sonnenaufgang steht als Punkt im Bogen, gleich groß wie die Gebete. Neu aufgenommen sind deshalb `iphone/10`–`23` sowie `system/90`, `91`, `93`, `94` und `96`. Die Bilder unter `duo/*` sind weiter von v0.7 und zeigen den Bogen noch ohne Sonnenaufgang.
 
 **Phase 14 (15.11.2026):** `system/90`–`96` aus dem Prototyp v0.8 neu (Ansichten `widgets`, `live` und die der Mitteilungen; `screen` in `capture-prototype.mjs` wählt den Bildschirm): Rechteck mit Mini-Bogen, Widget „Live“ über dem mittleren, Kerahat auf der Spur der Live-Aktivität, App-Symbol im Kopf und in den Mitteilungen. Wegen des Namens „Vaqt“ (Spec § 9.13) neu: `04` (Dialog des Systems, jetzt auch aus dem Prototyp), `05`, `71`, `72`, `83` (Texte mit `{app}`). Nach dem Änderungswunsch zum Rechteck (Stil der Live-Aktivität, Spec § 9.11) noch einmal neu: `90`, `93`, `96`.
@@ -246,3 +248,23 @@ Aus der Ansicht „CarPlay“ des Prototyps (`scripts/capture-prototype cp-`), n
 | `duo/open-70-settings.png` | iPhone Duo open (inner 7.6″): Settings (Back at the top of the bar column) |
 | `duo/open-85-sheet-city.png` | iPhone Duo open (inner 7.6″): city sheet |
 | `duo/open-11-home-dark.png` | iPhone Duo open (inner 7.6″): Zeiten dark |
+
+## Apple Watch – Phase 21 (Spec v0.15 § 14)
+
+Aus der Ansicht „Apple Watch“ des Prototyps, nur der Bildschirm der Uhr (46 mm, 208 × 248 pt). Deutsch, Berlin, 10.11.2026, Mock-Zeiten; um 14:25 läuft Asr, um 16:05 die Verbotszeit vor Maghrib. Die Uhrzeit oben rechts zeichnet watchOS; der Simulator zeigt die des Macs (kein `status_bar override` für die Uhr). Abgleich: `make compare-watch`.
+
+| Datei | Zeigt |
+|---|---|
+| `watch/w-10-now.png` | Page „Jetzt“ at 14:25: place with arrow, the arc (`ARCS.wapp`), „Maghrib · 16:27“ and the countdown, the Hijri date |
+| `watch/w-11-now-kerahat.png` | Same at 16:05: „Verbotszeit bis 16:27“ under the arc |
+| `watch/w-12-now-before-fajr.png` | Same at 05:14: Isha of yesterday still running, countdown to Fajr |
+| `watch/w-13-now-ocean.png` | Same in the accent Ozean (title, arc) |
+| `watch/w-14-now-kerahat-warm.png` | 16:05 with the accent Orange: the prohibited time violet |
+| `watch/w-20-today.png` | Page „Heute“: the six times, Asr current, prohibited times under Sunrise, Dhuhr and Asr (the list scrolls; method and „Einstellungen kommen vom iPhone“ below) |
+| `watch/w-21-today-kerahat.png` | Same at 16:05: „Verbotszeit bis 16:27“ bold under Asr |
+| `watch/w-22-today-maliki.png` | Same with the madhab Maliki: no window before Dhuhr, 20 minutes after sunrise and before Maghrib |
+| `watch/w-30-qibla.png` | Page „Qibla“, heading 98°: within the tolerance range ±40° |
+| `watch/w-31-qibla-aligned.png` | Heading 137°: aligned, lubber line in accent |
+| `watch/w-32-qibla-outside.png` | Heading 60°: „Nach rechts drehen 77°“ |
+| `watch/w-33-qibla-mecca.png` | In Mecca: no needle, only `inMecca` |
+| `watch/w-40-no-state.png` | Without a state from the iPhone: „Öffne Vaqt einmal auf dem iPhone.“ |

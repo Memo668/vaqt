@@ -1218,6 +1218,88 @@ button.row:disabled{color:var(--label-3)}
 .sb-slot{position:relative;flex:none;width:310px;height:310px}
 .sb-scr{--cp-ph:rgba(120,120,128,.3)}
 
+/* =====================================================================
+   PHASE 21 (01.12.2026, Spec § 14): APPLE WATCH – DIE APP
+   Aus dem Vorschlag „CarPlay und Apple Watch“ vom 24.11.2026 nur die App: die Seiten „Jetzt“, „Heute“ und „Qibla“, dazu neu
+   die Seite ohne Stand vom iPhone. Zifferblätter und Smart Stack kommen in Phase 22. Angepasst an „Stil“ (§ 11.7: Grundfarbe,
+   violette Verbotszeit bei Orange, Gold und Sand) und an die Rechtsschule (§ 11.6).
+   Bildschirm 46 mm = 208 × 248 pt, immer dunkel. Titel oben links, Uhrzeit oben rechts und die Punkte der Seiten zeichnet
+   watchOS. Die Uhr schreibt in SF Compact; der Browser hat sie meist nicht und nimmt SF Pro.
+   ===================================================================== */
+:root{--font-compact:"SF Compact Text","SF Compact",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-compact-r:"SF Compact Rounded",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+/* Rahmen der Uhr (angenähert) */
+.w-dev{position:absolute;left:0;top:0;width:240px;height:280px;padding:16px;border-radius:66px;transform:scale(var(--s));transform-origin:0 0;
+  background:linear-gradient(150deg,#3b3b3e 0%,#1b1b1d 45%,#0a0a0b 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 5px #050505,0 34px 60px -22px rgba(0,0,0,.42),0 14px 30px -18px rgba(0,0,0,.4)}
+.w-crown{position:absolute;right:-8px;top:66px;width:11px;height:40px;border-radius:4px;background:linear-gradient(90deg,#1c1c1e,#58585d 60%,#2a2a2c);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.w-btn{position:absolute;right:-4px;top:136px;width:5px;height:56px;border-radius:3px;background:#2a2a2c}
+.wscr{--wt:min(var(--ts),1.25);position:relative;width:208px;height:248px;overflow:hidden;isolation:isolate;border-radius:50px;background:#000;color:#fff;
+  font-family:var(--font-compact);text-align:start;letter-spacing:-.1px}
+/* Von watchOS gezeichnet, wie im Simulator gemessen (watchOS 27.2, 46 mm): die Uhrzeit oben rechts, darunter links der Titel
+   der Seite in der Grundfarbe (ein Eintrag der Werkzeugleiste, `topBarLeading`), rechts die Punkte der Seiten neben der Krone */
+.w-bar{position:absolute;z-index:3;inset:0 0 auto 0;height:48px;pointer-events:none}
+.w-title{position:absolute;inset-inline-start:16px;top:26.5px;max-width:120px;overflow:hidden;color:var(--accent);
+  font:600 calc(15px*var(--wt))/1.2 var(--font-compact);white-space:nowrap;text-overflow:ellipsis}
+.w-clock{position:absolute;inset-inline-end:16px;top:15.5px;font:600 16px/1.2 var(--font-compact);font-variant-numeric:tabular-nums}
+.w-dots{position:absolute;z-index:3;inset-inline-end:2px;top:57px;display:flex;flex-direction:column;gap:2px}
+.w-dots i{display:block;width:6px;height:6px;border-radius:3px;background:#5C5C5C}
+.w-dots i.on{background:#fff}
+/* Seite „Jetzt“ (§ 14.2): Ort, Bogen mit Gebet und Countdown, laufende Verbotszeit, Datum im Hidschra-Kalender */
+.w-page{position:absolute;top:43.5px;left:6px;right:6px;bottom:8px;display:flex;flex-direction:column;align-items:center;text-align:center}
+/* `.w-place`, nicht `.w-city`: so heißt schon der Ort im kleinen Widget des iPhones */
+.w-place{display:flex;align-items:center;gap:4px;max-width:100%;font:500 calc(13px*var(--wt))/1.2 var(--font-compact);color:var(--label-2);white-space:nowrap}
+.w-place span{overflow:hidden;text-overflow:ellipsis}
+.w-place .ic{flex:none;color:var(--accent)}
+.w-arcbox{position:relative;flex:none;width:196px;height:124px;margin-top:2px}
+.w-arc-t{position:absolute;left:0;right:0;bottom:2px;text-align:center}
+.w-arc-name{font:600 calc(14px*var(--wt))/1.2 var(--font-compact);color:var(--label-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-arc-cd{font:600 calc(32px*var(--wt))/1.05 var(--font-compact-r);letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.w-k{display:flex;align-items:center;justify-content:center;gap:5px;min-height:1.3em;margin:6px 0 0;font:600 calc(13px*var(--wt))/1.25 var(--font-compact);color:var(--kerahat-text)}
+.w-k .k-dot,.w-row-k .k-dot{margin:0;width:7px;height:7px;opacity:1}
+.w-date{margin:auto 0 0;max-width:100%;overflow:hidden;font:500 calc(12px*var(--wt))/1.3 var(--font-compact);color:var(--label-2);white-space:nowrap;text-overflow:ellipsis}
+/* Bogen der Uhr (ARCS.wapp): Spur und Verbotszeiten 7 pt, Knopf weiß mit schwarzem Ring und ohne Schatten */
+.arc-wapp .arc-track,.arc-wapp .arc-done,.arc-wapp .arc-k.on-track{stroke-width:7}
+.arc-wapp .pm.is-tight .pm-c{stroke:#000}
+.arc-wapp .arc-now{filter:none}
+.arc-wapp .arc-now circle{fill:#fff;stroke:#000;stroke-width:1.5}
+/* Seite „Heute“ (§ 14.3): die sechs Zeiten wie auf dem iPhone, die Verbotszeiten unter Sonnenaufgang, Dhuhr und Asr */
+/* Scrollbare Inhalte lässt watchOS tiefer beginnen (62 pt) und rückt sie 2 pt mehr ein: die Zeilen 11 pt vom Rand */
+.w-scroll{position:absolute;top:62px;left:0;right:0;bottom:0;overflow-y:auto;padding:2px 11px 24px;scrollbar-width:none}
+.w-scroll::-webkit-scrollbar{display:none}
+.w-list{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.w-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:1px;min-height:calc(36px*var(--wt));padding:6px 10px;
+  border-radius:16px;background:#1C1C1E;font:500 calc(14.5px*var(--wt))/1.2 var(--font-compact);letter-spacing:-.2px}
+.w-row.is-current{background:color-mix(in srgb,var(--accent) 34%,#1C1C1E)}
+.w-row.is-passed{color:var(--label-2)}
+.w-row-ic{display:grid;color:var(--accent)}
+.w-row.is-current .w-row-ic{color:#fff}
+.w-row.is-passed .w-row-ic{opacity:.6}
+.w-row-name{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.w-row-time{font-weight:600;font-variant-numeric:tabular-nums}
+.w-row-k{grid-column:1 / 4;display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;column-gap:6px;font:500 calc(11.5px*var(--wt))/1.25 var(--font-compact);color:var(--kerahat-text);font-variant-numeric:tabular-nums}
+.w-row-k .k-dot{justify-self:center}
+.w-row-k.is-now{font-weight:700}
+.w-foot{margin:10px 6px 0;font:400 calc(12px*var(--wt))/1.35 var(--font-compact);color:var(--label-2);text-align:center}
+/* Seite „Qibla“ (§ 14.4): der Kompass der Uhr mit dem Bereich ±40° (§ 9.5), nur auf Uhren mit Kompass */
+.wscr .compass{width:124px;height:124px;margin:6px auto 0;border-radius:50%}
+.wscr .compass .dial{overflow:visible}
+.wscr .lubber{top:-6px;width:2.5px;height:12px;margin-left:-1.25px;background:#fff}
+.wscr .compass.aligned .lubber{background:var(--accent)}
+.wscr .c-center{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.wscr .tick{stroke:rgba(235,235,245,.32);stroke-width:1.8}
+.wscr .tick.major{stroke:rgba(235,235,245,.75);stroke-width:2.8}
+.wscr .q-needle{stroke-width:4.5}
+.wq-lbl{fill:#fff;font:600 23px var(--font-compact);transform:rotate(var(--h,0deg));transform-box:fill-box;transform-origin:center}
+.wq-lbl.north{fill:var(--red)}
+.w-q-status{display:flex;align-items:center;justify-content:center;gap:4px;min-height:1.3em;margin:12px 0 0;font:600 calc(14px*var(--wt))/1.25 var(--font-compact);color:#fff}
+.w-q-status.tol,.w-q-status.ok{color:var(--accent)}
+.w-q-info{margin:1px 0 0;font:500 calc(12px*var(--wt))/1.3 var(--font-compact);color:var(--label-2);font-variant-numeric:tabular-nums}
+/* Ohne Stand vom iPhone (§ 14.5, neu): Symbol des iPhones und der Hinweis, Vaqt dort einmal zu öffnen */
+.w-empty{position:absolute;top:43.5px;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.w-empty .ic{color:var(--label-2)}
+.w-empty p{margin:0;font:600 calc(16px*var(--wt))/1.25 var(--font-compact)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
@@ -2167,6 +2249,28 @@ const NEW_2611 = {
   it:{styleIconTint:'Icona dell’app nel colore principale', styleIconFooter:'L’icona nella schermata Home cambia quando esci da questa pagina. iOS conferma ogni modifica con un avviso.'}
 };
 Object.keys(NEW_2611).forEach(k => Object.assign(T[k], NEW_2611[k]));
+/* ===== Phase 21 (01.12.2026, Spec § 14): Apple Watch – Fuß der Seite „Heute“, Hinweis auf der Seite „Qibla“, Seite ohne Stand vom iPhone =====
+   Deutsch, Türkisch und Englisch aus dem Vorschlag vom 24.11.2026 („Ohne Stand“ neu); die 13 weiteren Sprachen als KI-Entwurf (vor dem App Store von
+   Muttersprachlern prüfen). Anrede wie in den übrigen Texten der jeweiligen Sprache. */
+const NEW_0112 = {
+  de:{watchFromIphone:'Einstellungen kommen vom iPhone', watchHoldFlat:'Uhr waagerecht halten', watchOpenIphone:'Öffne {app} einmal auf dem iPhone.'},
+  tr:{watchFromIphone:'Ayarlar iPhone’dan gelir', watchHoldFlat:'Saati yatay tut', watchOpenIphone:'{app} uygulamasını iPhone’da bir kez aç.'},
+  en:{watchFromIphone:'Settings come from your iPhone', watchHoldFlat:'Hold your watch flat', watchOpenIphone:'Open {app} once on your iPhone.'},
+  es:{watchFromIphone:'Los ajustes vienen del iPhone', watchHoldFlat:'Mantén el reloj en horizontal', watchOpenIphone:'Abre {app} una vez en tu iPhone.'},
+  fr:{watchFromIphone:'Les réglages viennent de l’iPhone', watchHoldFlat:'Tenez la montre à plat', watchOpenIphone:'Ouvrez {app} une fois sur votre iPhone.'},
+  nl:{watchFromIphone:'Instellingen komen van je iPhone', watchHoldFlat:'Houd je horloge plat', watchOpenIphone:'Open {app} één keer op je iPhone.'},
+  bs:{watchFromIphone:'Postavke dolaze s iPhonea', watchHoldFlat:'Držite sat vodoravno', watchOpenIphone:'Otvorite {app} jednom na iPhoneu.'},
+  sq:{watchFromIphone:'Cilësimet vijnë nga iPhone', watchHoldFlat:'Mbajeni orën horizontalisht', watchOpenIphone:'Hapeni {app} një herë në iPhone.'},
+  ar:{watchFromIphone:'الإعدادات تأتي من iPhone', watchHoldFlat:'أمسك الساعة أفقيًا', watchOpenIphone:'افتح {app} مرة واحدة على iPhone.'},
+  ur:{watchFromIphone:'ترتیبات iPhone سے آتی ہیں', watchHoldFlat:'گھڑی کو افقی رکھیں', watchOpenIphone:'{app} کو ایک بار اپنے iPhone پر کھولیں۔'},
+  id:{watchFromIphone:'Pengaturan berasal dari iPhone', watchHoldFlat:'Pegang jam tangan secara datar', watchOpenIphone:'Buka {app} sekali di iPhone Anda.'},
+  ms:{watchFromIphone:'Tetapan datang daripada iPhone', watchHoldFlat:'Pegang jam tangan secara mendatar', watchOpenIphone:'Buka {app} sekali pada iPhone anda.'},
+  bn:{watchFromIphone:'সেটিংস iPhone থেকে আসে', watchHoldFlat:'ঘড়িটি সমতল করে ধরুন', watchOpenIphone:'আপনার iPhone-এ একবার {app} খুলুন।'},
+  fa:{watchFromIphone:'تنظیمات از iPhone می‌آید', watchHoldFlat:'ساعت را افقی نگه دارید', watchOpenIphone:'{app} را یک بار در iPhone خود باز کنید.'},
+  ru:{watchFromIphone:'Настройки берутся с iPhone', watchHoldFlat:'Держите часы горизонтально', watchOpenIphone:'Откройте {app} один раз на iPhone.'},
+  it:{watchFromIphone:'Le impostazioni arrivano dall’iPhone', watchHoldFlat:'Tieni l’orologio in piano', watchOpenIphone:'Apri {app} una volta sull’iPhone.'}
+};
+Object.keys(NEW_0112).forEach(k => Object.assign(T[k], NEW_0112[k]));
 const PLURAL = {
   de: {
     arcPrayers:{text:'{n}', n:{one:'{n} von 5 Gebetszeiten hat heute begonnen', other:'{n} von 5 Gebetszeiten haben heute begonnen'}},
@@ -2584,6 +2688,7 @@ const P = {
   pray:'<path d="M6 19.5V9.2a6 6 0 0 1 12 0v10.3z"/><path d="M9.2 19.5v-8.6a2.8 2.8 0 0 1 5.6 0v8.6"/><path d="M7.5 22v-1M10.5 22v-1M13.5 22v-1M16.5 22v-1"/>',
   drop:'<path d="M12 3.5c3.6 4.5 6 7.9 6 10.7a6 6 0 0 1-12 0c0-2.8 2.4-6.2 6-10.7z"/>',
   sparkle:'<path d="M12 4l1.8 4.7 4.7 1.8-4.7 1.8L12 17l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 15.5v4M16.5 17.5h4"/>',
+  iphone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.4 5.2h3.2"/>',
   heart:'<path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/>',
   book:'<path d="M4 5.6c2.6-1.2 5.3-1.1 8 .7 2.7-1.8 5.4-1.9 8-.7v13c-2.6-1.2-5.3-1.1-8 .7-2.7-1.8-5.4-1.9-8-.7z"/><path d="M12 6.3v13.4"/>',
   qada:'<path d="M4.6 12.5a7.5 7.5 0 1 0 2.3-6"/><path d="M4.3 3.8v3.6h3.6"/><path d="M12 8.2v4.1l2.8 1.8"/>',
@@ -3555,10 +3660,106 @@ function cwCarPlayHTML(){
     + cwFrame('cp-standby', 'StandBy (angenähert): iPhone quer, links das Widget einer anderen App, rechts Vaqt „Nächstes Gebet“ (der „Tagesbogen“ sieht hier genauso aus), vergrößert, immer dunkel', 872, 418, cwStandbyHTML(ph));
 }
 function cwLayout(){
-  if (S.view !== 'carplay') return false;
+  if (S.view !== 'carplay' && S.view !== 'watch') return false;
   const st = document.getElementById('stage'), availW = st.clientWidth - 48;
-  st.style.setProperty('--s', Math.max(.3, Math.min(1, availW/(CP[S.cpScreen].w + 28))).toFixed(3));
+  let s;
+  if (S.view === 'carplay') s = Math.max(.3, Math.min(1, availW/(CP[S.cpScreen].w + 28)));
+  else { const n = Math.max(1, Math.min(4, Math.floor((availW + 40)/(248 + 40)))); s = Math.max(.6, Math.min(1, (availW - (n - 1)*40)/(n*248))); }   // Phase 21: Uhr in Originalgröße
+  st.style.setProperty('--s', s.toFixed(3));
   return true;
+}
+
+/* =====================================================================
+   8c) PHASE 21 (01.12.2026, Spec § 14): APPLE WATCH – DIE APP
+   Aus dem Vorschlag „CarPlay und Apple Watch“ vom 24.11.2026: die App mit drei Seiten, senkrecht, die Krone blättert. Die Uhr
+   rechnet selbst (PrayerCore mit Adhan Swift); Ort, Stadt, Berechnung mit Rechtsschule, Verbotszeiten an oder aus, Sprache und
+   Stil schickt das iPhone. Ohne diesen Stand zeigt sie nur den Hinweis, Vaqt einmal auf dem iPhone zu öffnen. Mitteilungen
+   kommen nur vom iPhone; Zifferblätter und Smart Stack folgen in Phase 22. Quellen: docs/vorschlaege/2026-11-24/carplay-watch.md
+   ===================================================================== */
+/* Bogen der Seite „Jetzt“: Gebete 18 pt mit 11-pt-Symbol, das laufende 21 pt mit Schein, keine Uhrzeiten */
+ARCS.wapp = {w:196, h:124, cx:98, cy:112, r:90, a0:.42, m:9, mc:10.5, is:11, isc:12, sw:2.3, glow:14, knob:5.5, lw:0, lh:0, gap:0, below:0, k:0, times:false};
+/* Uhr 46 mm: Bildschirm 208 × 248 pt im Rahmen 240 × 280; immer dunkel, große Schrift bis 125 % */
+function wFrame(key, label, inner){
+  return cwFrame(key, label, 248, 280, `<div class="w-dev"><span class="w-crown"></span><span class="w-btn"></span>
+    <div class="wscr" data-theme="dark" dir="${S.rtl ? 'rtl' : 'ltr'}" lang="${S.lang}" style="--ts:${S.bigType ? 1.35 : 1}">${inner}</div></div>`);
+}
+const wBar = title => `<div class="w-bar"><span class="w-title">${title}</span><span class="w-clock" data-tick="clock">${fmtClock()}</span></div>`;
+const wDots = i => `<div class="w-dots" aria-hidden="true">${[0, 1, 2].map(j => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>`;
+/* Seite 1 „Jetzt“: der Pfeil vor dem Ort nur beim aktuellen Standort, wie auf dem iPhone */
+function wNowHTML(ph){
+  const nx = ph.next, k = activeKerahat(ph), auto = S.autoLocation && !S.locDenied;
+  return wBar(t('appName')) + `<section class="w-page" aria-label="${esc(t('appName'))}">
+    <div class="w-place">${auto ? ic('locFill',11) : ''}<span>${cityName()}</span></div>
+    <div class="w-arcbox" role="timer" aria-label="${esc(cwLabel(ph))}">${arcHTML(ph, 'wapp')}
+      <div class="w-arc-t" aria-hidden="true"><div class="w-arc-name">${t('p_' + nx.p)} · ${fmt(nx.at/60)}</div><div class="w-arc-cd" data-tick="cd">${cdDigital(ph.remaining)}</div></div></div>
+    <p class="w-k">${k ? `<i class="k-dot" aria-hidden="true"></i><span>${t('kerahatNow',{b:fmt(k.b)})}</span>` : ''}</p><p class="w-date">${hijriDate()}</p></section>` + wDots(0);
+}
+/* Seite 2 „Heute“: die sechs Zeiten wie auf dem iPhone, die Verbotszeiten nach der Rechtsschule unter Sonnenaufgang, Dhuhr und
+   Asr; darunter die Methode und woher die Einstellungen kommen */
+function wListHTML(ph){
+  const kN = activeKerahat(ph);
+  const rows = PRAYERS.map(p => {
+    const cur = !!(ph.current && ph.current.d === 0 && ph.current.p === p), passed = ph.passed[p] && !cur;
+    const w = S.kerahat && kerahatWins(ph.t).find(x => x.row === p), now = !!(w && kN && kN.id === w.id);
+    return `<li class="w-row ${cur ? 'is-current' : ''} ${passed ? 'is-passed' : ''}" ${cur ? 'aria-current="time"' : ''}>
+      <span class="w-row-ic">${ic(PICON[p],17)}</span><span class="w-row-name">${t('p_' + p)}</span><span class="w-row-time">${fmt(ph.t[p])}</span>
+      ${w ? `<span class="w-row-k ${now ? 'is-now' : ''}"><i class="k-dot" aria-hidden="true"></i><span>${now ? t('kerahatNow',{b:fmt(w.b)}) : t('kerahatRow',{r:`${fmt(w.a)}–${fmt(w.b)}`})}</span></span>` : ''}</li>`;
+  }).join('');
+  return wBar(t('today')) + `<div class="w-scroll" data-scroll="w-list"><ul class="w-list" aria-label="${esc(gregDate())}">${rows}</ul>
+    <p class="w-foot">${esc(methodObj().short)} · ${t('watchFromIphone')}</p></div>` + wDots(1);
+}
+/* Seite 3 „Qibla“: Kompass der Uhr; Pfeiltasten oder Ziehen drehen sie (Simulation). Darunter Richtung und Hinweis in zwei Zeilen;
+   in Mekka nur `inMecca` – dort gibt es keine Richtung. */
+function wDialSVG(q){
+  let s = '';
+  const pt = (r, x) => `${(r*Math.sin(x)).toFixed(1)} ${(-r*Math.cos(x)).toFixed(1)}`;
+  if (q != null){ const R = 98, a = Q_TOL*Math.PI/180; s += `<g transform="rotate(${q})"><path class="q-tol" d="M0 0 L${pt(R, -a)} A${R} ${R} 0 0 1 ${pt(R, a)} Z"/></g>`; }
+  for (let d = 0; d < 360; d += 10){ const a = d*Math.PI/180, major = d % 30 === 0;
+    s += `<line class="tick${major ? ' major' : ''}" x1="${(major ? 82 : 88)*Math.sin(a)}" y1="${-(major ? 82 : 88)*Math.cos(a)}" x2="${98*Math.sin(a)}" y2="${-98*Math.cos(a)}"/>`; }
+  const dirs = t('dirs');
+  for (let d = 0; d < 360; d += 90){ const a = d*Math.PI/180;
+    s += `<text class="wq-lbl${d === 0 ? ' north' : ''}" x="${(64*Math.sin(a)).toFixed(1)}" y="${(-64*Math.cos(a)).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${dirs[d/45]}</text>`; }
+  if (q != null) s += `<g transform="rotate(${q})" style="--q:${q}deg"><line class="q-needle" x1="0" y1="-10" x2="0" y2="-40"/><path class="q-head" d="M0 -52 L-7 -38 L7 -38 Z"/>
+    <g transform="translate(0 -114)"><g class="upright"><rect class="kaaba" x="-8" y="-8" width="16" height="16" rx="2"/><line class="kaaba-band" x1="-8" y1="-3" x2="8" y2="-3"/></g></g></g>`;
+  return s;
+}
+function wQiblaHTML(){
+  const c = CITIES[cityId()], q = c.qibla, h = S.qibla.heading;
+  return wBar(t('qibla')) + `<section class="w-page" aria-label="${esc(t('qibla'))}">
+    <div class="compass w-compass" data-wq="dial" tabindex="0" role="slider" aria-label="${esc(t('dialAria'))}" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(h)}" data-fkey="w-compass">
+      <div class="lubber"></div><svg class="dial" viewBox="-100 -100 200 200" data-wq="rot" style="--h:${h}deg;transform:rotate(${-h}deg)" aria-hidden="true">${wDialSVG(q)}</svg><div class="c-center"></div></div>
+    <p class="w-q-status" data-wq="status"></p>
+    <p class="w-q-info">${q != null ? t('qiblaAt',{deg:q, dir:dirName(q)}) : t('inMecca')}</p>${q != null ? `<p class="w-q-info">${t('watchHoldFlat')}</p>` : ''}</section>` + wDots(2);
+}
+let wqRun = false; const wqLast = {h:null, s:null};
+function wqStart(){ wqLast.h = wqLast.s = null;   // neu gezeichnet: Anzeige und Status beim nächsten Bild neu setzen
+  if (!wqRun && S.view === 'watch' && document.querySelector('[data-wq="rot"]')){ wqRun = true; requestAnimationFrame(wqLoop); } }
+function wqLoop(ts){
+  const rot = document.querySelector('[data-wq="rot"]'), dial = document.querySelector('[data-wq="dial"]'), st = document.querySelector('[data-wq="status"]');
+  if (S.view !== 'watch' || !rot){ wqRun = false; return; }
+  const h = (((S.qibla.heading + (S.qibla.drag ? 0 : .9*Math.sin(ts/850))) % 360) + 360) % 360, hr = Math.round(h) % 360;
+  rot.style.transform = `rotate(${-h}deg)`; rot.style.setProperty('--h', h + 'deg');
+  if (hr !== wqLast.h){ wqLast.h = hr; dial.setAttribute('aria-valuenow', hr); dial.setAttribute('aria-valuetext', `${hr}° ${dirName(hr)}`); }
+  const q = CITIES[cityId()].qibla;
+  if (q != null){
+    const diff = ((q - h + 540) % 360) - 180, ok = Math.abs(diff) <= 3, tol = Math.abs(diff) <= Q_TOL, key = ok ? 'ok' : (tol ? 't' : '') + (diff > 0 ? 'R' : 'L') + Math.round(Math.abs(diff));
+    if (key !== wqLast.s){ wqLast.s = key;
+      st.className = 'w-q-status' + (ok ? ' ok' : tol ? ' tol' : '');
+      st.innerHTML = ok ? ic('check',15) + `<span>${t('facing')}</span>` : tol ? ic('check',14) + `<span>${t('inTol')}</span>` : `<span>${t(diff > 0 ? 'turnRight' : 'turnLeft')} ${Math.round(Math.abs(diff))}°</span>`;
+      dial.classList.toggle('aligned', ok); dial.classList.toggle('in-tol', tol); }
+  }
+  requestAnimationFrame(wqLoop);
+}
+/* Ohne Stand vom iPhone (neu): Die Uhr kennt weder Ort noch Einstellungen, bis Vaqt auf dem iPhone einmal gelaufen ist */
+function wEmptyHTML(){
+  return wBar(t('appName')) + `<section class="w-empty" aria-label="${esc(t('appName'))}">${ic('iphone',30)}<p>${t('watchOpenIphone',{app:t('appName')})}</p></section>`;
+}
+function cwWatchHTML(){
+  const ph = phase(nowSec());
+  return wFrame('w-now', 'Apple Watch 46 mm · Seite „Jetzt“: Ort, Bogen, nächstes Gebet mit Countdown, laufende Verbotszeit, Datum im Hidschra-Kalender', wNowHTML(ph))
+    + wFrame('w-list', 'Seite „Heute“: die sechs Zeiten mit den Verbotszeiten, darunter Methode und Herkunft der Einstellungen (die Krone blättert)', wListHTML(ph))
+    + wFrame('w-qibla', 'Seite „Qibla“: Kompass der Uhr mit dem Bereich ±40° – nur auf Uhren mit Kompass, sonst fehlt die Seite', wQiblaHTML())
+    + wFrame('w-empty', 'Ohne Stand vom iPhone: Vaqt lief dort noch nie (die Uhr hat dann nur diese Seite)', wEmptyHTML());
 }
 
 /* =====================================================================
@@ -3571,7 +3772,10 @@ function renderPanel(){
   const swatch = (k, c) => `<button class="swatch" style="background:${c}" data-act="pn-set" data-k="accent" data-v="${k}" aria-pressed="${S.accent === k}" aria-label="Accent ${k}" data-fkey="pn-acc-${k}"></button>`;
   const jump = (v, l) => `<button class="pn-btn" data-act="jump" data-v="${v}" data-fkey="pn-j-${v}">${l}</button>`;
   document.getElementById('panel').innerHTML = `
-    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.12 (Phase 19: CarPlay und StandBy)</div>
+    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.15 (Phase 21: Apple Watch)</div>
+    <section class="pn-sec pn-chg" lang="de"><h3>Phase 21: Apple Watch (01.12.2026)</h3><p class="pn-chg-lead">Spec v0.15 § 14. Die App der Uhr mit drei Seiten; die Krone blättert. Sie rechnet selbst, Ort und Einstellungen kommen vom iPhone. Uhrzeit, Stadt, Sprache, Grundfarbe, Rechtsschule und große Schrift gelten auch hier; die Uhr ist immer dunkel. Zum Ansehen antippen.</p>
+      <ol class="pn-chg-list">${[['w-now','Seite „Jetzt“'],['w-list','Seite „Heute“'],['w-qibla','Seite „Qibla“ (Pfeiltasten drehen)'],['w-empty','Ohne Stand vom iPhone'],['w-k','In der Verbotszeit (vor Maghrib)']]
+        .map(([v, l]) => `<li><button class="pn-btn" data-act="wa" data-v="${v}" data-fkey="pn-wa-${v}">${l}</button></li>`).join('')}</ol></section>
     <section class="pn-sec pn-chg" lang="de"><h3>Phase 19: CarPlay und StandBy (25.11.2026)</h3><p class="pn-chg-lead">Spec v0.12 § 12. Aus dem Vorschlag vom 24.11.2026, ohne eigene CarPlay-App und ohne Apple Watch. Nach dem Test am Gerät: Der „Tagesbogen“ zeigt ohne Hintergrund die Anordnung von „Nächstes Gebet“. Stil, Grundfarbe, Uhrzeit, Stadt, Sprache und Hell/Dunkel gelten auch hier. Zum Ansehen antippen.</p>
       <ol class="pn-chg-list">${[['cp-widgets','CarPlay: Widgets links vom Dashboard'],['cp-dash','CarPlay: Dashboard mit Live-Aktivität „klein“'],['cp-alert','CarPlay: Live-Aktivität als Hinweis'],['cp-sizes','Live-Aktivität „klein“ in allen Größen'],
           ['cp-small','Kleine Widgets mit und ohne Hintergrund'],['cp-standby','StandBy'],['cp-k','In der Verbotszeit (vor Maghrib)']]
@@ -3598,7 +3802,7 @@ function renderPanel(){
       ${seg('laAlpha',[['30','30 %'],['20','20 %'],['100','100 % (vorher)']])}
       <div style="height:8px"></div><div class="pn-sub" style="margin:0 0 6px">Deckkraft Widget „Live“ (entschieden: 30 %)</div>
       ${seg('wlaAlpha',[['30','30 %'],['85','85 %'],['100','100 % (vorher)']])}</section>
-    <section class="pn-sec"><h3>View</h3>${seg('view',[['app','App'],['widgets','Widgets'],['live','Live Activity'],['notifications','Notifications'],['carplay','CarPlay']])}</section>
+    <section class="pn-sec"><h3>View</h3>${seg('view',[['app','App'],['widgets','Widgets'],['live','Live Activity'],['notifications','Notifications'],['carplay','CarPlay'],['watch','Apple Watch']])}</section>
     <section class="pn-sec"><h3>Device (app view)</h3>${seg('device',[['iphone','iPhone 17'],['duo-closed','Duo closed'],['duo-open','Duo open']])}</section>
     <section class="pn-sec"><h3>System</h3>${seg('sysTheme',[['light','Light'],['dark','Dark']])}<label class="pn-field"><span>Sprache / language</span><select class="pn-select" data-pn="lang" data-fkey="pn-lang">${Object.keys(LANG_NAMES).map(k =>
         `<option value="${k}" ${S.lang === k ? 'selected' : ''}>${LANG_NAMES[k]} (${k})</option>`).join('')}</select></label></section>
@@ -3664,6 +3868,7 @@ function renderStage(){
   const st = document.getElementById('stage');
   st.innerHTML = S.view === 'app' ? frame('App · ' + DEV[S.device].label, appScreenHTML(), S.device)
     : S.view === 'carplay' ? cwCarPlayHTML()   // Phase 19: CarPlay und StandBy
+    : S.view === 'watch' ? cwWatchHTML()   // Phase 21: Apple Watch
     : S.view === 'widgets' ? frame('Lock Screen', lockScreenHTML(false)) + frame('Home Screen', homeScreenHTML())
     : S.view === 'live' ? frame('Lock Screen · Live Activity', lockScreenHTML(false, true)) + frame('Dynamic Island · compact', homeScreenHTML(diCompact))
         + frame('Dynamic Island · expanded (long press)', homeScreenHTML(diExpanded))
@@ -3671,7 +3876,7 @@ function renderStage(){
   restoreUI(); fitTopBar(); runAnims(); layout(); qLast.h = qLast.s = null;
   lastKey = phaseKey(phase(nowSec())) + S.view;
   updateTicks(phase(nowSec()));
-  startQibla();
+  startQibla(); wqStart();
 }
 function renderAll(){
   const autoRtl = RTL_LANGS.includes(S.lang); if (autoRtl !== S._autoRtl){ S.rtl = autoRtl; S._autoRtl = autoRtl; }   // Sprachen von rechts nach links
@@ -3892,6 +4097,16 @@ const ACT = {
     setMin(v === 'cp-k' ? tt.maghrib - 22 : tt.asr + 26);
     render();
     const fr = document.querySelector(`[data-cw="${v === 'cp-k' ? 'cp-widgets' : v}"]`);
+    if (fr) fr.scrollIntoView({block:'center'}); else window.scrollTo(0, 0);
+  },
+  /* Phase 21: Sprünge aus dem Panel zur Apple Watch */
+  wa(el){
+    const v = el.dataset.v, tt = todayTimes(); stopAdhan(); S.sheet = null; S.alert = null; S.busy = false; S.walk = null; S.dayOff = 0; S.onboarded = true;
+    const setMin = m => { S.clock.base = Math.round((((m % 1440) + 1440) % 1440)*60); S.clock.anchor = Date.now(); S.clock.preset = 'custom'; };
+    S.view = 'watch'; S.kerahat = true;
+    setMin(v === 'w-k' ? tt.maghrib - 22 : tt.asr + 26);
+    render();
+    const fr = document.querySelector(`[data-cw="${v === 'w-k' ? 'w-now' : v}"]`);
     if (fr) fr.scrollIntoView({block:'center'}); else window.scrollTo(0, 0);
   },
   stil(el){

@@ -1,4 +1,4 @@
-# Prayer Times (iOS) – Design Spec v0.14
+# Prayer Times (iOS) – Design Spec v0.15
 
 Handoff for building the native SwiftUI app. The visual reference is `prayer-times-prototype.html` (single file, open it in a browser). Design tokens are in its `:root` CSS, every string is in the JS object `T` (16 languages since v0.8, § 9.10), mock data is in `CITIES` / `BERLIN_SUMMER` / `METHODS`, and the app state model is `S`.
 
@@ -45,6 +45,7 @@ Settings
 
 Sheets: City search (.large, searchable) · Adhan player (.large)
 Outside the app: Widgets (small, medium, accessoryCircular, accessoryRectangular, accessoryInline; since v0.12 the small "Tagesbogen") · Live Activity (Lock Screen, Dynamic Island compact / minimal / expanded; since v0.12 "small" for CarPlay and the Apple Watch Smart Stack) · Local notifications (prayer + reminder) · StandBy and CarPlay show the small widgets without background (§ 12)
+Apple Watch (since v0.15, § 14): an app of its own with three pages – Jetzt · Heute · Qibla (only on watches with a compass) – paged vertically with the Digital Crown; without a state from the iPhone a single page "Öffne Vaqt einmal auf dem iPhone."
 ```
 
 iPhone Duo (foldable, since 23.10.2026) uses the same map; only the bars move (see § 8).
@@ -566,9 +567,62 @@ Decided by the product owner after the proposal "Neues App-Icon" (prototype of 2
 - Reference: `iphone/01-onboarding-1-welcome` (+ `-dark`), `iphone/72-settings-bottom` (+ `-dark`), `iphone/87-settings-style*`, `system/91`–`99`.
 - Not checked yet: the six Home Screen looks on a device (Default, Dark, Clear light/dark, Tinted light/dark), the notice of iOS on a change, iOS 26 next to iOS 27.
 
+## 14. Apple Watch (v0.15, Phase 21, decided 25.11.2026)
+
+Decided by the product owner on 25.11.2026 after the proposal "CarPlay und Apple Watch" (prototype of 24.11.2026, build plan `docs/vorschlaege/2026-11-24/bauplan-carplay-watch.md`): a watchOS app that **calculates on its own** – location and settings come from the iPhone; **Qibla** with the compass of watches that have one; **notifications only from the iPhone** (watch and iPhone would otherwise both deliver them); the **accent colour** from "Stil" applies to the watch too; installable **only together with the iPhone app**. Started on 01.12.2026 ("Jetzt starten"). Phase 21 builds the app with three pages; complications and the Smart Stack follow in Phase 22; Dynamic Type, Always On, VoiceOver, the device and the App Store in Phase 23. Apple's rules with sources: `docs/vorschlaege/2026-11-24/carplay-watch.md`. Prototype: view "Apple Watch" (panel block "Phase 21"). Where this section and older sections disagree, this section wins.
+
+- watchOS 26, target `GebetszeitenWatch` (bundle ID `…gebetszeiten.watchkitapp`), embedded in the iPhone app (`WKRunsIndependentlyOfCompanionApp` false). Name under the icon "Vaqt"; the icon is the iPhone icon in Petrol (Icon Composer draws it round).
+- Screen 46 mm = 208 × 248 pt, **always dark** (black). The system font of the watch is SF Compact; the prototype draws with SF Pro.
+- Three pages in a `TabView` with `.verticalPage`; the Digital Crown pages and scrolls. Start page "Jetzt".
+
+### 14.1 State from the iPhone
+- The iPhone sends the state it writes for the widgets (`WidgetState`): place, city name, whether it is the current location, calculation with madhab and minute adjustments, the switch "Kerahat-Zeiten zeigen", language and style. The way is the application context of WatchConnectivity (`updateApplicationContext`, the state as JSON under `widgets.state`): it holds only the newest state and reaches the watch even when the app there is not running.
+- `WatchSync` (`Features/Outside/`, next to `WidgetSync`) sends it with every publication of the widgets – when the app comes to the front and after each change – but only if it changed and the watch can take it (session active, a watch paired, the app installed); otherwise as soon as that changes. Several watches: when the user switches watches, the old session ends and is activated again for the new one.
+- `WatchStore` on the watch takes the state, stores it in the App Group **of the watch** (same identifier as on the iPhone; App Groups are per device) – the complications of Phase 22 will read it there – and calculates with PrayerCore and Adhan Swift exactly like the Today page of the iPhone (`TodayModel.refresh()`): the timeline yesterday – today – tomorrow at the place and in its time zone, the phase, the six rows with the prohibited times by madhab (§ 11.6), the Hijri date (Umm al-Qura, § 6.7).
+- Texts in the language of the iPhone (`WidgetState.language`), right to left for AR, UR, FA (§ 9.10). Accent from "Stil", violet prohibited time for Orange, Gold and Sand (§ 11.7). The style of the Live Activity has no meaning on the watch.
+- The watch has no location of its own and asks for no permission. Debug states of an iPhone (mock times, clock offset of `-debugTime`) carry over, so paired simulators show the same numbers.
+- No notifications are scheduled on the watch.
+
+### 14.2 Page "Jetzt"
+A centred column (`wNowHTML()`, `.w-page`), 6 pt from the sides:
+- **Place**: the location arrow (11 pt box, accent) only when the place is the iPhone's current location, 4 pt gap, the city 13 pt medium, secondary.
+- **Arc** `ARCS.wapp`, 196 × 124 pt, 2 pt below: centre 98 / 112, radius 90, ends at 0.42 rad; markers 18 pt with an 11 pt symbol, the current one 21 pt with a 12 pt symbol and a 14 pt glow; track 7 pt, prohibited times 7 pt on the track (minimum length § 10.1); knob 5.5 pt, white with a 1.5 pt black ring, no shadow; the ring around close markers black; no times; sunrise as a marker (§ 9.14). Colours of the Home arc in dark.
+- Inside the arc, 2 pt above its bottom: "{p} · {time}" of the next event, 14 pt semibold, secondary; below it the **countdown** 32 pt semibold rounded, tracking −0.4, white – `Text(timerInterval:)`, counted by the system (also in Always On).
+- 6 pt below the arc: during a prohibited time the kerahat dot (7 pt) and "Verbotszeit bis 16:27" (`kerahatNow`), 13 pt semibold in `--kerahat-text`. The line keeps its height (1.3 × 13 pt) when empty.
+- At the bottom, 8 pt above the edge: the Hijri date, 12 pt medium, secondary.
+- The page is built again at every full minute of the app clock: prayer times and prohibited times lie on full minutes.
+
+### 14.3 Page "Heute"
+- The six rows of the iPhone list (`PRAYERS`, sunrise included), 4 pt apart (`wListHTML()`, `.w-row`): at least 36 pt high, padding 6 / 10, corners 16 pt, `#1C1C1E`; the current row accent at 34 % on `#1C1C1E` with a white symbol; passed rows in secondary, their symbol at 60 %.
+- A row: the prayer symbol (17 pt drawing in an 18 pt column) in accent, 6 pt gap, the name 14.5 pt medium, tracking −0.2 (it shrinks to 85 % before it is cut), the time 14.5 pt semibold with tabular figures.
+- Under Sunrise, Dhuhr and Asr the prohibited time of the madhab, 1 pt below: the dot (7 pt) centred in the symbol column, "Verbotszeit 07:14–07:59" or, while it runs, "Verbotszeit bis 16:27" in bold, 11.5 pt medium in `--kerahat-text`.
+- 10 pt below the list: "{method} · Einstellungen kommen vom iPhone" (`watchFromIphone`), 12 pt, secondary, centred, 6 pt from the sides. The method is the chosen one or the automatic one of the place, by its short name.
+- The Digital Crown scrolls the list and moves to the next page at its end.
+
+### 14.4 Page "Qibla"
+- Only on watches with a compass (`CLLocationManager.headingAvailable()`); otherwise the page is missing and there are two page dots.
+- The **compass** (`wDialSVG()`), 124 pt, 6 pt below the top of the page: a drawing of 200 units – ticks every 10°, long every 30°, from radius 88 (long 82) to 98, rgba(235, 235, 245, 0.32 / 0.75), 1.8 / 2.8 units; only N, E, S, W on radius 64, 23 units semibold, white, N in red, always upright; the tolerance wedge ±40° (§ 9.5) to radius 98 in accent at 11 %, 22 % inside the range; the needle from radius 10 to 40, 4.5 units, its head from 38 to 52, 14 wide, in accent; the Kaaba mark on radius 114 (16 units, band in accent). The lubber line 2.5 × 12 pt, its top 6 pt above the compass, white, accent when aligned; the centre dot 6 pt white. Never mirrored.
+- 12 pt below: the **status**, 14 pt semibold – aligned (±3°) a check and "Du blickst Richtung Qibla", within ±40° a check and "Im Toleranzbereich", both in accent; otherwise "Nach rechts drehen 97°" in white.
+- Below it, two lines 12 pt medium, secondary: "Qibla 137° SO" and "Uhr waagerecht halten" (`watchHoldFlat`). In Mecca only `inMecca`, without wedge and needle.
+- A haptic (`.success`) when the watch becomes aligned.
+- The heading is true north when Core Location knows it, otherwise magnetic north: the watch has no location permission (§ 14.1). The difference is the local declination (assumption, `docs/OPEN-QUESTIONS.md`).
+
+### 14.5 Without a state
+- As long as the iPhone has sent no state, or its state has no place: one page with the title "Vaqt", the symbol of an iPhone (30 pt, secondary) and "Öffne Vaqt einmal auf dem iPhone." (`watchOpenIphone`, 16 pt semibold, centred), centred in the free space, 14 pt from the sides.
+- If the times cannot be calculated at the place (the sun does not rise or set): the city and `noTimes` instead of the pages' content.
+
+### 14.6 System elements, debug, reference
+- **Title** of a page top left, 15 pt semibold in accent: "Vaqt", "Heute", "Qibla". It is a toolbar item (`topBarLeading`): `navigationTitle` on watchOS takes the colour of the asset `AccentColor` (light Petrol, also with other accents) and stands right under the time. The **time** top right and the **page dots** (three circles of 6 pt, top right, the current white) are drawn by watchOS.
+- Measured in the simulator (watchOS 27.2, 46 mm): the content of a page starts 43.5 pt from the top; scrolling content (the list) starts at 64 pt, and watchOS indents it 2 pt more on each side (rows 11 pt from the edge). The prototype draws it this way.
+- Debug arguments as in the app (CLAUDE.md): `-debugFixtureTimes`, `-debugDate`, `-debugTime`, `-debugCity`, `-debugHighLatitude`, `-debugMadhab`, `-debugAccent`, `-debugQiblaHeading`; for the watch `-debugTab now|today|qibla`, `-debugNoState`, `-debugNoCompass`. Arguments only the iPhone knows are ignored.
+- Texts new in v0.15, 16 languages: `watchFromIphone`, `watchHoldFlat`, `watchOpenIphone` (with `{app}`); DE, TR and EN from the proposal, the 13 languages from ES on are AI drafts.
+- Reference: `watch/w-10` … `w-40` (`INDEX.md`), compared with `make compare-watch`.
+- Not checked yet (Phase 23 or on a device): compass and haptics on a real watch, the sync without opening the app on either device, Always On, Dynamic Type, VoiceOver, right to left.
+
 ---
 
 ## Changelog
+- **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.
 - **v0.14 (26.11.2026, Phase 20 addendum):** own symbols "Vertraut" in the app icon and in `AppMark` instead of SF Symbols (§ 13.1): the Xcode and Apple SDKs Agreement § 2.10 forbids SF Symbols and similar images in app icons and logos. Same motifs, drawn freely, as SVG layers; all 24 icons, the 48 images of `AppMark` and `APP_ICON` in the prototype are new. No new texts.
 - **v0.13 (26.11.2026, Phase 20):** app icon (§ 13): day arc on white, dark on black, with a glass lens on the top point, as an Icon Composer document; one icon per accent colour (23 alternate icons) with the switch "App-Icon in der Grundfarbe" under Settings › Stil; the image set `AppMark` per accent. The Apple Watch phases move to 21–23.
 - **v0.12 (25.11.2026, Phase 19):** CarPlay and StandBy (§ 12): the small widget "Nächstes Gebet" without background in its own arrangement, the new small widget "Tagesbogen" (its arc only with background; without, like "Nächstes Gebet" – after the test on the device), the Live Activity "small" for CarPlay and the Smart Stack of Apple Watch at full opacity; no own CarPlay app.

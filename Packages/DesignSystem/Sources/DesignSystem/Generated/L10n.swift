@@ -887,6 +887,12 @@ public enum L10n {
     public static var styleIconTint: String { text("styleIconTint") }
     /// „Das Icon auf dem Home-Bildschirm wechselt, wenn du diese Seite verlässt. iOS bestätigt jeden Wechsel mit einem Hinweis.“
     public static var styleIconFooter: String { text("styleIconFooter") }
+    /// „Einstellungen kommen vom iPhone“
+    public static var watchFromIphone: String { text("watchFromIphone") }
+    /// „Uhr waagerecht halten“
+    public static var watchHoldFlat: String { text("watchHoldFlat") }
+    /// „Öffne {app} einmal auf dem iPhone.“
+    public static func watchOpenIphone(app: String) -> String { text("watchOpenIphone", app) }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1335,6 +1341,9 @@ public enum L10n {
         "wArcDesc",
         "styleIconTint",
         "styleIconFooter",
+        "watchFromIphone",
+        "watchHoldFlat",
+        "watchOpenIphone",
         "surah_2",
         "surah_13",
         "surah_20",

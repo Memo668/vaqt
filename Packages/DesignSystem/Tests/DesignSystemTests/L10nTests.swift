@@ -85,8 +85,9 @@ struct L10nTests {
         // „Lizenzen“ (`licRecordingSub`, `licTanzilSub`, `licTranslationsSub`, Spec § 11); mit dem Nachtrag zu
         // Phase 18 69 neue für Stil, Klang, Rechtsschule und Onboarding (Spec § 11.3–11.7); seit Phase 19 die
         // Beschreibung des Widgets „Tagesbogen“ (`wArcDesc`, Spec § 12.2); seit Phase 20 der Schalter „App-Icon in der
-        // Grundfarbe“ mit Fußnote (`styleIconTint`, `styleIconFooter`, Spec § 13.2).
-        #expect(L10n.allKeys.count == 449)
+        // Grundfarbe“ mit Fußnote (`styleIconTint`, `styleIconFooter`, Spec § 13.2); seit Phase 21 die drei Texte der
+        // Apple Watch (`watchFromIphone`, `watchHoldFlat`, `watchOpenIphone`, Spec § 14).
+        #expect(L10n.allKeys.count == 452)
         #expect(Set(L10n.allKeys).count == L10n.allKeys.count)
     }
 

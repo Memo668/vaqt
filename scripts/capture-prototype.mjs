@@ -173,6 +173,10 @@ const STATES = [
   // den Bildschirm im Auto (breit 8 : 3 oder Standard 5 : 3, `cpScreen`), eine Tafel in Originalgröße oder StandBy.
   // Um 16:05 läuft die Verbotszeit vor Maghrib. Die Dateien beginnen mit `cp-`, damit `capture-prototype 10` sie nicht mitnimmt.
   ...cpStates(),
+
+  // Phase 21 (Spec § 14): die App der Apple Watch in der Ansicht „Apple Watch“. `sel` wählt den Bildschirm der Uhr (208 × 248 pt),
+  // `css` nimmt ihm die runden Ecken – wie die Aufnahme des Simulators (`xcrun simctl io … screenshot`). Dateien beginnen mit `w-`.
+  ...wStates(),
 ];
 
 /** Die Zustände der Ansicht „CarPlay“ (Phase 19). */
@@ -210,6 +214,31 @@ function cpStates() {
   add('cp-52-small-widgets-kerahat-warm', hm(16, 5), { accent: 'orange' }, board('cp-small'));
   add('cp-60-standby', hm(14, 25, 1), {}, '[data-cw="cp-standby"] .sb-scr');
   add('cp-61-standby-kerahat', hm(16, 5), {}, '[data-cw="cp-standby"] .sb-scr');
+  return list;
+}
+
+/** Die Zustände der Ansicht „Apple Watch“ (Phase 21): 14:25 Asr läuft, 16:05 Verbotszeit vor Maghrib, 05:14 vor Fadschr. */
+function wStates() {
+  const w = { ...home, view: 'watch' };
+  const list = [];
+  const add = (file, at, s, key) => list.push({ file: `watch/${file}`, at, s: { ...w, ...s }, sel: `[data-cw="${key}"] .wscr`, css: '.wscr{border-radius:0}', size: [208, 248] });
+  // Seite „Jetzt“
+  add('w-10-now', hm(14, 25, 1), {}, 'w-now');
+  add('w-11-now-kerahat', hm(16, 5), {}, 'w-now');
+  add('w-12-now-before-fajr', hm(5, 14, 45), {}, 'w-now');
+  add('w-13-now-ocean', hm(14, 25, 1), { accent: 'ocean' }, 'w-now');
+  add('w-14-now-kerahat-warm', hm(16, 5), { accent: 'orange' }, 'w-now');
+  // Seite „Heute“
+  add('w-20-today', hm(14, 25, 1), {}, 'w-list');
+  add('w-21-today-kerahat', hm(16, 5), {}, 'w-list');
+  add('w-22-today-maliki', hm(14, 25, 1), { madhab: 'maliki' }, 'w-list');
+  // Seite „Qibla“: Kurs wie iphone/30, 31, 34
+  add('w-30-qibla', hm(14, 25), { qibla: { heading: 98, drag: true } }, 'w-qibla');
+  add('w-31-qibla-aligned', hm(14, 25), { qibla: { heading: 137, drag: true } }, 'w-qibla');
+  add('w-32-qibla-outside', hm(14, 25), { qibla: { heading: 60, drag: true } }, 'w-qibla');
+  add('w-33-qibla-mecca', hm(15, 42), { city: 'mecca', deviceCity: 'mecca', qibla: { heading: 138, drag: true } }, 'w-qibla');
+  // Ohne Stand vom iPhone
+  add('w-40-no-state', hm(14, 25, 1), {}, 'w-empty');
   return list;
 }
 
@@ -255,6 +284,10 @@ try {
           cpScreen: 'wide',
         }, st.s, lang ? { lang } : {});
         S.clock = { base: st.at, anchor: Date.now(), preset: 'custom' };
+        // Phase 21: Stil nur für die Aufnahme (`css`), z. B. der Bildschirm der Uhr ohne runde Ecken
+        let shot = document.getElementById('shot-css');
+        if (!shot) { shot = document.createElement('style'); shot.id = 'shot-css'; document.head.appendChild(shot); }
+        shot.textContent = st.css || '';
         render();
         for (const [key, value] of Object.entries(st.scroll || {})) {
           const el = document.querySelector(`#stage [data-scroll="${key}"]`);
@@ -267,9 +300,16 @@ try {
       await page.waitForTimeout(700);   // Übergänge und Animationen des Prototyps abwarten
       const target = join(OUT, `${st.file}.png`);
       mkdirSync(dirname(target), { recursive: true });
-      // Phase 19: In der Ansicht „CarPlay“ wählt `sel` den Rahmen; sonst ein iPhone-Bildschirm (`screen`).
+      // Phase 19, 21: In den Ansichten „CarPlay“ und „Apple Watch“ wählt `sel` den Rahmen; sonst ein iPhone-Bildschirm (`screen`).
       const shot = st.sel ? page.locator(`#stage ${st.sel}`).first() : page.locator('#stage .screen').nth(st.screen || 0);
-      await shot.screenshot({ path: target, animations: 'disabled' });
+      if (st.size) {
+        // Phase 21: genau so groß wie der Bildschirm (208 × 248 pt), auch wenn der Rahmen auf halben Pixeln liegt.
+        const box = await shot.boundingBox();
+        await page.screenshot({ path: target, animations: 'disabled',
+          clip: { x: Math.round(box.x), y: Math.round(box.y), width: st.size[0], height: st.size[1] } });
+      } else {
+        await shot.screenshot({ path: target, animations: 'disabled' });
+      }
       console.log(`  ${st.file}.png`);
     }
     await context.close();
