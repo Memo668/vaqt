@@ -168,21 +168,39 @@ public struct ListLinkRow: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: ListRowMetrics.gap) {
-                Text(hyphenating: title)
-                    .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                if let systemImage {
-                    Image(systemName: systemImage)
-                        .font(.system(size: ListRowMetrics.linkSymbolSize, weight: ListRowMetrics.linkSymbolWeight))
-                        .frame(width: ListRowMetrics.linkSymbolBox)
-                        .accessibilityHidden(true)
-                }
-            }
-            .foregroundStyle(role == .destructive ? Palette.red : Palette.accent)
-            .contentShape(.rect)
+            ListLinkLabel(title, systemImage: systemImage, isDestructive: role == .destructive)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Titel und Symbol einer Zeile in Akzent (`rowLink()`) – der Inhalt von `ListLinkRow`, auch für Knöpfe, die kein
+/// `Button` sind, etwa „App weiterempfehlen“ mit `ShareLink`.
+public struct ListLinkLabel: View {
+    private let title: String
+    private let systemImage: String?
+    private let isDestructive: Bool
+
+    public init(_ title: String, systemImage: String? = nil, isDestructive: Bool = false) {
+        self.title = title
+        self.systemImage = systemImage
+        self.isDestructive = isDestructive
+    }
+
+    public var body: some View {
+        HStack(spacing: ListRowMetrics.gap) {
+            Text(hyphenating: title)
+                .textStyle(.body, lineHeight: ListRowMetrics.lineHeight)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let systemImage {
+                Image(systemName: systemImage)
+                    .font(.system(size: ListRowMetrics.linkSymbolSize, weight: ListRowMetrics.linkSymbolWeight))
+                    .frame(width: ListRowMetrics.linkSymbolBox)
+                    .accessibilityHidden(true)
+            }
+        }
+        .foregroundStyle(isDestructive ? Palette.red : Palette.accent)
+        .contentShape(.rect)
     }
 }
 

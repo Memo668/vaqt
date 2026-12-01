@@ -4,7 +4,8 @@ import SwiftUI
 ///
 /// Anders als der `Stepper` des Systems hat jede Taste ihren eigenen VoiceOver-Text – beim Nachholen
 /// heißt „−“ „Ein Fadschr nachgeholt“ und „+“ „Ein Fadschr mehr offen“. Den Wert zeigt die Zeile daneben.
-/// Das Tippziel jeder Taste ist 44 pt hoch. `.stepper` und `qStepper()` im Prototyp.
+/// Das Tippziel jeder Taste ist 44 pt hoch. `.stepper` und `qStepper()` im Prototyp. Auf Wunsch blättert Halten weiter
+/// (`repeats`), wie bei den Beträgen der Unterstützung (Spec § 15.1).
 public struct StepperPill: View {
     let label: String
     let decrementLabel: String
@@ -14,28 +15,39 @@ public struct StepperPill: View {
     let onDecrement: () -> Void
     let onIncrement: () -> Void
     let size: Size
+    let repeats: Bool
 
-    /// Größe des Steppers: die übliche (32 pt hoch, Tasten 47 pt) oder die kleinere in den Feldern des
-    /// Nachhol-Rechners (`.qc-field .stepper`: 30 pt hoch, Tasten 36 pt).
+    /// Größe des Steppers: die übliche (32 pt hoch, Tasten 47 pt), die kleinere in den Feldern des
+    /// Nachhol-Rechners (`.qc-field .stepper`: 30 pt hoch, Tasten 36 pt) oder die schmale vor dem Preis-Knopf der
+    /// Unterstützung (`.tip-once .stepper`: 32 pt hoch, Tasten 40 pt).
     public enum Size: Sendable {
         case regular
         case compact
+        case narrow
 
-        var height: CGFloat { self == .regular ? StepperMetrics.height : StepperMetrics.compactHeight }
-        var keyWidth: CGFloat { self == .regular ? StepperMetrics.keyWidth : StepperMetrics.compactKeyWidth }
+        var height: CGFloat { self == .compact ? StepperMetrics.compactHeight : StepperMetrics.height }
+        var keyWidth: CGFloat {
+            switch self {
+            case .regular: StepperMetrics.keyWidth
+            case .compact: StepperMetrics.compactKeyWidth
+            case .narrow: StepperMetrics.narrowKeyWidth
+            }
+        }
     }
 
     /// - Parameters:
     ///   - label: wofür der Stepper steht, z. B. „Pro Tag nachholen“ – der VoiceOver-Text der Gruppe.
     ///   - decrementLabel: VoiceOver-Text von „−“; ohne Angabe „… weniger“ (`stepLess`).
     ///   - incrementLabel: VoiceOver-Text von „+“; ohne Angabe „… mehr“ (`stepMore`).
+    ///   - repeats: Halten einer Taste blättert weiter (`buttonRepeatBehavior`); ohne Angabe nicht.
     public init(
         _ label: String,
         canDecrement: Bool = true, canIncrement: Bool = true,
-        decrementLabel: String? = nil, incrementLabel: String? = nil, size: Size = .regular,
+        decrementLabel: String? = nil, incrementLabel: String? = nil, size: Size = .regular, repeats: Bool = false,
         onDecrement: @escaping () -> Void, onIncrement: @escaping () -> Void
     ) {
         self.size = size
+        self.repeats = repeats
         self.label = label
         self.decrementLabel = decrementLabel ?? L10n.stepLess(x: label)
         self.incrementLabel = incrementLabel ?? L10n.stepMore(x: label)
@@ -84,6 +96,7 @@ public struct StepperPill: View {
                 .contentShape(TapArea())
         }
         .buttonStyle(StepperKeyStyle())
+        .buttonRepeatBehavior(repeats ? .enabled : .automatic)
         .foregroundStyle(isEnabled ? Palette.label : Palette.labelTertiary)
         .disabled(!isEnabled)
         .accessibilityLabel(label)
@@ -101,6 +114,8 @@ enum StepperMetrics {
     static let symbolSize: CGFloat = 12.5
     static let compactHeight: CGFloat = 30
     static let compactKeyWidth: CGFloat = 36
+    /// `.tip-once .stepper button { width: 40px }`.
+    static let narrowKeyWidth: CGFloat = 40
 }
 
 /// Das Tippziel einer Taste reicht oben und unten 6 pt über die Fläche hinaus – 44 pt Höhe

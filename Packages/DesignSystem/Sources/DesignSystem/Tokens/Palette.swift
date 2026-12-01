@@ -185,6 +185,26 @@ public enum Palette {
         return Color(light: KerahatTone.rgba(0x9A6212, accent: accent), dark: KerahatTone.rgba(0xE3B36B, accent: accent))
     }
 
+    // MARK: - Gold der Unterstützer (Phase 24)
+
+    /// `--gold`: das gefüllte Herz der Unterstützer im Abzeichen und oben auf der Zeiten-Seite (Spec § 15.3), `#B8860B`
+    /// hell und `#F2C14E` dunkel. Hängt nicht von der Grundfarbe ab.
+    public static let gold = Color(light: Values.goldLight, dark: Values.goldDark)
+
+    /// `--gold-text`: die Schrift im Abzeichen „Unterstützer“, dunkel `#F2C14E` (6,7 : 1). Hell 8 % dunkler als
+    /// `#8A6000` aus dem Prototyp: So erreicht sie auch auf dem Abzeichen im Kopf der Seite (Seitengrund `#F2F2F7`)
+    /// 4,5 : 1 – 5,0 statt 4,4 : 1, in einer Zeile 5,5 statt 4,8 : 1. Dieselbe Regel wie für die Schrift auf der
+    /// getönten Gebetskarte (Phase 11: „Schrift dort dunkler“).
+    public static let goldText = Color(
+        light: Values.goldTextLight.mixed(Values.currentRowTextShare, with: RGBA.black), dark: Values.goldDark
+    )
+
+    /// `--gold-tint`: der Grund des Abzeichens, `#C9961A` mit 16 % hell und `#F2C14E` mit 18 % dunkel.
+    public static let goldTint = Color(
+        light: Values.goldTintLight.opacity(Values.goldTintOpacityLight),
+        dark: Values.goldDark.opacity(Values.goldTintOpacityDark)
+    )
+
     // MARK: - Live-Aktivität
 
     /// Die Farben des kleinen Bogens auf dem Sperrbildschirm (`.arc-la`) im Stil „Farbig“ und in der Grundfarbe,
@@ -271,6 +291,14 @@ public enum Palette {
         public static let kerahatDark = RGBA(hex: 0xD9A04E)
         public static let kerahatTextLight = RGBA(hex: 0x9A6212)
         public static let kerahatTextDark = RGBA(hex: 0xE3B36B)
+
+        /// Gold der Unterstützer (Spec § 15.3): Herz, Schrift und Grund des Abzeichens.
+        public static let goldLight = RGBA(hex: 0xB8860B)
+        public static let goldDark = RGBA(hex: 0xF2C14E)
+        public static let goldTextLight = RGBA(hex: 0x8A6000)
+        public static let goldTintLight = RGBA(hex: 0xC9961A)
+        public static let goldTintOpacityLight = 0.16
+        public static let goldTintOpacityDark = 0.18
 
         public static let liveActivityKerahat = RGBA(hex: 0xF3C979)
         /// Orange der Live-Aktivität in der Verbotszeit (Spec § 10.3).
