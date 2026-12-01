@@ -75,6 +75,11 @@ const STATES = [
   { file: 'iphone/26-home-shafii-friday', at: hm(14, 25, 1), s: { ...home, madhab: 'shafii', dayOff: 3 } },
   { file: 'iphone/27-sheet-kerahat', at: hm(14, 25), s: { ...home, sheet: 'kerahat' } },
   { file: 'iphone/27-sheet-kerahat-maliki', at: hm(14, 25), s: { ...home, madhab: 'maliki', sheet: 'kerahat' } },
+  // Phase 24 (Spec § 15.3, 15.4): die Erinnerung ohne Abo (Banner mit X) und das goldene Herz für Unterstützer
+  { file: 'iphone/28-home-support-reminder', at: hm(14, 25, 1), s: { ...home, supRem: true } },
+  { file: 'iphone/28-home-support-reminder-dark', dark: true, at: hm(14, 25, 1), s: { ...home, supRem: true } },
+  { file: 'iphone/29-home-supporter', at: hm(14, 25, 1), s: { ...home, tipSub: true } },
+  { file: 'iphone/29-home-supporter-dark', dark: true, at: hm(14, 25, 1), s: { ...home, tipSub: true } },
 
   // Qibla – Phase 4, Änderung 4 (Qibla Berlin 137°)
   { file: 'iphone/30-qibla', at: hm(14, 25), s: { ...home, tab: 'qibla', qibla: { heading: 98, drag: true } } },
@@ -119,11 +124,33 @@ const STATES = [
   { file: 'iphone/71-settings-middle', at: hm(14, 25), s: { ...home, stack: { settings: ['settings'] } }, scroll: { "pg-settings": 700 } },
   { file: 'iphone/72-settings-bottom', at: hm(14, 25), s: { ...home, stack: { settings: ['settings'] } }, scroll: { "pg-settings": 'end' } },
   { file: 'iphone/72-settings-bottom-dark', dark: true, at: hm(14, 25), s: { ...home, stack: { settings: ['settings'] } }, scroll: { "pg-settings": 'end' } },
+  // Phase 24 (Spec § 15.3): Abzeichen „Unterstützer“ an der Zeile und das goldene Icon über der Tagline
+  { file: 'iphone/72-settings-bottom-supporter', at: hm(14, 25), s: { ...home, tipSub: true, goldIcon: true, stack: { settings: ['settings'] } }, scroll: { "pg-settings": 'end' } },
+  { file: 'iphone/72-settings-bottom-supporter-dark', dark: true, at: hm(14, 25), s: { ...home, tipSub: true, goldIcon: true, stack: { settings: ['settings'] } }, scroll: { "pg-settings": 'end' } },
   { file: 'iphone/75-settings-hl', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'hl'] } } },
   { file: 'iphone/82-settings-hl-manual', at: hm(14, 25), s: { ...home, hlRule: 'manual', stack: { settings: ['settings', 'hl'] } } },
   { file: 'iphone/82-settings-hl-manual-dark', dark: true, at: hm(14, 25), s: { ...home, hlRule: 'manual', stack: { settings: ['settings', 'hl'] } } },
   { file: 'iphone/83-settings-support', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } } },
   { file: 'iphone/83-settings-support-dark', dark: true, at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } } },
+  // Phase 24 (Spec § 15.1): die Seite mit Zahlung in allen Zuständen. `tip` wie im Prototyp, `tipStep` = Stufe in TIP_LADDER
+  // (2 = 2,99 €, der Start). Beim Kauf zeigt iOS sein eigenes Fenster; die Aufnahme zeigt nur den Drehkreis im Knopf.
+  { file: 'iphone/83-settings-support-amounts', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 'end' } },
+  { file: 'iphone/83-settings-support-amounts-dark', dark: true, at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 'end' } },
+  { file: 'iphone/83-settings-support-low', at: hm(14, 25), s: { ...home, tipStep: 0, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 420 } },
+  { file: 'iphone/83-settings-support-top', at: hm(14, 25), s: { ...home, tipStep: 48, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 420 } },
+  { file: 'iphone/83-settings-support-buying', at: hm(14, 25), s: { ...home, tip: { state: 'buying', which: 'Custom' }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 420 } },
+  { file: 'iphone/83-settings-support-thanks', at: hm(14, 25), s: { ...home, tip: { state: 'thanks', which: 'Custom' }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-thanks-dark', dark: true, at: hm(14, 25), s: { ...home, tip: { state: 'thanks', which: 'Custom' }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-pending', at: hm(14, 25), s: { ...home, tip: { state: 'pending', which: null }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-failed', at: hm(14, 25), s: { ...home, tip: { state: 'failed', which: null }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-unavailable', at: hm(14, 25), s: { ...home, tip: { state: 'unavailable', which: null }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-disabled', at: hm(14, 25), s: { ...home, tip: { state: 'disabled', which: null }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-loading', at: hm(14, 25), s: { ...home, tip: { state: 'loading', which: null }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 420 } },
+  { file: 'iphone/83-settings-support-sub', at: hm(14, 25), s: { ...home, tipSub: true, stack: { settings: ['settings', 'support'] } } },
+  { file: 'iphone/83-settings-support-sub-dark', dark: true, at: hm(14, 25), s: { ...home, tipSub: true, stack: { settings: ['settings', 'support'] } } },
+  { file: 'iphone/83-settings-support-sub-thanks', at: hm(14, 25), s: { ...home, tipSub: true, tip: { state: 'thanks', which: 'Monthly' }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
+  { file: 'iphone/83-settings-support-sub-ending', at: hm(14, 25), s: { ...home, tipSub: true, tipEnding: true, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 'end' } },
+  { file: 'iphone/83-settings-support-ax', at: hm(14, 25), s: { ...home, bigType: true, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 640 } },
 
   // Wecker zu Fadschr – Phase 17 (Spec § 10.8): Seite in allen Zuständen, Chip in der Fadschr-Zeile
   { file: 'iphone/24-home-alarm-chip', at: hm(14, 25), s: { ...home, alarmOn: true } },
@@ -139,6 +166,8 @@ const STATES = [
   { file: 'iphone/87-settings-style-dark', dark: true, at: hm(14, 25, 1), s: { ...home, stack: { settings: ['settings', 'style'] } } },
   { file: 'iphone/87-settings-style-open', at: hm(14, 25, 1), s: { ...home, accent: 'orange', laStyle: 'arc', laInv: true, stack: { settings: ['settings', 'style'] } } },
   { file: 'iphone/87-settings-style-open-end', at: hm(14, 25, 1), s: { ...home, accent: 'orange', laStyle: 'arc', laInv: true, stack: { settings: ['settings', 'style'] } }, scroll: { 'pg-style': 'end' } },
+  // Phase 24 (Spec § 15.3): für Unterstützer der Schalter „Goldenes App-Icon“, eingeschaltet
+  { file: 'iphone/87-settings-style-supporter', at: hm(14, 25, 1), s: { ...home, tipSub: true, goldIcon: true, stack: { settings: ['settings', 'style'] } }, scroll: { 'pg-style': 'end' } },
   { file: 'iphone/88-settings-madhab', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'madhab'] } } },
   { file: 'iphone/88-settings-madhab-dark', dark: true, at: hm(14, 25), s: { ...home, madhab: 'shafii', stack: { settings: ['settings', 'madhab'] } } },
 
@@ -282,6 +311,8 @@ try {
           accent: 'teal', laStyle: 'full', laInv: false, palOpen: null, madhab: 'hanafi', obMenu: false, sound: 'adhan',
           // Phase 19: Bildschirm im Auto
           cpScreen: 'wide',
+          // Phase 24: Unterstützen mit Zahlung (Start 2,99 €, kein Abo, keine Erinnerung)
+          tip: { state: 'ready', which: null }, tipStep: TIP_START, tipSub: false, tipEnding: false, supRem: false, goldIcon: false,
         }, st.s, lang ? { lang } : {});
         S.clock = { base: st.at, anchor: Date.now(), preset: 'custom' };
         // Phase 21: Stil nur für die Aufnahme (`css`), z. B. der Bildschirm der Uhr ohne runde Ecken

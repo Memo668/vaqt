@@ -203,7 +203,7 @@ public enum L10n {
     public static var obContinue: String { text("obContinue") }
     /// „Jedes Gebet zur rechten Zeit.“
     public static var ob1Title: String { text("ob1Title") }
-    /// „Werbefrei, ohne Tracking und gemeinnützig. Nur das, was du brauchst.“
+    /// „Werbefrei, ohne Tracking und kostenlos. Nur das, was du brauchst.“
     public static var ob1Body: String { text("ob1Body") }
     /// „Berechnet auf deinem iPhone“
     public static var ob2Title: String { text("ob2Title") }
@@ -439,7 +439,7 @@ public enum L10n {
     public static var version: String { text("version") }
     /// „Gebetszeiten sind Berechnungen und können um einige Minuten von den Zeiten deiner Moschee abweichen.“
     public static var disclaimer: String { text("disclaimer") }
-    /// „Gemeinnützig · Werbefrei · Ohne Tracking“
+    /// „Kostenlos · Werbefrei · Ohne Tracking“
     public static var tagline: String { text("tagline") }
     /// „Diese App erhebt keine Daten.“
     public static var privacyBody1: String { text("privacyBody1") }
@@ -524,7 +524,7 @@ public enum L10n {
     public static var mShort: String { text("mShort") }
     /// „Kostenlos. Ohne Werbung.“
     public static var ob4Title: String { text("ob4Title") }
-    /// „{app} ist kostenlos und bleibt es. Damit wir die App pflegen und weiterentwickeln können, kannst du uns bald mit einer Spende unterstützen. Freiwillig: Die App bleibt für alle vollständig.“
+    /// „{app} ist kostenlos und bleibt es. Wenn du magst, kannst du uns unter Einstellungen › Unterstützen etwas geben. Freiwillig: Die App bleibt für alle vollständig.“
     public static func ob4Body(app: String) -> String { text("ob4Body", app) }
     /// „Keine Werbung“
     public static var ob4P1: String { text("ob4P1") }
@@ -536,13 +536,13 @@ public enum L10n {
     public static var ob4Start: String { text("ob4Start") }
     /// „{app} unterstützen“
     public static func supportRow(app: String) -> String { text("supportRow", app) }
-    /// „Kostenlos und werbefrei, dank Spenden“
+    /// „Kostenlos und werbefrei. Unterstützung ist freiwillig.“
     public static var supportRowSub: String { text("supportRowSub") }
     /// „Unterstützen“
     public static var supportTitle: String { text("supportTitle") }
-    /// „{app} ist kostenlos, ohne Werbung und ohne Tracking. Damit das so bleibt, tragen Spenden die laufenden Kosten.“
+    /// „{app} ist kostenlos, ohne Werbung und ohne Tracking. Deine Unterstützung hilft, die laufenden Kosten zu tragen.“
     public static func supportLead(app: String) -> String { text("supportLead", app) }
-    /// „Wofür Spenden gedacht sind“
+    /// „Wofür die Unterstützung gedacht ist“
     public static var supportWhat: String { text("supportWhat") }
     /// „Apple-Entwicklerkonto“
     public static var supAcc: String { text("supAcc") }
@@ -562,7 +562,7 @@ public enum L10n {
     public static var supportSoonBody: String { text("supportSoonBody") }
     /// „App weiterempfehlen“
     public static var supportShare: String { text("supportShare") }
-    /// „Spenden sind freiwillig. Alle Funktionen bleiben für alle kostenlos.“
+    /// „Die Unterstützung ist freiwillig und keine Spende im steuerlichen Sinn. Eine Spendenquittung können wir nicht ausstellen. Alle Funktionen bleiben für alle kostenlos.“
     public static var supportFoot: String { text("supportFoot") }
     /// „Verbotszeiten: {list}“
     public static func kerahatArc(list: String) -> String { text("kerahatArc", list) }
@@ -893,6 +893,82 @@ public enum L10n {
     public static var watchHoldFlat: String { text("watchHoldFlat") }
     /// „Öffne {app} einmal auf dem iPhone.“
     public static func watchOpenIphone(app: String) -> String { text("watchOpenIphone", app) }
+    /// „Einmalig unterstützen“
+    public static var tipHeader: String { text("tipHeader") }
+    /// „Einmalige Unterstützung“
+    public static var tipOnce: String { text("tipOnce") }
+    /// „Ab {min}“
+    public static func tipOnceSub(min: String) -> String { text("tipOnceSub", min) }
+    /// „Betrag“
+    public static var tipAmount: String { text("tipAmount") }
+    /// „Kleinerer Betrag“
+    public static var tipLess: String { text("tipLess") }
+    /// „Größerer Betrag“
+    public static var tipMore: String { text("tipMore") }
+    /// „Mit {price} unterstützen“
+    public static func tipGive(price: String) -> String { text("tipGive", price) }
+    /// „Du bestimmst den Betrag selbst. Einmalige Zahlung über deinen Apple-Account, kein Abo. Du schaltest damit nichts frei.“
+    public static var tipFooter: String { text("tipFooter") }
+    /// „Monatlich unterstützen“
+    public static var tipMonthHeader: String { text("tipMonthHeader") }
+    /// „Monatliche Unterstützung“
+    public static var tipMonthly: String { text("tipMonthly") }
+    /// „Jederzeit kündbar“
+    public static var tipMonthSub: String { text("tipMonthSub") }
+    /// „{price} / Monat“
+    public static func tipPerMonth(price: String) -> String { text("tipPerMonth", price) }
+    /// „Verlängert sich jeden Monat automatisch, bis du kündigst. Kündigen kannst du jederzeit in den Einstellungen deines Apple-Accounts. Als Dank bekommst du das Abzeichen „Unterstützer“, ein goldenes Herz und ein goldenes App-Icon.“
+    public static var tipMonthFooter: String { text("tipMonthFooter") }
+    /// „Nutzungsbedingungen“
+    public static var tipTerms: String { text("tipTerms") }
+    /// „Käufe wiederherstellen“
+    public static var tipRestore: String { text("tipRestore") }
+    /// „Verwalten“
+    public static var tipManage: String { text("tipManage") }
+    /// „Du unterstützt {app} monatlich“
+    public static func tipSubActive(app: String) -> String { text("tipSubActive", app) }
+    /// „{price} pro Monat · verlängert sich am {date}“
+    public static func tipSubActiveSub(price: String, date: String) -> String { text("tipSubActiveSub", price, date) }
+    /// „{price} pro Monat · endet am {date}“
+    public static func tipSubEndsSub(price: String, date: String) -> String { text("tipSubEndsSub", price, date) }
+    /// „Danke für deine Unterstützung!“
+    public static var tipThanksTitle: String { text("tipThanksTitle") }
+    /// „Du hilfst mit, dass {app} kostenlos und werbefrei bleibt.“
+    public static func tipThanksBody(app: String) -> String { text("tipThanksBody", app) }
+    /// „Als Dank wartet ein goldenes App-Icon auf dich.“
+    public static var tipSubThanksBody: String { text("tipSubThanksBody") }
+    /// „Goldenes Icon verwenden“
+    public static var tipUseGold: String { text("tipUseGold") }
+    /// „Wartet auf Bestätigung“
+    public static var tipPendingTitle: String { text("tipPendingTitle") }
+    /// „Der Kauf muss noch freigegeben werden, zum Beispiel von einem Elternteil. Bis dahin wird nichts abgebucht.“
+    public static var tipPendingBody: String { text("tipPendingBody") }
+    /// „Kauf nicht abgeschlossen“
+    public static var tipFailedTitle: String { text("tipFailedTitle") }
+    /// „Es wurde nichts abgebucht. Versuch es später noch einmal.“
+    public static var tipFailedBody: String { text("tipFailedBody") }
+    /// „Gerade nicht verfügbar“
+    public static var tipUnavailTitle: String { text("tipUnavailTitle") }
+    /// „Die Beträge konnten nicht geladen werden. Prüfe deine Internetverbindung.“
+    public static var tipUnavailBody: String { text("tipUnavailBody") }
+    /// „Erneut versuchen“
+    public static var tipRetry: String { text("tipRetry") }
+    /// „In-App-Käufe sind deaktiviert“
+    public static var tipDisabledTitle: String { text("tipDisabledTitle") }
+    /// „Auf diesem Gerät sind Käufe gesperrt, zum Beispiel über die Bildschirmzeit.“
+    public static var tipDisabledBody: String { text("tipDisabledBody") }
+    /// „Auch das hilft: Erzähl anderen von {app}.“
+    public static func tipShareFoot(app: String) -> String { text("tipShareFoot", app) }
+    /// „Unterstützer“
+    public static var supBadge: String { text("supBadge") }
+    /// „Goldenes App-Icon“
+    public static var styleGoldIcon: String { text("styleGoldIcon") }
+    /// „Als Dank für deine monatliche Unterstützung.“
+    public static var styleGoldIconFooter: String { text("styleGoldIconFooter") }
+    /// „Unterstütze {app} gerne mit einem kleinen Betrag.“
+    public static func supReminder(app: String) -> String { text("supReminder", app) }
+    /// „Ausblenden“
+    public static var supReminderClose: String { text("supReminderClose") }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1344,6 +1420,44 @@ public enum L10n {
         "watchFromIphone",
         "watchHoldFlat",
         "watchOpenIphone",
+        "tipHeader",
+        "tipOnce",
+        "tipOnceSub",
+        "tipAmount",
+        "tipLess",
+        "tipMore",
+        "tipGive",
+        "tipFooter",
+        "tipMonthHeader",
+        "tipMonthly",
+        "tipMonthSub",
+        "tipPerMonth",
+        "tipMonthFooter",
+        "tipTerms",
+        "tipRestore",
+        "tipManage",
+        "tipSubActive",
+        "tipSubActiveSub",
+        "tipSubEndsSub",
+        "tipThanksTitle",
+        "tipThanksBody",
+        "tipSubThanksBody",
+        "tipUseGold",
+        "tipPendingTitle",
+        "tipPendingBody",
+        "tipFailedTitle",
+        "tipFailedBody",
+        "tipUnavailTitle",
+        "tipUnavailBody",
+        "tipRetry",
+        "tipDisabledTitle",
+        "tipDisabledBody",
+        "tipShareFoot",
+        "supBadge",
+        "styleGoldIcon",
+        "styleGoldIconFooter",
+        "supReminder",
+        "supReminderClose",
         "surah_2",
         "surah_13",
         "surah_20",

@@ -24080,97 +24080,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بلا إعلانات، وبلا تتبّع، وغير ربحي. فقط ما تحتاج إليه، لا أكثر."
+            "value" : "بلا إعلانات، وبلا تتبّع، ومجاني. فقط ما تحتاج إليه، لا أكثر."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "বিজ্ঞাপনমুক্ত, ট্র্যাকিংমুক্ত ও অলাভজনক। শুধু যা দরকার, আর কিছু নয়।"
+            "value" : "বিজ্ঞাপনমুক্ত, ট্র্যাকিংমুক্ত ও বিনামূল্যে। শুধু যা দরকার, আর কিছু নয়।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bez reklama, bez praćenja i neprofitno. Samo ono što vam treba."
+            "value" : "Bez reklama, bez praćenja i besplatno. Samo ono što vam treba."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werbefrei, ohne Tracking und gemeinnützig. Nur das, was du brauchst."
+            "value" : "Werbefrei, ohne Tracking und kostenlos. Nur das, was du brauchst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ad-free, tracking-free and non-profit. Just what you need, nothing else."
+            "value" : "Ad-free, tracking-free and free of charge. Just what you need, nothing else."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin anuncios, sin rastreo y sin ánimo de lucro. Solo lo que necesitas."
+            "value" : "Sin anuncios, sin rastreo y gratis. Solo lo que necesitas."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بدون تبلیغات، بدون ردیابی و غیرانتفاعی. فقط آنچه نیاز دارید، نه بیشتر."
+            "value" : "بدون تبلیغات، بدون ردیابی و رایگان. فقط آنچه نیاز دارید، نه بیشتر."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans publicité, sans suivi et à but non lucratif. L’essentiel, rien de plus."
+            "value" : "Sans publicité, sans suivi et gratuite. L’essentiel, rien de plus."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanpa iklan, tanpa pelacakan, dan nirlaba. Hanya yang Anda butuhkan, tidak lebih."
+            "value" : "Tanpa iklan, tanpa pelacakan, dan gratis. Hanya yang Anda butuhkan, tidak lebih."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza pubblicità, senza tracciamento e senza scopo di lucro. Solo ciò che ti serve, nient’altro."
+            "value" : "Senza pubblicità, senza tracciamento e gratuita. Solo ciò che ti serve, nient’altro."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanpa iklan, tanpa penjejakan dan bukan untung. Hanya yang anda perlukan, tidak lebih."
+            "value" : "Tanpa iklan, tanpa penjejakan dan percuma. Hanya yang anda perlukan, tidak lebih."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reclamevrij, zonder tracking en zonder winstoogmerk. Alleen wat je nodig hebt, verder niets."
+            "value" : "Reclamevrij, zonder tracking en gratis. Alleen wat je nodig hebt, verder niets."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Без рекламы и отслеживания, на некоммерческой основе. Только то, что вам нужно, и ничего лишнего."
+            "value" : "Без рекламы, без отслеживания и бесплатно. Только то, что вам нужно, и ничего лишнего."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pa reklama, pa gjurmim, pa qëllim fitimi. Vetëm ajo që ju nevojitet."
+            "value" : "Pa reklama, pa gjurmim dhe falas. Vetëm ajo që ju nevojitet."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reklamsız, takipsiz ve kâr amacı gütmeyen. Yalnızca ihtiyacın olan."
+            "value" : "Reklamsız, takipsiz ve ücretsiz. Yalnızca ihtiyacın olan."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اشتہارات سے پاک، ٹریکنگ کے بغیر اور غیر منافع بخش۔ صرف وہی جو آپ کو چاہیے، اور کچھ نہیں۔"
+            "value" : "اشتہارات سے پاک، ٹریکنگ کے بغیر اور مفت۔ صرف وہی جو آپ کو چاہیے، اور کچھ نہیں۔"
           }
         }
       }
@@ -25193,97 +25193,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مجاني وسيبقى كذلك. قريبًا ستتمكن من دعمنا بتبرّع، لنتمكن من صيانة التطبيق ومواصلة تطويره. التبرّع اختياري: يبقى التطبيق كاملًا للجميع."
+            "value" : "%@ مجاني وسيبقى كذلك. إن شئت، يمكنك دعمنا من الإعدادات › ادعمنا. الدعم اختياري: يبقى التطبيق كاملًا للجميع."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ বিনামূল্যে এবং সবসময় তা-ই থাকবে। শিগগিরই আপনি অনুদান দিয়ে আমাদের সহায়তা করতে পারবেন, যাতে আমরা অ্যাপটির রক্ষণাবেক্ষণ ও আরও উন্নতি করতে পারি। এটি স্বেচ্ছামূলক: অ্যাপটি সবার জন্য সম্পূর্ণই থাকবে।"
+            "value" : "%@ বিনামূল্যে এবং সবসময় তা-ই থাকবে। চাইলে আপনি সেটিংস › সহায়তা থেকে আমাদের সহায়তা করতে পারেন। এটি স্বেচ্ছামূলক: অ্যাপটি সবার জন্য সম্পূর্ণই থাকবে।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aplikacija %@ je besplatna i takva će i ostati. Uskoro ćete nas moći podržati donacijom kako bismo aplikaciju mogli održavati i dalje unapređivati. Donacija je dobrovoljna: aplikacija ostaje potpuna za sve."
+            "value" : "Aplikacija %@ je besplatna i takva će i ostati. Ako želite, možete nas podržati u Postavke › Podrška. Dobrovoljno je: aplikacija ostaje potpuna za sve."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ist kostenlos und bleibt es. Damit wir die App pflegen und weiterentwickeln können, kannst du uns bald mit einer Spende unterstützen. Freiwillig: Die App bleibt für alle vollständig."
+            "value" : "%@ ist kostenlos und bleibt es. Wenn du magst, kannst du uns unter Einstellungen › Unterstützen etwas geben. Freiwillig: Die App bleibt für alle vollständig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is free and will stay that way. Soon you’ll be able to support us with a donation so we can maintain the app and keep improving it. It’s voluntary: the app stays complete for everyone."
+            "value" : "%@ is free and stays free. If you like, you can support us under Settings › Support. Optional: the app stays complete for everyone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ es gratis y lo seguirá siendo. Pronto podrás apoyarnos con un donativo para que podamos mantener la app y seguir mejorándola. Es voluntario: la app sigue completa para todos."
+            "value" : "%@ es gratis y lo seguirá siendo. Si quieres, puedes apoyarnos en Ajustes › Apoyar. Es voluntario: la app sigue completa para todos."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ رایگان است و رایگان می‌ماند. به‌زودی می‌توانید با کمک مالی از ما حمایت کنید تا بتوانیم برنامه را نگهداری و بهتر کنیم. این کار داوطلبانه است: برنامه برای همه کامل می‌ماند."
+            "value" : "%@ رایگان است و رایگان می‌ماند. اگر مایل باشید، می‌توانید از تنظیمات › حمایت از ما حمایت کنید. این کار داوطلبانه است: برنامه برای همه کامل می‌ماند."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’app %@ est gratuite et le restera. Bientôt, vous pourrez nous soutenir par un don pour que nous puissions entretenir l’app et continuer à l’améliorer. C’est facultatif : l’app reste complète pour tout le monde."
+            "value" : "L’app %@ est gratuite et le restera. Si vous le souhaitez, vous pouvez nous soutenir dans Réglages › Soutenir. C’est facultatif : l’app reste complète pour tout le monde."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ gratis dan akan tetap gratis. Sebentar lagi Anda dapat mendukung kami dengan donasi agar kami bisa merawat dan terus mengembangkan app ini. Sifatnya sukarela: app tetap lengkap untuk semua orang."
+            "value" : "%@ gratis dan akan tetap gratis. Jika berkenan, Anda dapat mendukung kami di Pengaturan › Dukung. Sifatnya sukarela: app tetap lengkap untuk semua orang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’app %@ è gratuita e lo resterà. Presto potrai sostenerci con una donazione, così potremo mantenere l’app e continuare a migliorarla. È facoltativo: l’app resta completa per tutti."
+            "value" : "L’app %@ è gratuita e lo resterà. Se vuoi, puoi sostenerci in Impostazioni › Sostienici. È facoltativo: l’app resta completa per tutti."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ percuma dan akan kekal begitu. Tidak lama lagi anda boleh menyokong kami dengan derma supaya kami dapat menyelenggara dan terus menambah baik app ini. Ia secara sukarela: app kekal lengkap untuk semua."
+            "value" : "%@ percuma dan akan kekal begitu. Jika sudi, anda boleh menyokong kami di Seting › Sokong. Ia secara sukarela: app kekal lengkap untuk semua."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ is gratis en blijft dat ook. Binnenkort kun je ons steunen met een donatie, zodat we de app kunnen onderhouden en blijven verbeteren. Het is vrijwillig: de app blijft voor iedereen volledig."
+            "value" : "%@ is gratis en blijft dat ook. Als je wilt, kun je ons steunen via Instellingen › Steunen. Het is vrijwillig: de app blijft voor iedereen volledig."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Приложение %@ бесплатно и останется таким. Скоро вы сможете поддержать нас пожертвованием, чтобы мы могли сопровождать и развивать приложение. Это добровольно: приложение остаётся полностью доступным для всех."
+            "value" : "Приложение %@ бесплатно и останется таким. Если хотите, вы можете поддержать нас в разделе Настройки › Поддержать проект. Это добровольно: приложение остаётся полностью доступным для всех."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aplikacioni %@ është falas dhe do të mbetet i tillë. Së shpejti do të mund të na mbështetni me një donacion, që ta mirëmbajmë aplikacionin dhe ta përmirësojmë vazhdimisht. Donacioni është vullnetar: aplikacioni mbetet i plotë për të gjithë."
+            "value" : "Aplikacioni %@ është falas dhe do të mbetet i tillë. Nëse dëshironi, mund të na mbështetni te Cilësimet › Mbështetje. Është vullnetare: aplikacioni mbetet i plotë për të gjithë."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ücretsizdir ve öyle kalacak. Uygulamanın bakımını yapıp geliştirmeye devam edebilmemiz için yakında bağışla destek olabileceksin. Tamamen gönüllü: Uygulama herkes için eksiksiz kalır."
+            "value" : "%@ ücretsizdir ve öyle kalacak. İstersen Ayarlar › Destekle bölümünden bize destek olabilirsin. Gönüllüdür: Uygulama herkes için eksiksiz kalır."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مفت ہے اور مفت ہی رہے گی۔ جلد ہی آپ عطیہ دے کر ہماری مدد کر سکیں گے تاکہ ہم ایپ کو برقرار رکھیں اور بہتر بناتے رہیں۔ یہ رضاکارانہ ہے: ایپ سب کے لیے مکمل رہے گی۔"
+            "value" : "%@ مفت ہے اور مفت ہی رہے گی۔ اگر آپ چاہیں تو سیٹنگز › تعاون میں ہماری مدد کر سکتے ہیں۔ یہ رضاکارانہ ہے: ایپ سب کے لیے مکمل رہے گی۔"
           }
         }
       }
@@ -40763,6 +40763,208 @@
         }
       }
     },
+    "styleGoldIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أيقونة التطبيق الذهبية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "সোনালি অ্যাপ আইকন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zlatna ikona aplikacije"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goldenes App-Icon"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Golden App Icon"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono de app dorado"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نماد طلایی برنامه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Icône d’app dorée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ikon App Emas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Icona dell’app dorata"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ikon Apl Emas"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gouden appsymbool"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Золотой значок приложения"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ikonë e artë e aplikacionit"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altın uygulama simgesi"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سنہرا ایپ آئیکن"
+          }
+        }
+      }
+    },
+    "styleGoldIconFooter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقديرًا لدعمك الشهري."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আপনার মাসিক সহায়তার জন্য কৃতজ্ঞতা।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zahvala za vašu mjesečnu podršku."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Dank für deine monatliche Unterstützung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A thank-you for your monthly support."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un agradecimiento por tu apoyo mensual."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قدردانی برای حمایت ماهانهٔ شما."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un remerciement pour votre soutien mensuel."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ucapan terima kasih atas dukungan bulanan Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un ringraziamento per il tuo sostegno mensile."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tanda terima kasih atas sokongan bulanan anda."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als dank voor je maandelijkse steun."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Благодарность за вашу ежемесячную поддержку."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Falënderim për mbështetjen tuaj mujore."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aylık desteğin için bir teşekkür."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آپ کے ماہانہ تعاون کا شکریہ۔"
+          }
+        }
+      }
+    },
     "styleIconFooter" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42182,6 +42384,107 @@
         }
       }
     },
+    "supBadge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "داعم"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "সমর্থক"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržavalac"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstützer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supporter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colaborador"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حامی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutien"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pendukung"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostenitore"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penyokong"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supporter"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спонсор"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetës"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destekçi"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "معاون"
+          }
+        }
+      }
+    },
     "supCare" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42592,97 +42895,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التبرعات اختيارية. تبقى كل الميزات مجانية للجميع."
+            "value" : "الدعم اختياري، وليس تبرعًا معفى من الضرائب. لا يمكننا إصدار إيصالات تبرع. تبقى كل الميزات مجانية للجميع."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "অনুদান স্বেচ্ছামূলক। প্রতিটি ফিচার সবার জন্য বিনামূল্যেই থাকবে।"
+            "value" : "সহায়তা স্বেচ্ছামূলক এবং করছাড়যোগ্য অনুদান নয়। আমরা অনুদানের রসিদ দিতে পারি না। প্রতিটি ফিচার সবার জন্য বিনামূল্যেই থাকবে।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donacije su dobrovoljne. Sve funkcije ostaju besplatne za sve."
+            "value" : "Podrška je dobrovoljna i nije donacija koja se odbija od poreza. Ne možemo izdati potvrdu o donaciji. Sve funkcije ostaju besplatne za sve."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spenden sind freiwillig. Alle Funktionen bleiben für alle kostenlos."
+            "value" : "Die Unterstützung ist freiwillig und keine Spende im steuerlichen Sinn. Eine Spendenquittung können wir nicht ausstellen. Alle Funktionen bleiben für alle kostenlos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Donations are voluntary. Every feature stays free for everyone."
+            "value" : "Support is voluntary and not a tax-deductible donation. We cannot issue donation receipts. All features stay free for everyone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los donativos son voluntarios. Todas las funciones siguen gratis para todos."
+            "value" : "El apoyo es voluntario y no es un donativo deducible. No podemos emitir recibos de donación. Todas las funciones siguen gratis para todos."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "کمک مالی داوطلبانه است. همه امکانات برای همه رایگان می‌مانند."
+            "value" : "حمایت داوطلبانه است و کمک مالیِ قابل کسر از مالیات نیست. ما نمی‌توانیم رسید کمک مالی صادر کنیم. همه امکانات برای همه رایگان می‌مانند."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les dons sont facultatifs. Toutes les fonctionnalités restent gratuites pour tous."
+            "value" : "Le soutien est facultatif et n’est pas un don déductible des impôts. Nous ne pouvons pas délivrer de reçu fiscal. Toutes les fonctionnalités restent gratuites pour tous."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donasi bersifat sukarela. Semua fitur tetap gratis untuk semua orang."
+            "value" : "Dukungan bersifat sukarela dan bukan donasi yang dapat mengurangi pajak. Kami tidak dapat menerbitkan tanda terima donasi. Semua fitur tetap gratis untuk semua orang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le donazioni sono facoltative. Tutte le funzioni restano gratuite per tutti."
+            "value" : "Il sostegno è facoltativo e non è una donazione deducibile. Non possiamo rilasciare ricevute di donazione. Tutte le funzioni restano gratuite per tutti."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Derma adalah secara sukarela. Semua ciri kekal percuma untuk semua."
+            "value" : "Sokongan adalah sukarela dan bukan derma yang boleh ditolak cukai. Kami tidak dapat mengeluarkan resit derma. Semua ciri kekal percuma untuk semua."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donaties zijn vrijwillig. Alle functies blijven voor iedereen gratis."
+            "value" : "Steun is vrijwillig en geen aftrekbare gift. We kunnen geen giftbewijs uitgeven. Alle functies blijven voor iedereen gratis."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Пожертвования добровольны. Все функции остаются бесплатными для всех."
+            "value" : "Поддержка добровольна и не является пожертвованием, уменьшающим налоги. Мы не можем выдавать квитанции о пожертвованиях. Все функции остаются бесплатными для всех."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Donacionet janë vullnetare. Çdo funksion mbetet falas për të gjithë."
+            "value" : "Mbështetja është vullnetare dhe nuk është dhurim i zbritshëm nga tatimi. Nuk mund të lëshojmë dëftesë dhurimi. Çdo funksion mbetet falas për të gjithë."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağışlar gönüllüdür. Tüm özellikler herkes için ücretsiz kalır."
+            "value" : "Destek gönüllüdür ve vergi açısından bağış sayılmaz; bağış makbuzu veremiyoruz. Bütün özellikler herkes için ücretsiz kalır."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عطیات رضاکارانہ ہیں۔ تمام فیچرز سب کے لیے مفت رہیں گے۔"
+            "value" : "تعاون رضاکارانہ ہے اور ٹیکس میں قابلِ کٹوتی عطیہ نہیں۔ ہم عطیے کی رسید جاری نہیں کر سکتے۔ تمام فیچرز سب کے لیے مفت رہیں گے۔"
           }
         }
       }
@@ -42694,97 +42997,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مجاني، بلا إعلانات وبلا تتبّع. تغطي التبرعات التكاليف الجارية ليبقى كذلك."
+            "value" : "%@ مجاني، بلا إعلانات وبلا تتبّع. يساعد دعمك على تغطية التكاليف الجارية."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া। অনুদান চলমান খরচ মেটায়, যাতে এটি এমনই থাকে।"
+            "value" : "%@ বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া। আপনার সহায়তা চলমান খরচ মেটাতে সাহায্য করে।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aplikacija %@ je besplatna, bez reklama i bez praćenja. Donacije pokrivaju tekuće troškove kako bi tako i ostalo."
+            "value" : "Aplikacija %@ je besplatna, bez reklama i bez praćenja. Vaša podrška pomaže da se pokriju tekući troškovi."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ist kostenlos, ohne Werbung und ohne Tracking. Damit das so bleibt, tragen Spenden die laufenden Kosten."
+            "value" : "%@ ist kostenlos, ohne Werbung und ohne Tracking. Deine Unterstützung hilft, die laufenden Kosten zu tragen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is free, with no ads and no tracking. Donations cover the running costs so it can stay that way."
+            "value" : "%@ is free, with no ads and no tracking. Your support helps cover the running costs."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ es gratis, sin anuncios y sin rastreo. Los donativos cubren los gastos para que siga así."
+            "value" : "%@ es gratis, sin anuncios y sin rastreo. Tu apoyo ayuda a cubrir los gastos."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ رایگان است، بدون تبلیغات و بدون ردیابی. کمک‌های مالی هزینه‌های جاری را پوشش می‌دهند تا همین‌طور بماند."
+            "value" : "%@ رایگان است، بدون تبلیغات و بدون ردیابی. حمایت شما به پوشش هزینه‌های جاری کمک می‌کند."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’app %@ est gratuite, sans publicité et sans suivi. Les dons couvrent les frais de fonctionnement pour qu’elle le reste."
+            "value" : "L’app %@ est gratuite, sans publicité et sans suivi. Votre soutien aide à couvrir les frais de fonctionnement."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ gratis, tanpa iklan, dan tanpa pelacakan. Donasi menutup biaya operasional agar tetap seperti itu."
+            "value" : "%@ gratis, tanpa iklan, dan tanpa pelacakan. Dukungan Anda membantu menutup biaya operasional."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’app %@ è gratuita, senza pubblicità e senza tracciamento. Le donazioni coprono i costi di gestione perché possa restare così."
+            "value" : "L’app %@ è gratuita, senza pubblicità e senza tracciamento. Il tuo sostegno aiuta a coprire i costi di gestione."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ percuma, tanpa iklan dan tanpa penjejakan. Derma menampung kos operasi supaya ia kekal begitu."
+            "value" : "%@ percuma, tanpa iklan dan tanpa penjejakan. Sokongan anda membantu menampung kos operasi."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ is gratis, zonder reclame en zonder tracking. Donaties dekken de lopende kosten, zodat dat zo blijft."
+            "value" : "%@ is gratis, zonder reclame en zonder tracking. Jouw steun helpt de lopende kosten te dekken."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Приложение %@ бесплатное, без рекламы и отслеживания. Пожертвования покрывают текущие расходы, чтобы так было и дальше."
+            "value" : "Приложение %@ бесплатное, без рекламы и отслеживания. Ваша поддержка помогает покрывать текущие расходы."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aplikacioni %@ është falas, pa reklama dhe pa gjurmim. Donacionet mbulojnë shpenzimet e vazhdueshme, që të mbetet kështu."
+            "value" : "Aplikacioni %@ është falas, pa reklama dhe pa gjurmim. Mbështetja juaj ndihmon të mbulohen shpenzimet e vazhdueshme."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ ücretsizdir, reklam ve takip içermez. Böyle kalması için bağışlar düzenli giderleri karşılar."
+            "value" : "%@ ücretsizdir, reklam ve takip içermez. Desteğin, süregelen masrafların karşılanmasına yardımcı olur."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ مفت ہے، نہ اشتہارات اور نہ ٹریکنگ۔ عطیات جاری اخراجات پورے کرتے ہیں تاکہ یہ ایسی ہی رہے۔"
+            "value" : "%@ مفت ہے، نہ اشتہارات اور نہ ٹریکنگ۔ آپ کا تعاون جاری اخراجات پورے کرنے میں مدد کرتا ہے۔"
           }
         }
       }
@@ -42897,97 +43200,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مجاني وبلا إعلانات بفضل التبرعات"
+            "value" : "مجاني وبلا إعلانات. الدعم اختياري."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "অনুদানের কল্যাণে বিনামূল্যে ও বিজ্ঞাপনমুক্ত"
+            "value" : "বিনামূল্যে ও বিজ্ঞাপনমুক্ত। সহায়তা স্বেচ্ছামূলক।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besplatno i bez reklama, zahvaljujući donacijama"
+            "value" : "Besplatno i bez reklama. Podrška je dobrovoljna."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kostenlos und werbefrei, dank Spenden"
+            "value" : "Kostenlos und werbefrei. Unterstützung ist freiwillig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free and ad-free, thanks to donations"
+            "value" : "Free and ad-free. Support is optional."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis y sin anuncios gracias a los donativos"
+            "value" : "Gratis y sin anuncios. El apoyo es voluntario."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رایگان و بدون تبلیغات، به لطف کمک‌های مالی"
+            "value" : "رایگان و بدون تبلیغات. حمایت داوطلبانه است."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratuite et sans publicité grâce aux dons"
+            "value" : "Gratuite et sans publicité. Le soutien est facultatif."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis dan tanpa iklan, berkat donasi"
+            "value" : "Gratis dan tanpa iklan. Dukungan bersifat sukarela."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratuita e senza pubblicità, grazie alle donazioni"
+            "value" : "Gratuita e senza pubblicità. Il sostegno è facoltativo."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Percuma dan tanpa iklan, hasil derma"
+            "value" : "Percuma dan tanpa iklan. Sokongan adalah sukarela."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gratis en reclamevrij dankzij donaties"
+            "value" : "Gratis en reclamevrij. Steun is vrijwillig."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Бесплатно и без рекламы благодаря пожертвованиям"
+            "value" : "Бесплатно и без рекламы. Поддержка добровольна."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Falas dhe pa reklama, falë donacioneve"
+            "value" : "Falas dhe pa reklama. Mbështetja është vullnetare."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağışlar sayesinde ücretsiz ve reklamsız"
+            "value" : "Ücretsiz ve reklamsız. Destek isteğe bağlıdır."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عطیات کی بدولت مفت اور اشتہارات سے پاک"
+            "value" : "مفت اور اشتہارات سے پاک۔ تعاون رضاکارانہ ہے۔"
           }
         }
       }
@@ -43402,97 +43705,300 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فيمَ تُنفق التبرعات"
+            "value" : "فيمَ يُستخدم دعمك"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "অনুদান কীসের জন্য"
+            "value" : "আপনার সহায়তা কীসের জন্য"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Čemu služe donacije"
+            "value" : "Čemu služi vaša podrška"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wofür Spenden gedacht sind"
+            "value" : "Wofür die Unterstützung gedacht ist"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What Donations Are For"
+            "value" : "What Your Support Is For"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para qué son los donativos"
+            "value" : "Para qué es tu apoyo"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "کمک‌های مالی صرف چه می‌شوند"
+            "value" : "حمایت شما صرف چه می‌شود"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À quoi servent les dons"
+            "value" : "À quoi sert votre soutien"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk Apa Donasi Digunakan"
+            "value" : "Untuk Apa Dukungan Anda"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cosa servono le donazioni"
+            "value" : "A cosa serve il tuo sostegno"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kegunaan Derma"
+            "value" : "Kegunaan Sokongan Anda"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waarvoor donaties bedoeld zijn"
+            "value" : "Waarvoor je steun bedoeld is"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "На что идут пожертвования"
+            "value" : "На что идёт ваша поддержка"
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Për çfarë shërbejnë donacionet"
+            "value" : "Për çfarë shërben mbështetja juaj"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bağışlar ne için"
+            "value" : "Destek ne için kullanılır"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عطیات کس لیے ہیں"
+            "value" : "آپ کا تعاون کس لیے ہے"
+          }
+        }
+      }
+    },
+    "supReminder" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إن شئت، ادعم %@ بمبلغ صغير."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "চাইলে অল্প একটি অঙ্ক দিয়ে %@-কে সহায়তা করুন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ako želite, podržite aplikaciju %@ malim iznosom."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstütze %@ gerne mit einem kleinen Betrag."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feel free to support %@ with a small amount."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si quieres, apoya %@ con una pequeña cantidad."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اگر مایلید، با مبلغی کوچک از %@ حمایت کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si vous le souhaitez, soutenez %@ avec un petit montant."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika berkenan, dukung %@ dengan jumlah kecil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se vuoi, sostieni %@ con un piccolo importo."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jika sudi, sokong %@ dengan jumlah yang kecil."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Steun %@ gerust met een klein bedrag."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Если хотите, поддержите %@ небольшой суммой."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nëse dëshironi, mbështetni %@ me një shumë të vogël."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstersen %@ uygulamasını küçük bir katkıyla destekle."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اگر چاہیں تو ایک چھوٹی رقم سے %@ کا تعاون کریں۔"
+          }
+        }
+      }
+    },
+    "supReminderClose" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إخفاء"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "লুকান"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sakrij"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausblenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ocultar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "پنهان کردن"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masquer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sembunyikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nascondi"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sembunyikan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verberg"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Скрыть"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fshih"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "چھپائیں"
           }
         }
       }
@@ -44214,97 +44720,97 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير ربحي · بلا إعلانات · بلا تتبّع"
+            "value" : "مجاني · بلا إعلانات · بلا تتبّع"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "অলাভজনক · বিজ্ঞাপনমুক্ত · ট্র্যাকিং নেই"
+            "value" : "বিনামূল্যে · বিজ্ঞাপনমুক্ত · ট্র্যাকিং নেই"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neprofitno · Bez reklama · Bez praćenja"
+            "value" : "Besplatno · Bez reklama · Bez praćenja"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemeinnützig · Werbefrei · Ohne Tracking"
+            "value" : "Kostenlos · Werbefrei · Ohne Tracking"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non-profit · Ad-free · No tracking"
+            "value" : "Free · Ad-free · No tracking"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin ánimo de lucro · Sin anuncios · Sin rastreo"
+            "value" : "Gratis · Sin anuncios · Sin rastreo"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غیرانتفاعی · بدون تبلیغات · بدون ردیابی"
+            "value" : "رایگان · بدون تبلیغات · بدون ردیابی"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À but non lucratif · Sans publicité · Sans suivi"
+            "value" : "Gratuite · Sans publicité · Sans suivi"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nirlaba · Tanpa iklan · Tanpa pelacakan"
+            "value" : "Gratis · Tanpa iklan · Tanpa pelacakan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza scopo di lucro · Senza pubblicità · Senza tracciamento"
+            "value" : "Gratuita · Senza pubblicità · Senza tracciamento"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bukan untung · Tanpa iklan · Tanpa penjejakan"
+            "value" : "Percuma · Tanpa iklan · Tanpa penjejakan"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zonder winstoogmerk · Reclamevrij · Geen tracking"
+            "value" : "Gratis · Reclamevrij · Geen tracking"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Некоммерческое · Без рекламы · Без отслеживания"
+            "value" : "Бесплатно · Без рекламы · Без отслеживания"
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jofitimprurës · Pa reklama · Pa gjurmim"
+            "value" : "Falas · Pa reklama · Pa gjurmim"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kâr amacı gütmez · Reklamsız · Takipsiz"
+            "value" : "Ücretsiz · Reklamsız · Takipsiz"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غیر منافع بخش · اشتہارات سے پاک · ٹریکنگ کے بغیر"
+            "value" : "مفت · اشتہارات سے پاک · ٹریکنگ کے بغیر"
           }
         }
       }
@@ -44509,6 +45015,3347 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "قعدہ"
+          }
+        }
+      }
+    },
+    "tipAmount" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المبلغ"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "পরিমাণ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iznos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betrag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Montant"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importo"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bedrag"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сумма"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shuma"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutar"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رقم"
+          }
+        }
+      }
+    },
+    "tipDisabledBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عمليات الشراء مقيّدة على هذا الجهاز، عبر مدة استخدام الجهاز مثلًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "এই ডিভাইসে কেনাকাটা সীমিত, যেমন স্ক্রিন টাইমের মাধ্যমে।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kupovine su na ovom uređaju ograničene, na primjer putem Vremena ispred ekrana."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Gerät sind Käufe gesperrt, zum Beispiel über die Bildschirmzeit."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases are restricted on this device, for example with Screen Time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las compras están restringidas en este dispositivo, por ejemplo con Tiempo de uso."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خرید در این دستگاه محدود شده است، مثلاً از طریق «زمان استفاده»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les achats sont limités sur cet appareil, par exemple via Temps d’écran."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian dibatasi di perangkat ini, misalnya melalui Durasi Layar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gli acquisti sono limitati su questo dispositivo, ad esempio con Tempo di utilizzo."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian dihadkan pada peranti ini, contohnya melalui Masa Skrin."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aankopen zijn op dit apparaat beperkt, bijvoorbeeld via Schermtijd."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Покупки на этом устройстве ограничены, например через «Экранное время»."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blerjet janë të kufizuara në këtë pajisje, për shembull me Kohën para ekranit."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu aygıtta satın alma kısıtlanmış, örneğin Ekran Süresi ile."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اس ڈیوائس پر خریداریاں محدود ہیں، مثلاً اسکرین ٹائم کے ذریعے۔"
+          }
+        }
+      }
+    },
+    "tipDisabledTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عمليات الشراء داخل التطبيق متوقفة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "অ্যাপের ভেতরে কেনাকাটা বন্ধ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kupovine u aplikaciji su isključene"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-App-Käufe sind deaktiviert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-App Purchases Are Off"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compras dentro de apps desactivadas"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خرید درون‌برنامه‌ای خاموش است"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achats intégrés désactivés"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian di App Dinonaktifkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acquisti in-app disattivati"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian Dalam App Dimatikan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In-app-aankopen staan uit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Встроенные покупки отключены"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blerjet brenda aplikacionit janë çaktivizuar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulama içi satın alma kapalı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ایپ میں خریداریاں بند ہیں"
+          }
+        }
+      }
+    },
+    "tipFailedBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُخصم شيء. حاول مجددًا لاحقًا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কোনো টাকা কাটা হয়নি। পরে আবার চেষ্টা করুন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ništa nije naplaćeno. Pokušajte ponovo kasnije."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde nichts abgebucht. Versuch es später noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing was charged. Please try again later."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha cobrado nada. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "چیزی کسر نشد. بعداً دوباره امتحان کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien n’a été débité. Réessayez plus tard."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada yang ditagih. Silakan coba lagi nanti."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è stato addebitato nulla. Riprova più tardi."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiada apa-apa dicaj. Sila cuba lagi kemudian."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Er is niets afgeschreven. Probeer het later opnieuw."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ничего не списано. Попробуйте позже."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuk u tarifua asgjë. Provoni përsëri më vonë."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücret alınmadı. Lütfen daha sonra yeniden dene."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کوئی رقم نہیں کٹی۔ بعد میں دوبارہ کوشش کریں۔"
+          }
+        }
+      }
+    },
+    "tipFailedTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يكتمل الشراء"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কেনাকাটা সম্পূর্ণ হয়নি"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kupovina nije završena"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kauf nicht abgeschlossen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase Not Completed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compra no completada"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خرید کامل نشد"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Achat non finalisé"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian Tidak Selesai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acquisto non completato"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian Tidak Selesai"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aankoop niet voltooid"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Покупка не завершена"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blerja nuk u përfundua"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın alma tamamlanmadı"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خریداری مکمل نہیں ہوئی"
+          }
+        }
+      }
+    },
+    "tipFooter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنت من يحدد المبلغ. دفعة واحدة عبر حساب Apple الخاص بك، بلا اشتراك. لا يفتح ذلك أي ميزة."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "পরিমাণ আপনি নিজেই বেছে নেন। আপনার Apple অ্যাকাউন্ট থেকে এককালীন পেমেন্ট, কোনো সাবস্ক্রিপশন নেই। এতে কিছুই আনলক হয় না।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iznos birate sami. Jednokratno plaćanje putem vašeg Apple računa, bez pretplate. Time ništa ne otključavate."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bestimmst den Betrag selbst. Einmalige Zahlung über deinen Apple-Account, kein Abo. Du schaltest damit nichts frei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose the amount. One-time payment through your Apple Account, no subscription. It does not unlock anything."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tú eliges el importe. Pago único con tu cuenta de Apple, sin suscripción. No desbloquea nada."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ را خودتان انتخاب می‌کنید. پرداخت یک‌باره از طریق حساب Apple شما، بدون اشتراک. با آن چیزی باز نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous choisissez le montant. Paiement unique via votre compte Apple, sans abonnement. Cela ne débloque rien."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda menentukan jumlahnya sendiri. Pembayaran sekali melalui Akun Apple Anda, tanpa langganan. Tidak ada yang dibuka dengan ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli tu l’importo. Pagamento singolo con il tuo Account Apple, senza abbonamento. Non sblocca nulla."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda memilih jumlahnya sendiri. Bayaran sekali melalui Akaun Apple anda, tiada langganan. Ia tidak membuka apa-apa."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je kiest het bedrag zelf. Eenmalige betaling via je Apple-account, geen abonnement. Je ontgrendelt er niets mee."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сумму вы выбираете сами. Разовый платёж через ваш Аккаунт Apple, без подписки. Это ничего не открывает."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shumën e zgjidhni vetë. Pagesë e njëhershme me llogarinë tuaj Apple, pa abonim. Me të nuk zhbllokoni asgjë."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutarı kendin belirlersin. Apple hesabın üzerinden tek seferlik ödeme, abonelik yok. Karşılığında hiçbir özellik açılmaz."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رقم آپ خود چنتے ہیں۔ آپ کے Apple اکاؤنٹ سے ایک بار ادائیگی، کوئی سبسکرپشن نہیں۔ اس سے کچھ بھی ان لاک نہیں ہوتا۔"
+          }
+        }
+      }
+    },
+    "tipGive" : {
+      "comment" : "Argumente: 1 = price.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادعم بمبلغ %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ দিয়ে সহায়তা করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržite sa %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit %@ unterstützen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support with %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyar con %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حمایت با %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutenir avec %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukung dengan %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostieni con %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokong dengan %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Steun met %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поддержать суммой %@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetni me %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ile destek ol"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ سے تعاون کریں"
+          }
+        }
+      }
+    },
+    "tipHeader" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادعم مرة واحدة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "একবার সহায়তা করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržite jednom"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalig unterstützen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support Once"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyar una vez"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "یک بار حمایت کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutenir une fois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukung Sekali"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostieni una volta"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokong Sekali"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eenmalig steunen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поддержать один раз"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetni një herë"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bir kez destek ol"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ایک بار تعاون کریں"
+          }
+        }
+      }
+    },
+    "tipLess" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ أصغر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কম পরিমাণ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Manji iznos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinerer Betrag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smaller amount"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe menor"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ کمتر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Montant inférieur"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah lebih kecil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importo minore"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah lebih kecil"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kleiner bedrag"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Меньшая сумма"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shumë më e vogël"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha küçük tutar"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کم رقم"
+          }
+        }
+      }
+    },
+    "tipManage" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إدارة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "পরিচালনা"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Upravljaj"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مدیریت"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gérer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kelola"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gestisci"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Urus"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beheer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Управлять"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menaxho"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yönet"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "منظم کریں"
+          }
+        }
+      }
+    },
+    "tipMonthFooter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يتجدد تلقائيًا كل شهر حتى تلغيه. يمكنك الإلغاء في أي وقت من إعدادات حساب Apple. وتقديرًا لدعمك تحصل على شارة «داعم» وقلب ذهبي وأيقونة تطبيق ذهبية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আপনি বাতিল না করা পর্যন্ত প্রতি মাসে স্বয়ংক্রিয়ভাবে নবায়ন হয়। আপনার Apple অ্যাকাউন্টের সেটিংসে যেকোনো সময় বাতিল করতে পারেন। কৃতজ্ঞতা হিসেবে আপনি পান “সমর্থক” ব্যাজ, একটি সোনালি হৃদয় ও একটি সোনালি অ্যাপ আইকন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Automatski se obnavlja svakog mjeseca dok ne otkažete. Otkazati možete u svakom trenutku u postavkama svog Apple računa. Kao zahvalu dobijate značku „Podržavalac“, zlatno srce i zlatnu ikonu aplikacije."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlängert sich jeden Monat automatisch, bis du kündigst. Kündigen kannst du jederzeit in den Einstellungen deines Apple-Accounts. Als Dank bekommst du das Abzeichen „Unterstützer“, ein goldenes Herz und ein goldenes App-Icon."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renews automatically every month until you cancel. You can cancel anytime in your Apple Account settings. As a thank-you, you get the “Supporter” badge, a golden heart and a golden app icon."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se renueva automáticamente cada mes hasta que canceles. Puedes cancelar en cualquier momento en los ajustes de tu cuenta de Apple. Como agradecimiento recibes la insignia «Colaborador», un corazón dorado y un icono de app dorado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هر ماه به‌طور خودکار تمدید می‌شود تا زمانی که لغو کنید. هر زمان می‌توانید در تنظیمات حساب Apple خود لغو کنید. به نشانهٔ قدردانی، نشان «حامی»، یک قلب طلایی و یک نماد طلایی برنامه دریافت می‌کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se renouvelle automatiquement chaque mois jusqu’à résiliation. Vous pouvez résilier à tout moment dans les réglages de votre compte Apple. En remerciement, vous recevez le badge « Soutien », un cœur doré et une icône d’app dorée."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diperpanjang otomatis setiap bulan hingga Anda membatalkan. Anda dapat membatalkan kapan saja di pengaturan Akun Apple Anda. Sebagai ucapan terima kasih, Anda mendapatkan lencana “Pendukung”, hati emas, dan ikon app emas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si rinnova automaticamente ogni mese finché non annulli. Puoi annullare in qualsiasi momento nelle impostazioni del tuo Account Apple. Come ringraziamento ricevi il badge «Sostenitore», un cuore dorato e un’icona dell’app dorata."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diperbaharui secara automatik setiap bulan sehingga anda membatalkannya. Anda boleh membatalkannya bila-bila masa dalam seting Akaun Apple anda. Sebagai tanda terima kasih, anda mendapat lencana “Penyokong”, hati emas dan ikon apl emas."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wordt elke maand automatisch verlengd tot je opzegt. Je kunt altijd opzeggen in de instellingen van je Apple-account. Als dank krijg je de badge ‘Supporter’, een gouden hart en een gouden appsymbool."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Продлевается автоматически каждый месяц, пока вы не отмените. Отменить можно в любой момент в настройках Аккаунта Apple. В благодарность вы получаете бейдж «Спонсор», золотое сердце и золотой значок приложения."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rinovohet automatikisht çdo muaj derisa ta anuloni. Mund ta anuloni në çdo kohë te cilësimet e llogarisë suaj Apple. Si falënderim merrni distinktivin „Mbështetës“, një zemër të artë dhe një ikonë të artë të aplikacionit."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sen iptal edene kadar her ay kendiliğinden yenilenir. İstediğin zaman Apple hesabının ayarlarından iptal edebilirsin. Teşekkür olarak „Destekçi“ rozeti, altın bir kalp ve altın bir uygulama simgesi alırsın."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جب تک آپ منسوخ نہ کریں، ہر ماہ خود بخود تجدید ہوتی ہے۔ آپ کسی بھی وقت اپنے Apple اکاؤنٹ کی سیٹنگز میں منسوخ کر سکتے ہیں۔ شکریے کے طور پر آپ کو «معاون» کا بیج، ایک سنہرا دل اور ایک سنہرا ایپ آئیکن ملتا ہے۔"
+          }
+        }
+      }
+    },
+    "tipMonthHeader" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ادعم شهريًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "প্রতি মাসে সহায়তা করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržite mjesečno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatlich unterstützen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support Monthly"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyar cada mes"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هر ماه حمایت کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutenir chaque mois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukung Setiap Bulan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostieni ogni mese"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokong Setiap Bulan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maandelijks steunen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поддерживать ежемесячно"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetni çdo muaj"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her ay destek ol"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ہر ماہ تعاون کریں"
+          }
+        }
+      }
+    },
+    "tipMonthly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دعم شهري"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "মাসিক সহায়তা"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mjesečna podrška"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monatliche Unterstützung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyo mensual"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حمایت ماهانه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutien mensuel"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukungan Bulanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostegno mensile"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokongan Bulanan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Maandelijkse steun"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ежемесячная поддержка"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetje mujore"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aylık destek"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ماہانہ تعاون"
+          }
+        }
+      }
+    },
+    "tipMonthSub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن الإلغاء في أي وقت"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "যেকোনো সময় বাতিল করা যায়"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Otkazivo u svakom trenutku"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jederzeit kündbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel anytime"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancela cuando quieras"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هر زمان قابل لغو"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Résiliable à tout moment"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Batalkan kapan saja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Annullabile in qualsiasi momento"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Batal bila-bila masa"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altijd opzegbaar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Можно отменить в любой момент"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anulohet në çdo kohë"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İstediğin zaman iptal edebilirsin"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "کسی بھی وقت منسوخ کریں"
+          }
+        }
+      }
+    },
+    "tipMore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ أكبر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "বেশি পরিমাণ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veći iznos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Größerer Betrag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Larger amount"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importe mayor"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبلغ بیشتر"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Montant supérieur"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah lebih besar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importo maggiore"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah lebih besar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Groter bedrag"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Большая сумма"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shumë më e madhe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daha büyük tutar"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "زیادہ رقم"
+          }
+        }
+      }
+    },
+    "tipOnce" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دعم لمرة واحدة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "এককালীন সহায়তা"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jednokratna podrška"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalige Unterstützung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-Time Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyo único"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حمایت یک‌باره"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soutien ponctuel"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dukungan Sekali"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostegno singolo"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sokongan Sekali"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eenmalige steun"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Разовая поддержка"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mbështetje e njëhershme"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tek seferlik destek"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "یک بارگی تعاون"
+          }
+        }
+      }
+    },
+    "tipOnceSub" : {
+      "comment" : "Argumente: 1 = min.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابتداءً من %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ থেকে"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Od %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ab %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "از %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À partir de %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mulai %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dari %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vanaf %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "От %@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nga %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En az %@"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ سے شروع"
+          }
+        }
+      }
+    },
+    "tipPendingBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يزال الشراء بحاجة إلى موافقة، من أحد الوالدين مثلًا. لن يُخصم شيء حتى ذلك الحين."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কেনাকাটাটি এখনো অনুমোদন করা দরকার, যেমন অভিভাবকের মাধ্যমে। ততক্ষণ কোনো টাকা কাটা হবে না।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kupovinu još treba odobriti, na primjer roditelj. Do tada se ništa ne naplaćuje."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kauf muss noch freigegeben werden, zum Beispiel von einem Elternteil. Bis dahin wird nichts abgebucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The purchase still needs to be approved, for example by a parent. Nothing is charged until then."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La compra aún debe aprobarse, por ejemplo por un padre o una madre. Hasta entonces no se cobra nada."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خرید هنوز باید تأیید شود، مثلاً توسط والدین. تا آن زمان چیزی کسر نمی‌شود."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’achat doit encore être approuvé, par exemple par un parent. Rien n’est débité d’ici là."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian masih perlu disetujui, misalnya oleh orang tua. Sampai saat itu tidak ada yang ditagih."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’acquisto deve ancora essere approvato, ad esempio da un genitore. Fino ad allora non viene addebitato nulla."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembelian masih perlu diluluskan, contohnya oleh ibu bapa. Sehingga itu tiada apa-apa dicaj."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De aankoop moet nog worden goedgekeurd, bijvoorbeeld door een ouder. Tot die tijd wordt er niets afgeschreven."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Покупку ещё нужно одобрить, например родителю. До тех пор ничего не списывается."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Blerja duhet ende të miratohet, për shembull nga një prind. Deri atëherë nuk tarifohet asgjë."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın almanın onaylanması gerekiyor, örneğin bir ebeveyn tarafından. O zamana kadar ücret alınmaz."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خریداری کی منظوری ابھی باقی ہے، مثلاً والدین کی طرف سے۔ تب تک کوئی رقم نہیں کٹے گی۔"
+          }
+        }
+      }
+    },
+    "tipPendingTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار الموافقة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "অনুমোদনের অপেক্ষায়"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Čeka odobrenje"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf Bestätigung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for Approval"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendiente de aprobación"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "در انتظار تأیید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente d’approbation"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu Persetujuan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa di approvazione"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu Kelulusan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wacht op goedkeuring"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ожидает подтверждения"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Në pritje të miratimit"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onay bekleniyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "منظوری کا انتظار"
+          }
+        }
+      }
+    },
+    "tipPerMonth" : {
+      "comment" : "Argumente: 1 = price.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / شهر"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / মাস"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / mjesec"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / Monat"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / mes"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / ماه"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / mois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / bulan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / mese"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / bulan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / maand"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / мес."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / muaj"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ / ay"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ / ماہ"
+          }
+        }
+      }
+    },
+    "tipRestore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استعادة المشتريات"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কেনাকাটা পুনরুদ্ধার করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vrati kupovine"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käufe wiederherstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar compras"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بازیابی خریدها"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restaurer les achats"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulihkan Pembelian"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ripristina acquisti"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pulihkan Pembelian"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Herstel aankopen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Восстановить покупки"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rikthe blerjet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satın alınanları geri yükle"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خریداریاں بحال کریں"
+          }
+        }
+      }
+    },
+    "tipRetry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة المحاولة"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আবার চেষ্টা করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pokušaj ponovo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تلاش دوباره"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réessayer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coba Lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riprova"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuba Lagi"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Probeer opnieuw"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Повторить"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Provo përsëri"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeniden dene"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "دوبارہ کوشش کریں"
+          }
+        }
+      }
+    },
+    "tipShareFoot" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وهذا يساعد أيضًا: أخبر الآخرين عن %@."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "এটিও সাহায্য করে: অন্যদের %@-এর কথা বলুন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I ovo pomaže: pričajte drugima o aplikaciji %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch das hilft: Erzähl anderen von %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This helps too: tell others about %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto también ayuda: háblales a otros de %@."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "این هم کمک می‌کند: %@ را به دیگران معرفی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cela aide aussi : parlez de %@ autour de vous."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini juga membantu: ceritakan %@ kepada orang lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anche questo aiuta: parla di %@ ad altri."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini juga membantu: beritahu orang lain tentang %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dit helpt ook: vertel anderen over %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Это тоже помогает: расскажите другим о %@."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Edhe kjo ndihmon: tregojuni të tjerëve për %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu da yardımcı olur: %@ uygulamasını başkalarına anlat."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "یہ بھی مدد ہے: دوسروں کو %@ کے بارے میں بتائیں۔"
+          }
+        }
+      }
+    },
+    "tipSubActive" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تدعم %@ شهريًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আপনি প্রতি মাসে %@-কে সহায়তা করেন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podržavate aplikaciju %@ svakog mjeseca"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du unterstützt %@ monatlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You support %@ every month"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apoyas %@ cada mes"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شما هر ماه از %@ حمایت می‌کنید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous soutenez %@ chaque mois"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda mendukung %@ setiap bulan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostieni %@ ogni mese"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda menyokong %@ setiap bulan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je steunt %@ elke maand"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вы поддерживаете %@ каждый месяц"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "E mbështetni %@ çdo muaj"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ uygulamasını her ay destekliyorsun"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آپ ہر ماہ %@ کا تعاون کرتے ہیں"
+          }
+        }
+      }
+    },
+    "tipSubActiveSub" : {
+      "comment" : "Argumente: 1 = price, 2 = date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ شهريًا · يتجدد في %2$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "প্রতি মাসে %1$@ · %2$@ তারিখে নবায়ন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ mjesečno · obnavlja se %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pro Monat · verlängert sich am %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per month · renews on %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ al mes · se renueva el %2$@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ماهانه %1$@ · تمدید در %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ par mois · renouvellement le %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ per bulan · diperpanjang pada %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ al mese · si rinnova il %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ sebulan · diperbaharui pada %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ per maand · verlengt op %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ в месяц · продление %2$@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ në muaj · rinovohet më %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayda %1$@ · %2$@ tarihinde yenilenir"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ماہانہ · %2$@ کو تجدید"
+          }
+        }
+      }
+    },
+    "tipSubEndsSub" : {
+      "comment" : "Argumente: 1 = price, 2 = date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ شهريًا · ينتهي في %2$@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "প্রতি মাসে %1$@ · %2$@ তারিখে শেষ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ mjesečno · ističe %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pro Monat · endet am %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ per month · ends on %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ al mes · termina el %2$@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ماهانه %1$@ · پایان در %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ par mois · se termine le %2$@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ per bulan · berakhir pada %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ al mese · termina il %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ sebulan · tamat pada %2$@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ per maand · eindigt op %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ в месяц · заканчивается %2$@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ në muaj · përfundon më %2$@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayda %1$@ · %2$@ tarihinde sona erer"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ماہانہ · %2$@ کو ختم"
+          }
+        }
+      }
+    },
+    "tipSubThanksBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقديرًا لك، بانتظارك أيقونة تطبيق ذهبية."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "কৃতজ্ঞতা হিসেবে একটি সোনালি অ্যাপ আইকন আপনার অপেক্ষায়।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kao zahvala čeka vas zlatna ikona aplikacije."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Dank wartet ein goldenes App-Icon auf dich."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As a thank-you, a golden app icon is waiting for you."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como agradecimiento, te espera un icono de app dorado."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "به نشانهٔ قدردانی، یک نماد طلایی برنامه در انتظار شماست."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En remerciement, une icône d’app dorée vous attend."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sebagai ucapan terima kasih, ikon app emas menanti Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come ringraziamento ti aspetta un’icona dell’app dorata."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sebagai tanda terima kasih, ikon apl emas menanti anda."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als dank wacht er een gouden appsymbool op je."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "В благодарность вас ждёт золотой значок приложения."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si falënderim ju pret një ikonë e artë e aplikacionit."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teşekkür olarak seni altın bir uygulama simgesi bekliyor."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شکریے کے طور پر ایک سنہرا ایپ آئیکن آپ کا منتظر ہے۔"
+          }
+        }
+      }
+    },
+    "tipTerms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شروط الاستخدام"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ব্যবহারের শর্তাবলি"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uslovi korištenja"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones de uso"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شرایط استفاده"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conditions d’utilisation"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketentuan Penggunaan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termini di utilizzo"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terma Penggunaan"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruiksvoorwaarden"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Условия использования"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kushtet e përdorimit"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım koşulları"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شرائطِ استعمال"
+          }
+        }
+      }
+    },
+    "tipThanksBody" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تساعد على أن يبقى %@ مجانيًا وبلا إعلانات."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আপনি %@-কে বিনামূল্যে ও বিজ্ঞাপনমুক্ত রাখতে সাহায্য করছেন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pomažete da %@ ostane besplatna i bez reklama."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hilfst mit, dass %@ kostenlos und werbefrei bleibt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You help keep %@ free and ad-free."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayudas a que %@ siga gratis y sin anuncios."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شما کمک می‌کنید %@ رایگان و بدون تبلیغات بماند."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous aidez %@ à rester gratuite et sans publicité."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda membantu %@ tetap gratis dan tanpa iklan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aiuti %@ a restare gratuita e senza pubblicità."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anda membantu %@ kekal percuma dan tanpa iklan."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Je helpt %@ gratis en reclamevrij te houden."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Вы помогаете %@ оставаться бесплатным и без рекламы."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ndihmoni që %@ të mbetet falas dhe pa reklama."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ uygulamasının ücretsiz ve reklamsız kalmasına katkı sağlıyorsun."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آپ %@ کو مفت اور اشتہارات سے پاک رکھنے میں مدد کرتے ہیں۔"
+          }
+        }
+      }
+    },
+    "tipThanksTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شكرًا لدعمك!"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আপনার সহায়তার জন্য ধন্যবাদ!"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvala na podršci!"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke für deine Unterstützung!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for your support!"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Gracias por tu apoyo!"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "از حمایت شما سپاسگزاریم!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merci pour votre soutien !"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih atas dukungan Anda!"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grazie per il tuo sostegno!"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih atas sokongan anda!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bedankt voor je steun!"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спасибо за поддержку!"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faleminderit për mbështetjen!"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desteğin için teşekkürler!"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "آپ کے تعاون کا شکریہ!"
+          }
+        }
+      }
+    },
+    "tipUnavailBody" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحميل المبالغ. تحقق من اتصالك بالإنترنت."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "পরিমাণগুলো লোড করা যায়নি। আপনার ইন্টারনেট সংযোগ দেখুন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iznosi se nisu mogli učitati. Provjerite internetsku vezu."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Beträge konnten nicht geladen werden. Prüfe deine Internetverbindung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The amounts could not be loaded. Check your internet connection."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron cargar los importes. Comprueba tu conexión a internet."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مبالغ بارگیری نشدند. اتصال اینترنت خود را بررسی کنید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de charger les montants. Vérifiez votre connexion Internet."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah tidak dapat dimuat. Periksa koneksi internet Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile caricare gli importi. Controlla la connessione a Internet."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jumlah tidak dapat dimuatkan. Semak sambungan internet anda."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De bedragen konden niet worden geladen. Controleer je internetverbinding."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Не удалось загрузить суммы. Проверьте подключение к интернету."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Shumat nuk u ngarkuan dot. Kontrolloni lidhjen me internetin."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutarlar yüklenemedi. İnternet bağlantını kontrol et."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رقوم لوڈ نہیں ہو سکیں۔ اپنا انٹرنیٹ کنکشن چیک کریں۔"
+          }
+        }
+      }
+    },
+    "tipUnavailTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متاح حاليًا"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "এখন উপলব্ধ নয়"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trenutno nije dostupno"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerade nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Available Right Now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disponible ahora"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اکنون در دسترس نیست"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Indisponible pour le moment"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak Tersedia Saat Ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non disponibile al momento"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak Tersedia Sekarang"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nu niet beschikbaar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Сейчас недоступно"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuk është në dispozicion tani"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şu anda kullanılamıyor"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ابھی دستیاب نہیں"
+          }
+        }
+      }
+    },
+    "tipUseGold" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استخدام الأيقونة الذهبية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "সোনালি আইকন ব্যবহার করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Koristi zlatnu ikonu"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goldenes Icon verwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use Golden Icon"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar el icono dorado"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استفاده از نماد طلایی"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utiliser l’icône dorée"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gunakan Ikon Emas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa l’icona dorata"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guna Ikon Emas"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gebruik gouden symbool"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Использовать золотой значок"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Përdor ikonën e artë"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altın simgeyi kullan"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سنہرا آئیکن استعمال کریں"
           }
         }
       }

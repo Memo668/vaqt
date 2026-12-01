@@ -21,6 +21,8 @@ Wenn nichts anderes steht: Deutsch, hell, Berlin, 14:25 (Asr aktiv).
 
 **Spec v0.15 (Phase 21, 01.12.2026, § 14):** Neu ist der Ordner `watch/` mit der App auf der Apple Watch (Abschnitt unten), 208 × 248 pt (46 mm), 2x, ohne runde Ecken wie die Aufnahme des Simulators. Kopf, Uhrzeit und Punkte der Seiten wie in watchOS 27.2 gemessen. Die übrigen Bilder bleiben: Alle 138 bisherigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen – gleich bis auf das Rauschen der Aufnahme (einzelne Zustände der Live-Aktivität bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4700; so weichen auch zwei Aufnahmen desselben Prototyps voneinander ab).
 
+**Spec v0.16 (Phase 24, 01.12.2026, § 15):** Unterstützen mit Zahlung. Neu sind die Seite „Unterstützen“ in allen Zuständen (`iphone/83-settings-support-*`), die Erinnerung (`28-home-support-reminder`), das goldene Herz (`29-home-supporter`), das Abzeichen mit dem goldenen Icon (`72-settings-bottom-supporter`) und der Schalter „Goldenes App-Icon“ (`87-settings-style-supporter`). Wegen „kostenlos“ statt „gemeinnützig“ neu aufgenommen sind `01-onboarding-1-welcome`, `06-onboarding-5-free`, `72-settings-bottom` und `83-settings-support` (je hell und dunkel). Die übrigen Bilder der Präfixe 01, 06, 72, 83 und 87 sind Pixel für Pixel gleich geblieben.
+
 **Nachtrag 16.11.2026 (Spec § 9.14):** Der Sonnenaufgang steht als Punkt im Bogen, gleich groß wie die Gebete. Neu aufgenommen sind deshalb `iphone/10`–`23` sowie `system/90`, `91`, `93`, `94` und `96`. Die Bilder unter `duo/*` sind weiter von v0.7 und zeigen den Bogen noch ohne Sonnenaufgang.
 
 **Phase 14 (15.11.2026):** `system/90`–`96` aus dem Prototyp v0.8 neu (Ansichten `widgets`, `live` und die der Mitteilungen; `screen` in `capture-prototype.mjs` wählt den Bildschirm): Rechteck mit Mini-Bogen, Widget „Live“ über dem mittleren, Kerahat auf der Spur der Live-Aktivität, App-Symbol im Kopf und in den Mitteilungen. Wegen des Namens „Vaqt“ (Spec § 9.13) neu: `04` (Dialog des Systems, jetzt auch aus dem Prototyp), `05`, `71`, `72`, `83` (Texte mit `{app}`). Nach dem Änderungswunsch zum Rechteck (Stil der Live-Aktivität, Spec § 9.11) noch einmal neu: `90`, `93`, `96`.
@@ -77,6 +79,10 @@ Abweichungen des Prototyps, denen die App nicht folgt (Spec > Screenshot > HTML)
 | `iphone/26-home-shafii-friday.png` | Madhab Schafii on a Friday (13.11., `-debugDayOffset 3`): no window before Dhuhr |
 | `iphone/27-sheet-kerahat.png` | Sheet „Was sind Verbotszeiten?“ (Hanafi, `-debugTab kerahat`, § 10.2, § 11.6) |
 | `iphone/27-sheet-kerahat-maliki.png` | Same for Maliki: own intro, two windows |
+| `iphone/28-home-support-reminder.png` | Reminder without a subscription: banner with heart, text and X at the top of Zeiten (§ 15.4) |
+| `iphone/28-home-support-reminder-dark.png` | Same in dark mode |
+| `iphone/29-home-supporter.png` | Subscription active: golden beating heart on the leading side of the top bar (§ 15.3) |
+| `iphone/29-home-supporter-dark.png` | Same in dark mode |
 
 ## Qibla – Phase 4
 
@@ -137,6 +143,8 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 | `iphone/71-settings-middle.png` | Settings: notifications (incl. Live Activity) + appearance (Kerahat toggle) |
 | `iphone/72-settings-bottom.png` | Settings: about + disclaimer + tagline |
 | `iphone/72-settings-bottom-dark.png` | Same in dark mode – support row, app icon over the tagline (§ 9.1, 9.9) |
+| `iphone/72-settings-bottom-supporter.png` | Subscription active, golden icon on: badge „Unterstützer“ next to the support row, golden icon over the tagline (§ 15.3) |
+| `iphone/72-settings-bottom-supporter-dark.png` | Same in dark mode |
 | `iphone/73-settings-method.png` | Settings › Calculation method (searchable, auto per country) |
 | `iphone/74-settings-asr.png` | Settings › Asr (standard / Hanafi) |
 | `iphone/75-settings-hl.png` | Settings › High latitude rule |
@@ -149,8 +157,25 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 | `iphone/81-settings-privacy.png` | Settings › Privacy page |
 | `iphone/82-settings-hl-manual.png` | Settings › High latitude with „Manuelle Winkel“ selected: twilight angle steppers (§ 9.12) |
 | `iphone/82-settings-hl-manual-dark.png` | Same in dark mode |
-| `iphone/83-settings-support.png` | Settings › Unterstützen (§ 9.9) |
+| `iphone/83-settings-support.png` | Settings › Unterstützen, top of the page (§ 9.9; with payment since § 15.1) |
 | `iphone/83-settings-support-dark.png` | Same in dark mode |
+| `iphone/83-settings-support-amounts.png` | Support page scrolled to the end: one-time row (2,99 €), monthly 1,99 € with terms and privacy links, restore, recommend (§ 15.1) |
+| `iphone/83-settings-support-amounts-dark.png` | Same in dark mode |
+| `iphone/83-settings-support-low.png` | Smallest tier 0,99 €: minus disabled |
+| `iphone/83-settings-support-top.png` | Highest tier 9.999,99 €: plus disabled, button keeps its width |
+| `iphone/83-settings-support-buying.png` | Purchase running: spinner in the price button (iOS draws the sheet itself) |
+| `iphone/83-settings-support-thanks.png` | Thanks card after a one-time purchase |
+| `iphone/83-settings-support-thanks-dark.png` | Same in dark mode |
+| `iphone/83-settings-support-pending.png` | Waiting for approval (Ask to Buy) |
+| `iphone/83-settings-support-failed.png` | Purchase not completed |
+| `iphone/83-settings-support-unavailable.png` | Amounts could not be loaded: card with „Erneut versuchen“ instead of both groups |
+| `iphone/83-settings-support-disabled.png` | Purchases restricted on the device |
+| `iphone/83-settings-support-loading.png` | Prices loading: grey placeholders, steppers disabled |
+| `iphone/83-settings-support-sub.png` | Subscription active: badge under the title (§ 15.3) |
+| `iphone/83-settings-support-sub-dark.png` | Same in dark mode |
+| `iphone/83-settings-support-sub-thanks.png` | Thanks after the subscription with „Goldenes Icon verwenden“ |
+| `iphone/83-settings-support-sub-ending.png` | Subscription cancelled: „endet am …“ and „Verwalten“ |
+| `iphone/83-settings-support-ax.png` | Large type: one-time title on its own line, controls below |
 | `iphone/84-settings-alarm.png` | Settings › Wecker zu Fadschr (`-debugTab alarm -debugAlarm before`): on, 45 min before sunrise, system sound (§ 10.8, Phase 17) |
 | `iphone/84-settings-alarm-dark.png` | Same in dark mode |
 | `iphone/84-settings-alarm-fixed.png` | Same with a fixed time 05:30 and the short adhan (`-debugAlarm fixed`) |
@@ -160,6 +185,7 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 | `iphone/87-settings-style-dark.png` | Same in dark mode |
 | `iphone/87-settings-style-open.png` | Same with Orange and „Nur Bogen“ inverted: grid 4 × 6 open (`-debugAccent orange -debugLiveStyle arc -debugLiveInverted`) |
 | `iphone/87-settings-style-open-end.png` | Same, scrolled to the end: „Standard wiederherstellen“ |
+| `iphone/87-settings-style-supporter.png` | Subscription active: switch „Goldenes App-Icon“ on, „App-Icon in der Grundfarbe“ disabled (§ 15.3) |
 | `iphone/88-settings-madhab.png` | Settings › Rechtsschule (`-debugTab madhab`, § 11.6) |
 | `iphone/88-settings-madhab-dark.png` | Same in dark mode, Schafii selected |
 
