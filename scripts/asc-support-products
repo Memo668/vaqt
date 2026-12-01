@@ -1,0 +1,6 @@
+#!/bin/bash
+# Die Käufe der Unterstützung in App Store Connect (Phase 24): Plan, Stand, Anlegen. Einzelheiten im Kopf von
+# scripts/asc-support-products.swift. Ohne Argumente zeigt es nur den Plan – ohne Schlüssel, ohne Netz.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec swift "$ROOT/scripts/asc-support-products.swift" "$@"
