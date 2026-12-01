@@ -70,7 +70,7 @@ Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers vol
 
 Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
 
-- **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Erreichbar ist sie erst, wenn die Datei auf `main` gepusht ist; das geschieht mit Phase 25 nach der Abnahme („Erst mit Phase 25“, 01.12.2026).
+- **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Online seit dem 01.12.2026: mit Phase 25 nach der Abnahme gepusht („Erst mit Phase 25“, dann „Ja, pushen“).
 - **Beschreibung:** als letzte Zeile die Adresse des Impressums.
   - Deutsch: `Impressum: https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
   - Englisch: `Legal notice (Impressum): https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
