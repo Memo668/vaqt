@@ -345,6 +345,11 @@ button.row:disabled{color:var(--label-3)}
 /* Phase 25 (Spec § 16): Impressum – Anschrift auswählbar, E-Mail und Telefon als Link in der Grundfarbe */
 .imp-address .row-label{-webkit-user-select:text;user-select:text}
 .imp-value{color:var(--accent)}
+/* Große Schrift (in der App ab den AX-Größen): Titel und Wert untereinander, der Wert in einer Zeile – sonst bräche die
+   Adresse mit einem Trennstrich mitten im Wort um, der wie ein Teil der Adresse aussähe */
+.screen[style*="--ts:1.35"] .imp-link{flex-wrap:wrap;row-gap:2px}
+.screen[style*="--ts:1.35"] .imp-link .row-label{flex-basis:100%}
+.screen[style*="--ts:1.35"] .imp-link .imp-value{max-width:none;text-align:start;white-space:nowrap}
 
 /* Switch */
 .switch{position:relative;flex:none;width:51px;height:31px;padding:0;border:0;border-radius:16px;background:var(--fill-1);transition:background .25s}
@@ -4208,7 +4213,7 @@ const PAGES = {
      Zeile der Anschrift, E-Mail und Telefon behalten aber ihre Reihenfolge (bdi; sonst stünde dort „Achern 77855“). */
   imprint(){
     const I = IMPRINT, ltr = s => `<bdi dir="ltr">${s}</bdi>`;
-    const link = (act, label, value) => `<button class="row" data-act="${act}" data-fkey="${act}"><span class="row-label">${label}</span><span class="row-value imp-value">${ltr(value)}</span></button>`;
+    const link = (act, label, value) => `<button class="row imp-link" data-act="${act}" data-fkey="${act}"><span class="row-label">${label}</span><span class="row-value imp-value">${ltr(value)}</span></button>`;
     return `<div lang="de">`
       + group(`<div class="row imp-address"><span class="row-label">${[I.name, I.street, I.city, I.country].map(ltr).join('<br>')}</span></div>`, {header:I.basis})
       + group(link('imp-mail', I.emailLabel, I.email) + link('imp-phone', I.phoneLabel, I.phone), {header:I.contact})

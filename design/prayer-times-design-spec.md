@@ -672,7 +672,7 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
   - Group **"Kontakt"**: the row "E-Mail" with the address as its value and the row "Telefon" with the number as its value. The values are in the accent colour; the whole row is the tap target (≥ 44 pt). E-mail opens Mail (`mailto:`), the phone row offers to call (`tel:`, iOS asks first).
 - **Language:** the page is German in every language (`lang="de"`, VoiceOver reads it with a German voice). Headers, labels and data are not translated, just as the licence texts stay in English (§ 9.7). Only the title `imprint` exists in 16 languages.
 - **Right to left:** the page mirrors like the other subpages, but every line of the address, the e-mail address and the phone number keep their own reading order (bidi isolation). Without it "77855 Achern" would read "Achern 77855".
-- **Large type:** like the other value rows of the settings.
+- **Large type:** from the accessibility sizes on (in the prototype "large type"), title and value of a contact row stand one above the other and the value stays on one line; if it does not fit the width, it shrinks (to at most 50 %; the e-mail address needs about 70 % at AX5 and is still larger than at AX1). Otherwise iOS breaks the address in the middle of a word with a hyphen that looks like part of it ("vaqt@m-yil- / maz.com"). Other tight rows do the same since Phase 11. The address lines wrap at spaces.
 
 ### 16.3 Content
 | Field | Value |
