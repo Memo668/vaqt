@@ -16,4 +16,4 @@ Persian: Mohammad Mahdi Fooladvand
 Russian: Elmir Kuliev
 Italian: Hamza Roberto Piccardo
 
-Sources: The translations were chosen from the collection at https://github.com/fawazahmed0/quran-api, which takes them from the Tanzil Project, https://tanzil.net/trans/ (Indonesian: https://quranenc.com). Tanzil provides its translations for non-commercial purposes only.
+Sources: The translations were chosen from the collection at https://github.com/fawazahmed0/quran-api, which takes them from the Tanzil Project, https://tanzil.net/trans/ (Indonesian: https://quranenc.com, translation indonesian_affairs, version 1.0.1). Tanzil and the rights holders have agreed to their use in Vaqt, including with voluntary purchases (as of 1 December 2026).

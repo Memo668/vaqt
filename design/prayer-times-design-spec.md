@@ -372,7 +372,7 @@ Decided by the product owner on 24.11.2026, built in Phase 18. § 11.3–11.7 ar
 - **Footnote under the verse card** (`verseSource`): names the translation of the language, e.g. "Übersetzung: Bubenheim und Elyas". In Arabic it names the source of the verse text.
 - **No network:** the texts are bundled with the app; nothing is loaded at run time.
 - **Licences page:** the Arabic text and the translations are listed with their sources (Einstellungen › Über › Lizenzen).
-- **Still open:** which verses the app shows in the long run and how many (§ 6.12); the rights to the translations once the app takes money. Most of them come via Tanzil, whose terms allow non-commercial use with a link back. Sources, editions and terms: `docs/THIRD-PARTY.md`.
+- **Still open:** which verses the app shows in the long run and how many (§ 6.12). The rights are settled since v0.16: Tanzil and the rights holders agreed to the use in Vaqt, also with the voluntary purchases of § 15 (as of 01.12.2026); open is only whether the excerpts with "…" fit QuranEnc's terms for the Indonesian translation (version `indonesian_affairs` 1.0.1). Sources, editions and terms: `docs/THIRD-PARTY.md`.
 - Reference: `iphone/50-verses`, `iphone/51-verses-dark`.
 
 ### 11.2 Adhan: one recording
@@ -659,7 +659,7 @@ Shown only while the subscription runs (subscribed or in the grace period), on e
 ---
 
 ## Changelog
-- **v0.16 (01.12.2026, Phase 24):** support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
+- **v0.16 (01.12.2026, Phase 24):** rights of the verse translations settled (§ 11.1); support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
 - **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.
 - **v0.14 (26.11.2026, Phase 20 addendum):** own symbols "Vertraut" in the app icon and in `AppMark` instead of SF Symbols (§ 13.1): the Xcode and Apple SDKs Agreement § 2.10 forbids SF Symbols and similar images in app icons and logos. Same motifs, drawn freely, as SVG layers; all 24 icons, the 48 images of `AppMark` and `APP_ICON` in the prototype are new. No new texts.
 - **v0.13 (26.11.2026, Phase 20):** app icon (§ 13): day arc on white, dark on black, with a glass lens on the top point, as an Icon Composer document; one icon per accent colour (23 alternate icons) with the switch "App-Icon in der Grundfarbe" under Settings › Stil; the image set `AppMark` per accent. The Apple Watch phases move to 21–23.

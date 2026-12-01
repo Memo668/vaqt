@@ -226,6 +226,9 @@ struct SoftwareLicenseTests {
         }
         #expect(text.contains("https://tanzil.net/trans/"))
         #expect(text.contains("https://github.com/fawazahmed0/quran-api"))
-        #expect(text.contains("non-commercial"))
+        // Seit Phase 24: die Zusage für die Nutzung mit freiwilligen Käufen und die Version von QuranEnc.
+        #expect(!text.contains("non-commercial"))
+        #expect(text.contains("including with voluntary purchases"))
+        #expect(text.contains("indonesian_affairs, version 1.0.1"))
     }
 }
