@@ -666,9 +666,8 @@ Gebaut am 01.12.2026 auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f
 ### Was sich im Simulator nicht prüfen lässt
 - **Echte Käufe:** Kauf-Fenster, Sandbox, „Kaufen mit Erlaubnis der Eltern“, Verlängern, Kündigen, Erstatten, Wiederherstellen. Ein Versuch mit `SKTestSession` in den Tests der Pakete lieferte keine Produkte (die Tests laufen ohne Host-App); dafür bräuchte es ein eigenes Test-Target mit der App als Host – nicht gebaut. Geprüft ist der Weg über StoreKit deshalb erst beim Ausführen aus Xcode mit `App/Support.storekit` und am Gerät in der Sandbox (Prüfliste in `docs/BUILD-PLAN.md`, Phase 24).
 - **Skript für App Store Connect:** nur der Plan ohne Netz; `status` und `create` brauchen den Schlüssel des Nutzers.
-- **iPhone Duo:** das Herz in der senkrechten Leiste (Duo zugeklappt) ist gebaut, aber nicht im Simulator angesehen.
 
-Stichproben außerdem: dunkel (Herz und Abzeichen in `#F2C14E`), Arabisch (die Leiste gespiegelt, das Herz rechts, der Einstellungskreis links) und große Schrift (AX1: „Einmalig“ mit dem Titel allein in der ersten Zeile, Minus, Plus und Preis darunter am Ende; „Monatlich“ bleibt nebeneinander, der Titel bricht mit Silbentrennung um).
+Stichproben außerdem: iPhone Duo zugeklappt (das Herz in der senkrechten Leiste direkt unter dem Einstellungskreis), dunkel (Herz und Abzeichen in `#F2C14E`), Arabisch (die Leiste gespiegelt, das Herz rechts, der Einstellungskreis links) und große Schrift (AX1: „Einmalig“ mit dem Titel allein in der ersten Zeile, Minus, Plus und Preis darunter am Ende; „Monatlich“ bleibt nebeneinander, der Titel bricht mit Silbentrennung um).
 
 ## Annahmen in Phase 21
 

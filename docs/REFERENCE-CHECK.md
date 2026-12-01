@@ -16,6 +16,7 @@ Neu aus dem Prototyp: `iphone/28`, `29`, `72-settings-bottom-supporter`, `83-set
 | `iphone/29-home-supporter` | `-debugTab today -debugSupport sub` | stimmt – goldenes Herz im Platz links, Chips mittig |
 | `iphone/72-settings-bottom-supporter` | UI-Hilfsprojekt `phase-24-support.txt` (`-debugSupport sub-gold`) | stimmt – Abzeichen in der Zeile, goldenes Zeichen über „Kostenlos · Werbefrei · Ohne Tracking“ (Lizenzen und Version wie seit Phase 13 nur in der App) |
 | `iphone/87-settings-style-supporter` | `-debugTab style -debugSupport sub-gold` | stimmt – Schalter „Goldenes App-Icon“ an, „App-Icon in der Grundfarbe“ gesperrt; die Vorschau der Live-Aktivität zeigt das goldene Zeichen |
+| Herz auf dem iPhone Duo | Duo zugeklappt, `-debugTab today -debugSupport sub` | stimmt – in der senkrechten Leiste des Systems unter dem Einstellungskreis (Spec § 15.3) |
 | goldenes Icon im System | UI-Hilfsprojekt `phase-24-icon.txt` | stimmt – Hinweis von iOS mit dem goldenen Icon, Home-Bildschirm gold; nach dem Ende des Abos beim nächsten Start Hinweis und wieder Petrol |
 
 ## Phase 21 (01.12.2026, Apple Watch, Spec v0.15 § 14)
