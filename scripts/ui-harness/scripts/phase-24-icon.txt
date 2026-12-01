@@ -1,0 +1,35 @@
+# Phase 24 (Spec § 15.3): das goldene App-Icon der Unterstützer im System. Mit laufendem Abo (-debugSupport sub, Mock-
+# Preise) unter Stil „Goldenes App-Icon“ einschalten und die Seite verlassen: iOS zeigt einen Hinweis, auf dem
+# Home-Bildschirm steht das goldene Icon. Danach endet das Abo (Start ohne -debugSupport sub, Mock-Preise ohne Abo):
+# Sobald die App vorn ist, gilt wieder das Icon der Grundfarbe. Ohne -debugFixtureTimes, damit der Wechsel ans System
+# geht; -debugCity, damit keine Standortabfrage dazwischenkommt.
+#
+# Achtung: ändert die gespeicherten Einstellungen der App im Simulator und das Icon auf dem Home-Bildschirm. Der zweite
+# Teil stellt wieder das Icon der Grundfarbe ein.
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugCity berlin -debugTab style -debugSupport sub
+wait 5
+shot {OUT}/p24-01-style.png
+dump {OUT}/p24-01-style-tree.txt
+# Der Schalter selbst (taplabel träfe die Mitte der Zeile): {{309, 546.7}, {63, 28}} im Baum der Bedienungshilfen.
+tap 340 561
+wait 1.5
+shot {OUT}/p24-02-gold-on.png
+taplabel Einstellungen
+wait 2.5
+shot {OUT}/p24-03-left.png
+sbdump {OUT}/p24-03-left-alert.txt
+sbtapif 0
+wait 1.5
+home
+wait 2.5
+shot {OUT}/p24-04-home-gold.png
+# Das Abo ist zu Ende: beim nächsten Start wieder das Icon der Grundfarbe
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugCity berlin -debugTab today -debugSupport ready
+wait 5
+sbdump {OUT}/p24-05-ended-alert.txt
+shot {OUT}/p24-05-ended.png
+sbtapif 0
+wait 1.5
+home
+wait 2.5
+shot {OUT}/p24-06-home-back.png

@@ -58,8 +58,10 @@ struct SupportPage: View {
             .task {
                 await store.load()
                 await store.refreshSubscription()
+                // Nur mit den Debug-Argumenten (`S.scrollPos` im Prototyp): erst, wenn die Liste nach dem Laden steht.
                 if let target = store.pendingScroll {
                     store.didScroll()
+                    try? await Task.sleep(for: .milliseconds(600))
                     proxy.scrollTo(target, anchor: target == .bottom ? .bottom : .top)
                 }
             }

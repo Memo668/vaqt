@@ -315,7 +315,8 @@ public struct SupportLinksFooter: View {
         .listRowInsets(ListRowMetrics.footerInsets)
     }
 
-    /// „Nutzungsbedingungen · Datenschutz“: die Links halbfett in Akzent (`.inline-link`), dazwischen ein Punkt.
+    /// „Nutzungsbedingungen · Datenschutz“: die Links in Akzent, dazwischen ein Punkt. Die Schrift bleibt die der
+    /// Fußzeile wie im Referenzbild (`.inline-link` setzt im Prototyp nur die Farbe durch).
     private var linkLine: AttributedString {
         var line = AttributedString()
         for (index, link) in links.enumerated() {
@@ -324,7 +325,6 @@ public struct SupportLinksFooter: View {
             }
             var part = AttributedString(link.title)
             part.link = link.url
-            part.font = TypeScale.footnote.font(weight: .semibold)
             line.append(part)
         }
         return line
