@@ -17,7 +17,8 @@ Apple versteht unter „erfassen“, dass Daten das Gerät so verlassen, dass de
 | Standort (genau und ungefähr) | Core Location „Beim Verwenden der App“ für Gebetszeiten und Qibla, angefragt mit drei Kilometern Genauigkeit (iOS kann genauer liefern). Der Ort bleibt auf dem Gerät (UserDefaults der App Group). Für den Stadtnamen gehen die Koordinaten an Apples Geocoder (`MKReverseGeocodingRequest`). | Nein: Die Koordinaten gehen nur an Apple und nur, um die Anfrage zu beantworten; beim Anbieter kommt nichts an. |
 | Suchverlauf | Der Suchtext der Ortssuche geht an `MKLocalSearchCompleter` (Apple). | Nein, aus demselben Grund. |
 | Nutzerinhalte und sonstige Daten | Zahlen des Nachholens, Einstellungen, gespeicherte Städte, Glocken | Nein: nur in den UserDefaults auf dem Gerät. |
-| Kennungen, Nutzungsdaten, Diagnose, Kontaktdaten, Gesundheit, Finanzen, Käufe | – | Nein: Die App hat nichts davon. |
+| Käufe (seit Phase 24) | Einmalige und monatliche Unterstützung über StoreKit 2. Die App prüft die Transaktion auf dem Gerät und merkt sich in den UserDefaults der App, ob ein Abo läuft und wann zuletzt bezahlt wurde (Dank und Erinnerung). | Nein: Kauf und Zahlung laufen bei Apple; beim Anbieter kommt nichts an außer Apples Umsatzberichten ohne Personenbezug. |
+| Kennungen, Nutzungsdaten, Diagnose, Kontaktdaten, Gesundheit, Finanzen | – | Nein: Die App hat nichts davon. |
 
 **Tracking:** nein. Das Manifest sagt `NSPrivacyTracking = false` und nennt keine Tracking-Domains.
 
@@ -41,6 +42,29 @@ Für den App Store Pflicht, für TestFlight mit externen Testern ebenfalls. Der 
 - **Adresse:** die beiden Dateien auf GitHub, sobald das Repo öffentlich ist (entschieden am 14.11.2026: „GitHub, beim Quellcode“) – dort, wohin auch „Quellcode“ zeigen soll. In App Store Connect gehört die deutsche Adresse zur deutschen Lokalisierung, die englische zur englischen.
 - **Vor dem Veröffentlichen ausfüllen:** den Verantwortlichen (Name, Anschrift, E-Mail) und wie lange die Angaben aus TestFlight aufbewahrt werden; beides steht als `TODO(placeholder)` im Text. Danach den Text prüfen lassen.
 - **Genauer als die Seite in der App:** Die Seite „Datenschutz“ sagt wie im Prototyp: „Dein Standort wird nur auf diesem Gerät zur Berechnung verwendet und verlässt es nie.“ Für den Stadtnamen gehen die Koordinaten aber an Apple, ebenso der Suchtext der Ortssuche. Die Erklärung sagt das so; der Text in der App ist eine Frage für den App Store (`docs/OPEN-QUESTIONS.md`, „Vor dem App Store“).
+
+## In-App-Käufe: Unterstützen (Phase 24, Spec § 15)
+
+Entschieden am 24.11., 27.11. und 01.12.2026 (Plan „Phase 24“). Die Käufe schalten nichts frei; das Abo bekommt als Dank das Abzeichen „Unterstützer“, ein goldenes Herz auf der Zeiten-Seite und ein goldenes App-Icon (Richtlinie 3.1.2 (a) und (c)). Vertrag „Paid Apps“ vom Nutzer am 01.12.2026 abgeschickt.
+
+| | Produkt-ID | Typ | Preis |
+|---|---|---|---|
+| Einmalig, 49 Stufen | `de.mehmetyilmaz.gebetszeiten.support.once.<Cent>`, vierstellig mit führender Null: `.0099` bis `.999999` | Verbrauchsartikel | 0,99 € bis 9 999,99 €: bis 9,99 € in 1-€-Schritten, dann 5 € bis 49,99 €, 10 € bis 99,99 €, 50 € bis 499,99 €, 100 € bis 999,99 €, 500 € bis 4 999,99 €, 1 000 € bis 9 999,99 € |
+| Monatlich | `de.mehmetyilmaz.gebetszeiten.support.monthly` | Abo mit automatischer Verlängerung, 1 Monat, Gruppe „Unterstützung“ | 1,99 € |
+
+- **Für jedes Produkt:** Familienfreigabe aus, Steuerkategorie wie die App. Anzeigename „Einmalige Unterstützung“ bzw. „Monatliche Unterstützung“ mit kurzer Beschreibung in den Sprachen, die App Store Connect kennt (Entwurf DE/EN/TR wie in `App/Support.storekit`). Für die Prüfung je ein Bildschirmfoto der Seite „Unterstützen“ (`-debugTab support -debugSupport amounts`) und der Hinweis unten.
+- **Hohe Preise:** Die 13 Stufen ab 1 499,99 € brauchen Apples Freigabe hoher Preispunkte; den Antrag stellt der Nutzer. Die App zeigt nur die Stufen, die der App Store liefert, und kommt ohne sie aus (Plus endet dann bei 999,99 €).
+- **Anlegen:** mit dem Skript für App Store Connect (API-Schlüssel des Nutzers, die Datei `.p8` außerhalb des Repos); zuerst nur die Liste, angelegt wird erst nach seinem Go. Die IDs sind danach endgültig.
+- **In welchen Ländern die Käufe erscheinen:** offen bis zum Anlegen (`docs/OPEN-QUESTIONS.md`, „Vor dem App Store“: Länder, in denen Apple die Umsatzsteuer nicht selbst abführt).
+- **Nutzungsbedingungen:** Apples Standard-EULA (entschieden am 01.12.2026). Die App verlinkt sie unter „Monatlich unterstützen“ (`AppInfo.termsOfUseURL`) und die Datenschutzerklärung (`PRIVACY_POLICY_URL`, deutsch `PRIVACY_POLICY_URL_DE` in `project.yml`). Für Abos verlangt Apple beide Links auch im App Store: die Datenschutzerklärung im Feld dafür, die EULA in der Beschreibung oder im Feld „Lizenzvereinbarung“ (Schedule 2, 3.8 (b)).
+- **Store-Text:** „kostenlos“ statt „gemeinnützig“ (Spec § 15.5), auch in Beschreibung, Untertitel und TestFlight-Texten; die Unterstützung nie „Spende“ nennen.
+- **Testen:** In Xcode mit `App/Support.storekit` (Schema „Gebetszeiten“, Ausführen); ohne App Store mit `-debugSupport`. Am Gerät in der Sandbox, sobald der Vertrag aktiv ist und die Produkte angelegt sind; mit dem Sandbox-Account meldet sich der Nutzer selbst an.
+
+### Hinweis für die Prüfung der Käufe
+
+```text
+Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers voluntary support: a one-time purchase in fixed amounts (consumables, minus and plus step through the tiers, starting at €2.99) and a monthly subscription of €1.99. The purchases unlock no features. As a thank-you, subscribers get a "Supporter" badge, a golden heart in the top bar of the Prayers tab and an optional golden app icon (Settings › Style). Without a subscription, a small banner on the Times page reminds people every 10 days that they can support the app; it can be closed and never appears while a subscription is active. Restore Purchases and the subscription terms with links to the Terms of Use (Apple's standard EULA) and the Privacy Policy are on the same page.
+```
 
 ## Exportkontrolle
 

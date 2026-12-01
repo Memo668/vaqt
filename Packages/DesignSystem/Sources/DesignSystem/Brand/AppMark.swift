@@ -157,7 +157,7 @@ public enum IconBadgeMetrics {
 }
 
 /// Zeichen der App über einer Zeile in Sekundärfarbe, mittig – `.tagline` am Ende der Einstellungen:
-/// „Gemeinnützig · Werbefrei · Ohne Tracking“.
+/// „Kostenlos · Werbefrei · Ohne Tracking“.
 public struct Tagline: View {
     private let text: String
 

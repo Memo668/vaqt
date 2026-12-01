@@ -1,5 +1,23 @@
 # Schlussabgleich der Referenzbilder
 
+## Phase 24 (01.12.2026, Unterstützen mit Zahlung, Spec v0.16 § 15)
+
+Neu aus dem Prototyp: `iphone/28`, `29`, `72-settings-bottom-supporter`, `83-settings-support-*`, `87-settings-style-supporter`; wegen „kostenlos“ neu `01`, `06`, `72`, `83` (je hell und dunkel). Die App im Simulator (iPhone 18 Pro, iOS 27.2) mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25` und `-debugSupport` aufgenommen und mit `scripts/side-by-side.swift` neben die Referenz gelegt; die Zustände mit Tipp über das UI-Hilfsprojekt. Ein eigenes `make compare-*` für Phase 24 gibt es nicht.
+
+| Bild | Befehl | Ergebnis |
+|---|---|---|
+| `iphone/83-settings-support` | `-debugTab support -debugSupport ready` | stimmt – Kopf, „Wofür“, „Einmalig“ mit 2,99 € |
+| `iphone/83-settings-support-amounts` | `-debugSupport amounts` | stimmt – „Monatlich“ mit Fußzeile und Links, Wiederherstellen, Weiterempfehlen, Fußnote; die Links nach dem ersten Vergleich in normaler Schrift wie im Bild |
+| `iphone/83-settings-support-low` | `-debugSupport low` | stimmt – 0,99 €, Minus gesperrt |
+| `iphone/83-settings-support-thanks`, `-pending`, `-unavailable`, `-sub-thanks` | `-debugSupport thanks`, `pending`, `unavailable`, `sub-thanks` | stimmt – Hinweiskarten mit Kreis, Titel, Text und Knopf; die App springt zur Karte statt um 240 px |
+| `iphone/83-settings-support-sub`, `-sub-ending` | `-debugSupport sub`, `sub-ending` | stimmt – Abzeichen unter dem Titel (Schrift 8 % dunkler), „Du unterstützt Vaqt monatlich“, „endet am 10. Dezember“, „Verwalten“ |
+| `iphone/83-settings-support-buying` | `-debugSupport buying` | weicht ab und bleibt – das Kauf-Fenster zeichnet iOS, der Prototyp zeigt einen Platzhalter |
+| `iphone/28-home-support-reminder` | `-debugTab today -debugSupport reminder` | stimmt – Herz, Text, X; X blendet aus (UI-Hilfsprojekt) |
+| `iphone/29-home-supporter` | `-debugTab today -debugSupport sub` | stimmt – goldenes Herz im Platz links, Chips mittig |
+| `iphone/72-settings-bottom-supporter` | UI-Hilfsprojekt `phase-24-support.txt` (`-debugSupport sub-gold`) | stimmt – Abzeichen in der Zeile, goldenes Zeichen über „Kostenlos · Werbefrei · Ohne Tracking“ (Lizenzen und Version wie seit Phase 13 nur in der App) |
+| `iphone/87-settings-style-supporter` | `-debugTab style -debugSupport sub-gold` | stimmt – Schalter „Goldenes App-Icon“ an, „App-Icon in der Grundfarbe“ gesperrt; die Vorschau der Live-Aktivität zeigt das goldene Zeichen |
+| goldenes Icon im System | UI-Hilfsprojekt `phase-24-icon.txt` | stimmt – Hinweis von iOS mit dem goldenen Icon, Home-Bildschirm gold; nach dem Ende des Abos beim nächsten Start Hinweis und wieder Petrol |
+
 ## Phase 21 (01.12.2026, Apple Watch, Spec v0.15 § 14)
 
 Neu ist der Ordner `design/screenshots/watch/` (13 Zustände, `scripts/capture-prototype w-`). Die übrigen 138 Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen: 95 gleich, die übrigen bis auf das Rauschen der Aufnahme (Live-Aktivität bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4700 – genauso weit weichen zwei Aufnahmen desselben Prototyps voneinander ab). Unterwegs gefunden und behoben: Die Klasse `.w-city` der Uhr überschrieb den Ort im kleinen Widget des iPhones (heißt jetzt `.w-place`). Die Referenzbilder selbst weichen von heutigen Aufnahmen auch des unveränderten Prototyps teils ab (`carplay/cp-20` rund 4500 Pixel); sie bleiben.

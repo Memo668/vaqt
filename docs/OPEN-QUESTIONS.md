@@ -2,7 +2,7 @@
 
 Hier steht, was für die erste Beta und vor dem App Store noch fehlt, was eine Entscheidung braucht und was entschieden ist. Darunter steht je Phase, was die App annimmt und wo sie von den Referenzbildern abweicht. Die offenen Designfragen der Spec selbst stehen in `design/prayer-times-design-spec.md` § 6.
 
-Stand: 01.12.2026: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen und per Fast-Forward in `main` gebracht, nicht gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
+Stand: 01.12.2026, abends: Phase 24 (Unterstützen mit Zahlung, Spec v0.16 § 15) ist gebaut auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`), noch nicht abgenommen, nichts gepusht (Annahmen unten); dazu sind die Rechte der Vers-Übersetzungen nachgetragen. Davor am selben Tag: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen und per Fast-Forward in `main` gebracht, nicht gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
 
 ## Für die erste Beta
 
@@ -54,6 +54,23 @@ Die erste Beta über TestFlight kommt nach Phase 11 – seit dem 15.11.2026 nach
     - Ist der Schalter für die Fadschr-Fassung an, kommt bei keiner Stimme ein Ton.
 
 Erledigt ohne Konto am 14.11.2026: `make archive` baut das Release-Archiv ohne Signatur, und `scripts/check-archive` findet es in Ordnung – nur iPhone (vorher iPhone und iPad, unten unter „Annahmen in der Beta-Vorbereitung“), Exportkontrolle `ITSAppUsesNonExemptEncryption = NO`, beide Manifeste, Icon, alle Texte in vier Sprachen, kein Debug-Code. Dazu die Datenschutzerklärung (`docs/DATENSCHUTZ.md`, `docs/PRIVACY.md`) und die Texte für TestFlight (`docs/APP-STORE.md`). Mit Phase 11 kamen das Platzhalter-Icon und die Datenschutz-Manifeste. Die Platzhalter – Übersetzungen der Verse, Adhan-Aufnahmen, Texte der Anleitung, Icon, Link „Quellcode“ – dürfen in der Beta bleiben; „Was testen“ nennt sie.
+
+## Unterstützen mit Zahlung, entschieden am 24.11., 27.11. und 01.12.2026
+
+Nach den Vorschlägen vom 24.11.2026 (Prototyp https://claude.ai/artifact/QM1rUzWc24rMfSZDs9NmaB, Version 6 am 01.12.2026 „Passt so“) und dem Plan „Phase 24“ (freigegeben am 01.12.2026, „Freigeben, Vertrag noch nicht“; Go zum Bau mit „Vertrag abgeschickt“ am selben Tag). Beschreibung in Spec § 15, Bau in Phase 24.
+
+| Frage | Antwort des Nutzers | Umsetzung |
+|---|---|---|
+| Wann bauen? | 24.11.2026: nichts einbauen, bis der Vertrag mit Apple steht und der Plan freigegeben ist; 27.11.2026: die Unterstützung kommt in 1.0 | Phase 24 nach „Vertrag abgeschickt“ (01.12.2026); das Release von 1.0 wartet darauf |
+| Wortwahl | „Unterstützung“, nie „Spende“ oder „Trinkgeld“; „kostenlos“ statt „gemeinnützig“ (24.11.2026) | alle 16 Sprachen (Spec § 15.5) |
+| Einmalig | nur selbst gewählter Betrag ab 0,99 €, feste Stufen bis zu Apples Höchstpreis (24.11.2026) | 49 Verbrauchsartikel bis 9 999,99 €, Minus und Plus |
+| Startbetrag | „2,99 €“ (01.12.2026) | `SupportProducts.startCents` |
+| Monatlich | 1,99 € im Monat (24.11.2026) | Abo, Gruppe „Unterstützung“ |
+| Dank für das Abo | Abzeichen, goldenes Herz neben den Chips der Zeiten-Seite (nur für Unterstützer), neues goldenes App-Icon; alle 10 Tage eine dezente Erinnerung mit X; „das alles nicht so ausführlich in der App erwähnt“ (01.12.2026) | Spec § 15.3 und § 15.4 |
+| Goldenes Icon | „Neues goldenes Icon (Empfohlen)“, Entwurf „A · Goldfläche (Empfohlen)“ (01.12.2026) | `AppIcon-supporter` |
+| Erinnerung | „Banner in der App (Empfohlen)“; „Mit laufendem Abo nie. Das erste Mal 10 Tage nach dem ersten Start. Nach einer einmaligen Unterstützung 180 Tage Ruhe, danach wieder alle 10 Tage.“ (01.12.2026) | `SupportReminder` (PrayerCore) |
+| Nutzungsbedingungen | „Apples Standard-EULA (Empfohlen)“ (01.12.2026) | Link unter „Monatlich unterstützen“ |
+| Produkte anlegen | „Skript mit API-Schlüssel (Empfohlen)“ (01.12.2026) | Schlüssel und `.p8` legt der Nutzer an, außerhalb des Repos; das Skript legt erst nach seinem Go an |
 
 ## Änderungen vor der Golden Beta, entschieden am 24.11.2026
 
@@ -252,6 +269,16 @@ Offen bzw. Annahmen:
 - **Lizenzen** (erledigt in Phase 13): Einstellungen › Über › Lizenzen nennt Amiri/Amiri Quran (SIL OFL 1.1) und Adhan Swift (MIT) mit Lizenztext; Herkunft und Prüfsummen in `docs/THIRD-PARTY.md`. Kommt ein weiterer fremder Teil dazu, gehört er auf diese Seite (`SoftwareLicense`).
 - **Quellcode und Version** (Phase 7): Die Adresse hinter „Quellcode“ ist ein Platzhalter (`SOURCE_CODE_URL`), bis das Repo öffentlich auf GitHub liegt; die Version steht seit der Golden Beta (26.11.2026) auf 0.9.1, vorher 0.1.0.
 - **Türkische Texte:** Die Endung der Vorab-Erinnerung rechnet die App seit Phase 11 („12:53’te“). Jemand mit Türkisch als Muttersprache sollte die Texte einmal lesen.
+
+**Unterstützen mit Zahlung** (Phase 24, Spec § 15)
+
+- **Produkte anlegen:** mit dem Skript für App Store Connect, erst nach dem Go des Nutzers; die 13 hohen Stufen (ab 1 499,99 €) erst nach Apples Freigabe hoher Preispunkte (Antrag stellt der Nutzer). Danach die Anzeigenamen in allen Sprachen, die Bildschirmfotos und den Hinweis für die Prüfung eintragen (`docs/APP-STORE.md`).
+- **Länder der Käufe:** Laut Anhang B zum Vertrag (Stand 18.11.2026) führt Apple die Umsatzsteuer der Kunden nicht in allen Ländern selbst ab, darunter Pakistan, Jordanien, Kuwait, Katar, Algerien, Tunesien, Irak und Libanon; für Brasilien gilt laut Anhang C dasselbe. Zu entscheiden: Käufe überall anbieten oder nur in den Ländern aus Anhang B (die App selbst bleibt überall). Die Frage gehört zum Steuerberater, zusammen mit der Umsatzsteuer auf die Auszahlungen aus Irland (Anhang C, Abschnitt 16).
+- **Händlerstatus nach dem Digital Services Act:** in App Store Connect festlegen (der Nutzer entscheidet; als Händler erscheinen Adresse und Kontakt im EU-App-Store).
+- **Steuerformulare:** W-8BEN und Steuerangaben in App Store Connect füllt der Nutzer selbst aus.
+- **Am Gerät in der Sandbox:** Kauf, Abbruch, „Kaufen mit Erlaubnis der Eltern“, Abo abschließen, kündigen und auslaufen lassen, Käufe wiederherstellen, das goldene Icon und sein Rückfall nach dem Ende des Abos – sobald der Vertrag aktiv ist und die Produkte angelegt sind.
+- **Texte im App Store und in TestFlight:** „kostenlos“ statt „gemeinnützig“, Links zur EULA und zur Datenschutzerklärung (`docs/APP-STORE.md`).
+- **Vers-Übersetzung Indonesisch:** ob die Ausschnitte mit „…“ zur Bedingung von QuranEnc passen, nichts auszulassen (oben, „Übersetzungen der Verse“).
 
 **Rechnung**
 
@@ -606,6 +633,42 @@ Die Berliner Mock-Zeiten passen eher zum 6./7. November. Die übrigen vier Städ
 | Ausrichtung | „Ja, so lassen“ | nur Hochformat. Phase 10: Die Info.plist bleibt so; auf dem inneren Display des iPhone Duo zeigt iOS die App trotzdem quer und hoch (siehe „Annahmen in Phase 10“). |
 | Nachholen | „Ja, so lassen“ | Die App startet leer: kein Zeitraum, nichts offen, 5 Gebete pro Tag, ohne Witr. `iphone/60` und `61` zeigen die Beispielzahlen des Prototyps; die gibt es nur in DEBUG (`QadaLedger.prototypeSample`). Annahme für Phase 6: Mit `-debugFixtureTimes` zeigt die Seite sie. |
 | JAKIM und Kemenag | „Ja, so lassen“ | reine Winkel 20°/18°. Vor der Veröffentlichung gegen offizielle Tabellen zu prüfen, siehe oben. |
+
+## Annahmen in Phase 24
+
+Gebaut am 01.12.2026 auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`, nach Phase 21 per Rebase), Spec v0.16 § 15. `make test` grün: auf dem iPhone-Simulator 1210 (PrayerCore 523, DesignSystem 300, Features 387; vorher 1161), auf dem Simulator der Uhr 13 und PrayerCore noch einmal (523). `make check-strings` und `make check-icons` in Ordnung (24 Grundfarben und das goldene Icon), `make build` ohne Warnungen.
+
+### Was mit den Referenzbildern übereinstimmt
+- **Seite „Unterstützen“** (`iphone/83-settings-support`, `-amounts`, `-low`, `-thanks`, `-sub`, `-sub-ending`): Kopf mit Abzeichen, „Wofür“, Hinweiskarte, „Einmalig“ mit Minus, Plus und Preis-Knopf, „Monatlich“ mit Fußzeile und Links, „Käufe wiederherstellen“, „App weiterempfehlen“, Fußnote – Aufbau, Texte und Abstände wie im Prototyp (Aufnahmen im Simulator daneben gelegt, `docs/REFERENCE-CHECK.md`).
+- **Zeiten-Seite:** das goldene Herz links in der Leiste (`29-home-supporter`), die Erinnerung unter dem Datum (`28-home-support-reminder`); X blendet sie aus.
+- **Einstellungen:** Abzeichen hinter „Vaqt unterstützen“, das goldene Zeichen über der Tagline (`72-settings-bottom-supporter`); Stil mit dem Schalter „Goldenes App-Icon“ und dem gesperrten Schalter der Grundfarbe (`87-settings-style-supporter`).
+- **Im System** (UI-Hilfsprojekt): Herz öffnet „Unterstützen“, dreimal Plus ergibt 5,99 € bei gleich breitem Knopf, Kauf mit Mock-Preis zeigt den Dank; der Schalter unter Stil wechselt beim Verlassen der Seite das Icon (Hinweis von iOS mit dem goldenen Icon), und nach dem Ende des Abos stellt die App beim nächsten Öffnen das Icon der Grundfarbe wieder her.
+
+### Was abweicht und bleibt
+- **Kaufen:** Das Kauf-Fenster zeichnet iOS (im Prototyp ein Platzhalter, `83-settings-support-buying`). Im Preis-Knopf dreht sich die Anzeige des Systems (`ProgressView`) statt des Kreises aus CSS.
+- **Schrift des Abzeichens:** hell `#7F5800` statt `#8A6000`, 8 % dunkler wie die Schrift auf der getönten Gebetskarte (Phase 11: „Schrift dort dunkler“). Mit dem Wert des Prototyps erreicht sie auf dem Seitengrund (Kopf der Seite) nur 4,4 : 1, jetzt 5,0 : 1; in der Zeile 5,5 statt 4,8 : 1.
+- **Goldenes Herz:** `#B8860B` hell, wie abgenommen. Auf Weiß 3,3 : 1, auf dem Seitengrund `#F2F2F7` 2,9 : 1 – knapp unter 3 : 1 für Symbole. Es steht im Glass-Kreis, der heller ist als die Seite, und hat einen VoiceOver-Text; geändert ist nichts.
+- **Links unter „Monatlich“** in normaler Schrift wie im Referenzbild (die Regel `.inline-link` setzt im Prototyp nur die Farbe durch, nicht die Stärke).
+- **Breite des Preis-Knopfs:** so breit wie der breiteste Preis der Stufen, mindestens 7,4 em – in Euro gleich wie im Prototyp, in anderen Währungen breiter.
+- **Scrollen der Debug-Zustände:** Die Seite springt zu Abschnitten (Hinweis, „Einmalig“, Ende) statt um feste Pixel wie der Prototyp (240, 420, 9999). Die Lage im Bild weicht deshalb ab; verglichen sind die Inhalte.
+
+### Annahmen in der Umsetzung
+- **Kaufen** über `@Environment(\.purchase)`, damit iOS das Kauf-Fenster über der richtigen Szene zeigt. Geprüft wird die Transaktion auf dem Gerät (`VerificationResult`), dann abgeschlossen; eine, die die Prüfung nicht besteht, bleibt offen und zählt als „Nicht abgeschlossen“.
+- **Abo läuft** bei den Zuständen „abonniert“ und „Kulanzfrist“ (Spec § 15.3). Ohne geladene Produkte (ohne Netz) gilt, was `Transaction.currentEntitlements` weiß – dann ohne „endet am“.
+- **Goldenes Icon:** geht erst aus, wenn der Stand des Abos gelesen ist und kein Abo läuft – geprüft jedes Mal, wenn die App nach vorn kommt (nicht auf der Seite Stil). So schaltet ein langsamer Start ohne Netz das Icon nicht versehentlich aus.
+- **Dank und „Nicht abgeschlossen“** stehen, bis man die Seite verlässt; „Wartet auf Bestätigung“ bleibt, bis der App Store die Freigabe meldet (dann der Dank). Eine Verlängerung des Abos, die während der App eintrifft, zeigt keinen Dank.
+- **Erinnerung:** Der erste Start zählt ab der ersten Version mit der Erinnerung; was sie sich merkt, liegt in den UserDefaults der App, nicht in der App Group – jedes Gerät für sich (Spec § 15.4). Sie erscheint erst, wenn der Stand des Abos gelesen ist, damit sie nicht kurz bei Unterstützern aufblitzt. Die letzte Zahlung des Abos kommt aus `Transaction.latest`.
+- **Mit `-debugFixtureTimes`** gelten immer Mock-Preise ohne Abo und ohne fällige Erinnerung – so bleiben die übrigen Referenzbilder gleich; `-debugSupport` stellt die Zustände von Phase 24 her.
+- **Datenschutzerklärung beim Abo:** die deutsche auf GitHub, wenn die App deutsch spricht, sonst die englische; die Nutzungsbedingungen sind Apples Standard-EULA.
+- **`App/Support.storekit`** gehört nur zum Schema (beim Ausführen aus Xcode); im Paket der App liegt sie nicht. Namen und Beschreibungen dort auf Deutsch, Englisch und Türkisch; die Texte für App Store Connect stehen im Skript (dazu neun weitere Sprachen als KI-Entwurf).
+- **Barrierefreiheit:** Die Prüfung von Xcode (UI-Hilfsprojekt, `audit`) meldet auf der Seite dieselben Arten von Hinweisen wie auf den übrigen Seiten seit Phase 11 (Schrift mit eigener Zeilenhöhe „teilweise ohne Dynamic Type“, mögliches Abschneiden bei sehr großer Schrift); Neues zur Seite kam nicht dazu. Herz, X und Preis-Knöpfe haben 44 pt Tippziel und VoiceOver-Texte; Dank und Hinweise werden angesagt.
+
+### Was sich im Simulator nicht prüfen lässt
+- **Echte Käufe:** Kauf-Fenster, Sandbox, „Kaufen mit Erlaubnis der Eltern“, Verlängern, Kündigen, Erstatten, Wiederherstellen. Ein Versuch mit `SKTestSession` in den Tests der Pakete lieferte keine Produkte (die Tests laufen ohne Host-App); dafür bräuchte es ein eigenes Test-Target mit der App als Host – nicht gebaut. Geprüft ist der Weg über StoreKit deshalb erst beim Ausführen aus Xcode mit `App/Support.storekit` und am Gerät in der Sandbox (Prüfliste in `docs/BUILD-PLAN.md`, Phase 24).
+- **Skript für App Store Connect:** nur der Plan ohne Netz; `status` und `create` brauchen den Schlüssel des Nutzers.
+- **iPhone Duo:** das Herz in der senkrechten Leiste (Duo zugeklappt) ist gebaut, aber nicht im Simulator angesehen.
+
+Stichproben außerdem: dunkel (Herz und Abzeichen in `#F2C14E`), Arabisch (die Leiste gespiegelt, das Herz rechts, der Einstellungskreis links) und große Schrift (AX1: „Einmalig“ mit dem Titel allein in der ersten Zeile, Minus, Plus und Preis darunter am Ende; „Monatlich“ bleibt nebeneinander, der Titel bricht mit Silbentrennung um).
 
 ## Annahmen in Phase 21
 

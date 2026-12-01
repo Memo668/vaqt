@@ -1,6 +1,6 @@
 # Vaqt
 
-Gemeinnützige Gebetszeiten-App für iOS: werbefrei, ohne Tracking, ohne Konto. Die App wird nativ in SwiftUI gebaut, eins zu eins nach dem Prototyp in `design/`.
+Kostenlose Gebetszeiten-App für iOS: werbefrei, ohne Tracking, ohne Konto; wer mag, unterstützt sie freiwillig per In-App-Kauf (seit Phase 24). Die App wird nativ in SwiftUI gebaut, eins zu eins nach dem Prototyp in `design/`.
 
 Unter dem Symbol und in der App heißt sie seit dem 15.11.2026 **„Vaqt“** (Arbeitsname, in allen Sprachen gleich; im App Store „Vaqt – Prayer Time“, Spec § 9.13). Bundle-ID, App Group, Targets, Schema, Ordner und Typen heißen weiter „Gebetszeiten“ – Nutzer sehen sie nicht.
 
@@ -115,6 +115,7 @@ Nur in DEBUG-Builds. Damit lässt sich jeder Referenz-Screenshot nachstellen:
 -debugAlarm before|fixed|denied   Wecker zu Fadschr an oder Erlaubnis abgelehnt, nur mit -debugFixtureTimes
 -debugAlarmIn 2               ein echter Wecker (AlarmKit) so viele Minuten nach dem Start
 -debugCatalog arc|rows|glass|cards|compass|guide|steps|verses|qada|settings|onboarding|adhan|widgets|live|carplay|all   Katalog der Bausteine statt der App, für den Abgleich
+-debugSupport ready|amounts|low|top|buying|thanks|pending|failed|unavailable|disabled|loading|sub|sub-gold|sub-thanks|sub-ending|reminder   Unterstützen mit Mock-Preisen in diesem Zustand
 ```
 
 Die Sprache kommt über die Systemargumente `-AppleLanguages '(tr)' -AppleLocale tr_TR` – für jede der 16 Sprachen mit der Region aus `LOC` im Prototyp (`make run LANGUAGE=ar`; Arabisch, Urdu und Persisch laufen dann von rechts nach links). Welche Argumente zu welchem Screenshot gehören, steht in `docs/PROMPTS.md`.
@@ -142,6 +143,7 @@ Versteht die App ein Debug-Argument nicht, schreibt sie das beim Start in die Ko
 | `-debugQiblaHeading` | fester Kompasskurs statt des Kompasses des Geräts. Mit `-debugFixtureTimes` gilt ohne Angabe 99°, der Startwert des Prototyps (`S.qibla.heading`) |
 | `-debugQiblaAccuracy` | Genauigkeit dieses Kurses in Grad, wie `CLHeading.headingAccuracy` (negativ heißt ungültig). Über 25° erscheint die Karte „Kompass kalibrieren“ – die Referenzbilder zeigen sie immer, die App nur bei ungenauem Kompass |
 | `-debugCatalog` | Katalog der Bausteine statt der App |
+| `-debugSupport` | Unterstützen mit Mock-Preisen in Euro statt des App Store (Spec § 15): die Seite in diesem Zustand (`ready`, `amounts` ganz unten, `low`/`top` kleinster und größter Betrag, `buying`, `thanks`, `pending`, `failed`, `unavailable`, `disabled`, `loading`), das laufende Abo (`sub`, mit dem goldenen Icon `sub-gold`, `sub-thanks`, gekündigt `sub-ending`) oder die fällige Erinnerung auf der Zeiten-Seite (`reminder`). Gekauft wird nichts. Mit `-debugFixtureTimes` gelten immer Mock-Preise ohne Abo; `sub-gold` braucht `-debugFixtureTimes` |
 
 `-debugSkipOnboarding` übergeht das Onboarding; ohne das Argument erscheint es, solange es nicht durchlaufen ist – mit `-debugFixtureTimes` also bei jedem Start. Ohne `-debugFixtureTimes` rechnet die App echt und behält ihre Einstellungen; ohne `-debugCity` fragt sie Core Location, ohne festen Kurs den Kompass des Geräts – den hat der Simulator nicht, die Qibla-Seite zeigt dort „Kein Kompass verfügbar“.
 
@@ -234,7 +236,7 @@ Die Referenzwerte für die Berechnung liegen unter `Packages/PrayerCore/Tests/Pr
 | `QadaSummary`, `QadaSummaryCard`, `QadaPrayerRow`, `QadaOverview`, `QadaDetails`, `QadaAction` | Texte der Zusammenfassung und des Plans (`num()`, Monat und Jahr), die Prozentkarte mit Balken, die Zeile je Gebet, die beiden Teile der Seite „Nachholen“, die Aktionen der Seite |
 | `RowTitle`, `ValueRowLabel`, `CheckRow`, `ListSwitchRow`, `ListLinkRow`, `ExternalLinkRow`, `ListSectionHeader`, `ListSectionFooter`, `groupedListMetrics()` | Zeilen für die Liste des Systems wie `group()` im Prototyp: Titel mit Zusatz, Wert (höchstens 52 %), Häkchen, Schalter, Link in Akzent oder Rot, Link nach außen mit ↗, Kopf und Fuß, Abstände der Gruppen |
 | `PrayerNotificationRow`, `AdjustmentRow`, `PrivacyNote` | Zeile „Pro Gebet“ mit den Glocken, Zeile der Minutenkorrektur mit Uhrzeit und Stepper, die Seite „Datenschutz“ |
-| `AppMark`, `IconBadge`, `Tagline` | das App-Symbol (120, 34, 24, 16 und 14 pt; seit Phase 14 auch in Live-Aktivität und Widgets statt der Mondsichel, seit Phase 20 in der Grundfarbe), Symbol auf getöntem Kreis, Zeichen über „Gemeinnützig · Werbefrei · Ohne Tracking“ |
+| `AppMark`, `IconBadge`, `Tagline` | das App-Symbol (120, 34, 24, 16 und 14 pt; seit Phase 14 auch in Live-Aktivität und Widgets statt der Mondsichel, seit Phase 20 in der Grundfarbe), Symbol auf getöntem Kreis, Zeichen über „Kostenlos · Werbefrei · Ohne Tracking“; seit Phase 24 auch das goldene Icon der Unterstützer (`AppMark-supporter`) |
 | `OnboardingPage`, `PageDots` | Seite des Onboardings mit Zeichen, Titel und Text; die Punkte darunter |
 | `AdhanPlayerCard`, `AdhanWaveform`, `PlayPauseButton`, `AdhanTime` | Karte des Adhan-Players: Wellenform mit 44 Balken (gespielter Teil in Akzent), Schieberegler, Zeiten wie `fmtDur()`, Play/Pause 72 pt |
 | `WidgetState` | was die App für Widgets und Live-Aktivität in die App Group schreibt: Ort, Name, Berechnung, Kerahat, Sprache, in DEBUG Mock-Zeiten und Debug-Uhr |
@@ -451,6 +453,14 @@ Das Protokoll der App nennt in DEBUG, welche Aktivitäten es gibt und was die Ap
 ```bash
 xcrun simctl spawn booted log show --last 15m --predicate "subsystem == \"$(scripts/bundle-id)\" AND (category == \"liveActivity\" OR category == \"widgets\")"
 ```
+
+## Unterstützen mit Zahlung
+
+Seit Phase 24 (Spec § 15) lässt sich Vaqt freiwillig unterstützen: einmalig in 49 festen Stufen von 0,99 € bis 9 999,99 € (Verbrauchsartikel, Start bei 2,99 €) und monatlich mit 1,99 € (Abo). Die Käufe laufen über StoreKit 2 auf dem Gerät, ohne Server (`SupportStore` und `SupportBackend` in `Features/Support/`, die Regeln in `PrayerCore/Support/`). Das Abo bekommt als Dank das Abzeichen „Unterstützer“, ein golden pochendes Herz in der oberen Leiste und das goldene App-Icon `AppIcon-supporter` (Schalter unter Stil); ohne Abo erinnert alle 10 Tage ein Banner auf der Zeiten-Seite.
+
+- **Ohne App Store:** `-debugSupport` (oben) mit Mock-Preisen. In Xcode nimmt das Schema „Gebetszeiten“ beim Ausführen die Testdatei `App/Support.storekit` (alle 50 Produkte, Storefront Deutschland); `make run` startet über `simctl` und nutzt sie nicht.
+- **Im System:** `make harness SCRIPTS='scripts/ui-harness/scripts/phase-24-support.txt'` (Abzeichen, Herz, Plus, Kauf mit Mock-Preis, Erinnerung) und `phase-24-icon.txt` (das goldene Icon auf dem Home-Bildschirm und sein Rückfall, wenn das Abo endet).
+- **Produkte, Prüfung, Datenschutz:** `docs/APP-STORE.md` („In-App-Käufe“).
 
 ## Apple Watch
 

@@ -9,9 +9,9 @@
 
 # Privacy Policy for the App “Vaqt”
 
-Last updated: 18 November 2026
+Last updated: 1 December 2026
 
-**In short:** The app collects no data. There is no account, no advertising, no analytics and no server of our own. What you set up stays on your iPhone. The app only goes online for two things, and only to Apple’s map service: to get the name of your location and to show suggestions in the city search.
+**In short:** The app collects no data. There is no account, no advertising, no analytics and no server of our own. What you set up stays on your iPhone. The app only goes online to Apple: for the name of your location and for suggestions in the city search (map service) and, if you support Vaqt, for the purchase (App Store).
 
 ## Responsible
 
@@ -24,7 +24,8 @@ The app stores on your device:
 
 - your settings: calculation method, Asr, high-latitude rule, minute adjustments, notifications and reminder, sound, appearance and language,
 - the selected city, your saved cities and the last location found,
-- your numbers for making up missed prayers.
+- your numbers for making up missed prayers,
+- whether a subscription to support the app is active, when you last paid and when you last hid the reminder (section “Support”).
 
 This data is kept in the app’s storage. Widgets and the Live Activity read it from a shared area of the app on the same device (App Group). We have no access to it. If you delete the app, it is gone. A backup of your iPhone (iCloud or computer) includes it, as it does the data of other apps.
 
@@ -45,6 +46,10 @@ Requests to the map service are covered by [Apple’s Privacy Policy](https://ww
 ## Notifications, widgets and Live Activity
 
 The app schedules the prayer time notifications on the iPhone itself; there is no server sending them. Widgets and the Live Activity also calculate on the device, from the app’s current state. About once a day, iOS briefly wakes the app in the background so it can schedule the next notifications. Nothing leaves the device then either.
+
+## Support (In-App Purchase)
+
+Vaqt is free. If you choose to support the app, once or monthly, the purchase goes through the App Store. You pay Apple; we do not see your payment details. The app only receives Apple’s confirmation of the purchase, verifies it on your iPhone and remembers there whether a subscription is active and when you last paid: for the thanks (badge, golden heart, golden app icon) and so that the reminder “Feel free to support Vaqt …” stays quiet for a while after a payment. No server of our own is involved. From Apple we only receive reports on revenue and numbers of purchases, not linked to you. You manage and cancel your subscription in your Apple Account settings. Purchases in the App Store are covered by [Apple’s Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ## Sharing and links
 
