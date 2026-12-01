@@ -556,10 +556,6 @@ public enum L10n {
     public static var supContent: String { text("supContent") }
     /// „Übersetzungen, Adhan-Aufnahmen und die fachliche Prüfung der Anleitung“
     public static var supContentSub: String { text("supContentSub") }
-    /// „Spenden sind bald möglich“
-    public static var supportSoon: String { text("supportSoon") }
-    /// „Die Möglichkeit zu spenden kommt mit einem der nächsten Updates. Bis dahin hilft es schon, wenn du die App weiterempfiehlst.“
-    public static var supportSoonBody: String { text("supportSoonBody") }
     /// „App weiterempfehlen“
     public static var supportShare: String { text("supportShare") }
     /// „Die Unterstützung ist freiwillig und keine Spende im steuerlichen Sinn. Eine Spendenquittung können wir nicht ausstellen. Alle Funktionen bleiben für alle kostenlos.“
@@ -1254,8 +1250,6 @@ public enum L10n {
         "supCareSub",
         "supContent",
         "supContentSub",
-        "supportSoon",
-        "supportSoonBody",
         "supportShare",
         "supportFoot",
         "kerahatArc",

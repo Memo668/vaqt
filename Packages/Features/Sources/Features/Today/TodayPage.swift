@@ -11,12 +11,16 @@ import SwiftUI
 /// Stadt-Sheet.
 struct TodayPage: View {
     let model: TodayModel
+    /// Tippen auf die Erinnerung an die Unterstützung (Spec § 15.4): öffnet „Unterstützen“.
+    var onSupport: () -> Void = {}
     /// „Regel ändern“ im Hinweis zu hohen Breiten.
     let onHighLatitudeRule: () -> Void
 
     @Environment(\.pageArrangement) private var arrangement
     /// Der Wecker zu Fadschr für den Chip in der Fadschr-Zeile; ohne ihn kein Chip.
     @Environment(FajrAlarmModel.self) private var alarm: FajrAlarmModel?
+    /// Die Unterstützung, für die Erinnerung alle 10 Tage; ohne sie keine.
+    @Environment(SupportStore.self) private var support: SupportStore?
 
     var body: some View {
         PageScroll(centersParts: true, alignment: .center) {
@@ -40,6 +44,19 @@ struct TodayPage: View {
                 Banner(L10n.locOffBanner, systemImage: "location.slash", actionTitle: L10n.change) {
                     model.isCitySheetPresented = true
                 }
+                .padding(.top, TodayMetrics.bannerTop)
+                .padding(.horizontal, Layout.inset)
+            } else if showsSupportReminder, let support {
+                // Nur heute und nicht neben dem Banner zum Standort; fällig bleibt sie, bis man sie wegklickt
+                // oder antippt (Spec § 15.4).
+                SupportReminderBanner(
+                    L10n.supReminder(app: L10n.appName), closeLabel: L10n.supReminderClose,
+                    onOpen: {
+                        support.dismissReminder()
+                        onSupport()
+                    },
+                    onClose: support.dismissReminder
+                )
                 .padding(.top, TodayMetrics.bannerTop)
                 .padding(.horizontal, Layout.inset)
             }
@@ -68,6 +85,12 @@ struct TodayPage: View {
                     .padding(.horizontal, Layout.inset)
             }
         }
+    }
+
+    /// Ob die Erinnerung an die Unterstützung erscheint: fällig, auf dem heutigen Tag, ohne das Banner zum Standort.
+    private var showsSupportReminder: Bool {
+        guard let support, !model.isShowingOtherDay, !model.showsLocationDeniedBanner else { return false }
+        return support.isReminderDue(at: model.clock.now)
     }
 
     /// Die Gebetskarten und der Hinweis zu hohen Breiten – `.col-b` in `homePage()`; innen die rechte

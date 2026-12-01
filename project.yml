@@ -34,6 +34,10 @@ settings:
     # Einladung zu TestFlight (entschieden am 18.11.2026); vor dem App Store die Seite der App eintragen,
     # https://apps.apple.com/app/id6835351684 (docs/OPEN-QUESTIONS.md, „Vor dem App Store“).
     APP_STORE_URL: https://testflight.apple.com/join/2jTMrhur
+    # Datenschutzerklärung unter Einstellungen › Unterstützen › „Monatlich unterstützen“ (Phase 24, Spec § 15.1) – wie
+    # in App Store Connect: deutsch für die deutsche Sprache der App, sonst englisch (docs/APP-STORE.md).
+    PRIVACY_POLICY_URL: https://github.com/Memo668/vaqt/blob/main/docs/PRIVACY.md
+    PRIVACY_POLICY_URL_DE: https://github.com/Memo668/vaqt/blob/main/docs/DATENSCHUTZ.md
     DEVELOPMENT_TEAM: V7652FBKMY
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -53,6 +57,10 @@ targets:
     platform: iOS
     sources:
       - path: App
+        excludes: [Support.storekit]
+      # Die Testdatei der Käufe (Phase 24) gehört zum Schema, nicht ins Paket der App.
+      - path: App/Support.storekit
+        buildPhase: none
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
@@ -103,6 +111,9 @@ targets:
         SourceCodeURL: $(SOURCE_CODE_URL)
         # Adresse im App Store für „App weiterempfehlen“ (Features: AppInfo.appStoreURL).
         AppStoreURL: $(APP_STORE_URL)
+        # Datenschutzerklärung beim Abo (Features: AppInfo.privacyPolicyURL), englisch und deutsch.
+        PrivacyPolicyURL: $(PRIVACY_POLICY_URL)
+        PrivacyPolicyURLGerman: $(PRIVACY_POLICY_URL_DE)
         # Hintergrundaktualisierung (Phase 8): iOS weckt die App etwa einmal am Tag kurz, und sie plant
         # die Mitteilungen neu (Features: BackgroundRefresh). Die Kennung ist die Bundle-ID mit „.refresh“.
         UIBackgroundModes: [fetch]
@@ -217,6 +228,9 @@ schemes:
         Gebetszeiten: all
     run:
       config: Debug
+      # Käufe der Unterstützung ohne App Store (Phase 24, Spec § 15.2): die 50 Produkte der Testdatei, Storefront
+      # Deutschland. Gilt nur, wenn Xcode die App startet, nicht für `make run`.
+      storeKitConfiguration: App/Support.storekit
       # Die Debug-Startargumente aus CLAUDE.md, zum An- und Abhaken im Schema.
       commandLineArguments:
         "-debugSkipOnboarding": false
@@ -231,6 +245,7 @@ schemes:
         "-debugQiblaHeading 137": false
         "-debugNotifications": false
         "-debugLiveActivity": false
+        "-debugSupport ready": false
     test:
       config: Debug
       gatherCoverageData: true

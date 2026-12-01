@@ -119,43 +119,6 @@ public struct SupportHero: View {
     }
 }
 
-/// Die Karte „Spenden sind bald möglich“ mit dem Knopf, der die App weiterempfiehlt (`.sup-soon`). Ohne
-/// Adresse im App Store fehlt der Knopf.
-public struct SupportSoonCard<Share: View>: View {
-    private let title: String
-    private let message: String
-    private let share: Share
-
-    public init(title: String, message: String, @ViewBuilder share: () -> Share) {
-        self.title = title
-        self.message = message
-        self.share = share()
-    }
-
-    public var body: some View {
-        Card {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: SupportMetrics.soonHeadGap) {
-                    Image(systemName: "sparkles")
-                        .font(.system(size: SupportMetrics.soonSymbolSize, weight: .medium))
-                        .foregroundStyle(Palette.accent)
-                        .accessibilityHidden(true)
-                    Text(title)
-                        .textStyle(.headline, lineHeight: SupportMetrics.soonTitleLineHeight)
-                        .foregroundStyle(Palette.label)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                .padding(.bottom, SupportMetrics.soonTitleBottom)
-                Text(message)
-                    .textStyle(.subheadline, lineHeight: SupportMetrics.heroLineHeight)
-                    .foregroundStyle(Palette.textSecondary)
-                    .padding(.bottom, SupportMetrics.soonMessageBottom)
-                share
-            }
-        }
-    }
-}
-
 /// Maße der Seite „Unterstützen“ (`.support-row`, `.sup-hero`, `.tip-btn`, `.tip-once`, `.tip-card`, `.tip-links`).
 public enum SupportMetrics {
     /// `.row-ic`: 24 pt breit, `ic(…, 20)`.
@@ -213,13 +176,4 @@ public enum SupportMetrics {
 
     /// `.tip-links { display: block; margin-top: 6px }`.
     static let linksTop: CGFloat = 6
-
-    /// `.sup-soon`: `margin-top: 18px`; Kopf `gap: 8px; margin-bottom: 6px`, `ic('sparkle', 18)`, 600
-    /// Headline/1,3; Absatz `margin: 0 0 14px`.
-    public static let soonTop: CGFloat = 18
-    static let soonHeadGap: CGFloat = 8
-    static let soonSymbolSize: CGFloat = 15
-    static let soonTitleLineHeight: CGFloat = 1.3
-    static let soonTitleBottom: CGFloat = 6
-    static let soonMessageBottom: CGFloat = 14
 }

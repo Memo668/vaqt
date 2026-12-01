@@ -198,9 +198,10 @@ public final class SettingsModel {
         settings.updateStyle { $0.isInverted = isInverted }
     }
 
-    /// „Standard wiederherstellen“: Petrol, Icon in der Grundfarbe, farbig, nicht invertiert.
+    /// „Standard wiederherstellen“: Petrol, Icon in der Grundfarbe, farbig, nicht invertiert. Das goldene Icon bleibt, wie
+    /// es ist – es ist ein Dank für das Abo, kein Teil des Stils (Spec § 15.3).
     public func resetStyle() {
-        settings.setStyle(.standard)
+        settings.setStyle(settings.style.restored)
     }
 
     /// Ob es den Schalter „App-Icon in der Grundfarbe“ gibt – nur, wenn das Gerät alternative Icons kann.
@@ -211,6 +212,21 @@ public final class SettingsModel {
     /// „App-Icon in der Grundfarbe“ (Spec § 13.2). Das Icon wechselt erst beim Verlassen der Seite (`applyAppIcon()`).
     public func setTintsAppIcon(_ isOn: Bool) {
         settings.updateStyle { $0.tintsAppIcon = isOn }
+    }
+
+    /// „Goldenes App-Icon“ für Unterstützer mit Abo (Spec § 15.3): hat Vorrang vor der Grundfarbe. Auf der Seite Stil
+    /// wechselt das Icon beim Verlassen, nach „Goldenes App-Icon verwenden“ gleich (`applyAppIcon()`).
+    public func setSupporterIcon(_ isOn: Bool) {
+        settings.updateStyle { $0.supporterIcon = isOn }
+    }
+
+    /// Das Abo ist zu Ende: Das goldene Icon geht aus, das der Grundfarbe gilt wieder (Spec § 15.3). Gibt zurück, ob es
+    /// an war.
+    @discardableResult
+    public func endSupporterIcon() -> Bool {
+        guard settings.style.supporterIcon else { return false }
+        setSupporterIcon(false)
+        return true
     }
 
     /// Ob die Seite Stil gerade zu sehen ist. Solange wechselt das Icon nicht, auch nicht, wenn die App wieder nach

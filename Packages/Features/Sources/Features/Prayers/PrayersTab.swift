@@ -21,13 +21,15 @@ struct PrayersTab: View {
     @Binding var path: [SettingsRoute]
 
     @Environment(\.scenePhase) private var scenePhase
+    /// Die Unterstützung: das goldene Herz in der Leiste und die Erinnerung auf der Zeiten-Seite (Spec § 15.3, § 15.4).
+    @Environment(SupportStore.self) private var support: SupportStore?
 
     var body: some View {
         NavigationStack(path: $path) {
             PrayersPager(selection: $page) { item in
                 switch item {
                 case .today:
-                    TodayPage(model: today) {
+                    TodayPage(model: today, onSupport: { openSupport() }) {
                         // „Regel ändern“ führt nach Einstellungen › Hohe Breitengrade (`goto-hl`).
                         path = [.settings, .highLatitude]
                     }
@@ -48,9 +50,7 @@ struct PrayersTab: View {
             // Neben der senkrechten Leiste endet der Pager an ihrem Rand: Die nächste Seite schaut sonst
             // hinter der Leiste hervor.
             .clipsPagesAtVerticalBar()
-            .prayersTopBar(selection: $page) {
-                path.append(.settings)
-            }
+            .prayersTopBar(selection: $page, onSettings: { path.append(.settings) }, onHeart: heartAction)
             // Wer die Anleitung verlässt – Chip, Wischen, „Qibla öffnen“ –, hebt die manuelle Wahl auf
             // (`goPane()`). Ein anderer Tab und die Einstellungen lassen sie stehen, wie im Prototyp.
             .onChange(of: page) { previous, _ in
@@ -69,6 +69,17 @@ struct PrayersTab: View {
                 SettingsDestination(route: route)
             }
         }
+    }
+
+    /// Herz und Erinnerung öffnen „Unterstützen“ über der Seite (`push('support')` im Prototyp).
+    private func openSupport() {
+        path.append(.support)
+    }
+
+    /// Tippen auf das goldene Herz; ohne laufendes Abo kein Herz (Spec § 15.3).
+    private var heartAction: (() -> Void)? {
+        guard support?.isSupporter == true else { return nil }
+        return { openSupport() }
     }
 }
 

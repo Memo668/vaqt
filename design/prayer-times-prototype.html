@@ -3183,6 +3183,7 @@ Object.assign(T.it, {
   supReminder:'Se vuoi, sostieni {app} con un piccolo importo.',
   supReminderClose:'Nascondi'
 });
+Object.keys(T).forEach(l => { delete T[l].supportSoon; delete T[l].supportSoonBody; });   // die Karte „bald möglich“ entfällt
 const SURAH = {2:{de:'Al-Baqara', tr:'Bakara', en:'Al-Baqarah', es:'Al-Baqara'}, 13:{de:'Ar-Raʿd', tr:'Ra‘d', en:'Ar-Ra‘d', es:'Ar-Ra‘d'},
                20:{de:'Tā-Hā', tr:'Tâhâ', en:'Ta-Ha', es:'Ta-Ha'}, 94:{de:'Asch-Scharh', tr:'İnşirâh', en:'Ash-Sharh', es:'Ash-Sharh'}};
 const VERSES = [

@@ -55,6 +55,10 @@
 	<string>Dein Standort dient nur der Berechnung der Gebetszeiten. Für den Ortsnamen fragt die App Apple Karten.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>PrivacyPolicyURL</key>
+	<string>$(PRIVACY_POLICY_URL)</string>
+	<key>PrivacyPolicyURLGerman</key>
+	<string>$(PRIVACY_POLICY_URL_DE)</string>
 	<key>SourceCodeURL</key>
 	<string>$(SOURCE_CODE_URL)</string>
 	<key>UIBackgroundModes</key>

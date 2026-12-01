@@ -27,6 +27,8 @@ import PrayerCore
 /// -debugAlarm before|fixed|denied   Wecker zu Fadschr an (vor Sonnenaufgang / feste Uhrzeit mit kurzem Adhan) oder abgelehnt; nur mit -debugFixtureTimes
 /// -debugAlarmIn 2               ein echter Wecker in so vielen Minuten (AlarmKit), zum Test von Ton, Stummmodus und Fokus
 /// -debugCatalog arc|rows|glass|cards|compass|guide|steps|verses|qada|settings|onboarding|adhan|widgets|live|carplay|all   Katalog der Bausteine statt der App, für den Abgleich
+/// -debugSupport ready|amounts|low|top|buying|thanks|pending|failed|unavailable|disabled|loading|sub|sub-gold|sub-thanks|sub-ending|reminder
+///                               Unterstützen mit Mock-Preisen in diesem Zustand (Spec § 15); sub = Abo läuft, sub-gold dazu das goldene Icon
 /// ```
 ///
 /// Es gibt diesen Typ nur in DEBUG-Builds. Alles, was nicht mit `-debug` beginnt, wird übergangen.
@@ -69,11 +71,41 @@ public struct LaunchOptions: Equatable, Sendable {
     /// `-debugLiveInverted`: die Live-Aktivität invertiert, nur mit `-debugFixtureTimes`.
     public var liveInverted = false
 
-    /// Der Stil aus `-debugAccent`, `-debugLiveStyle` und `-debugLiveInverted`; `nil` ohne diese Argumente.
+    /// Der Stil aus `-debugAccent`, `-debugLiveStyle`, `-debugLiveInverted` und `-debugSupport sub-gold` (das goldene
+    /// Icon); `nil` ohne diese Argumente.
     public var style: AppStyle? {
-        guard accent != nil || liveStyle != nil || liveInverted else { return nil }
-        return AppStyle(accent: accent ?? .standard, liveActivity: liveStyle ?? .full, isInverted: liveInverted)
+        let gold = support == .subGold
+        guard accent != nil || liveStyle != nil || liveInverted || gold else { return nil }
+        return AppStyle(
+            accent: accent ?? .standard, liveActivity: liveStyle ?? .full, isInverted: liveInverted, supporterIcon: gold
+        )
     }
+
+    /// Zustand der Unterstützung für `-debugSupport` (Phase 24, Spec § 15) – die Sprungziele „Phase 24“ im Panel des
+    /// Prototyps. Die Seite zeigt dann Mock-Preise in Euro; gekauft wird nichts.
+    public enum SupportState: String, CaseIterable, Sendable {
+        /// Die Seite von oben (`83-settings-support`).
+        case ready
+        /// Ganz unten: Beträge und monatlich (`-amounts`).
+        case amounts
+        /// Kleinster und größter Betrag (`-low`, `-top`).
+        case low, top
+        /// Ein Kauf läuft (`-buying`); das Kauf-Fenster von iOS fehlt dabei.
+        case buying
+        case thanks, pending, failed, unavailable, disabled, loading
+        /// Das Abo läuft (`-sub`, `29-home-supporter`).
+        case sub
+        /// Das Abo läuft und das goldene Icon ist an (`72-settings-bottom-supporter`, `87-settings-style-supporter`).
+        case subGold = "sub-gold"
+        /// Dank nach dem Abo (`-sub-thanks`) und gekündigtes Abo (`-sub-ending`).
+        case subThanks = "sub-thanks"
+        case subEnding = "sub-ending"
+        /// Die Erinnerung auf der Zeiten-Seite ist fällig (`28-home-support-reminder`).
+        case reminder
+    }
+
+    /// `-debugSupport`: die Unterstützung in diesem Zustand, mit Mock-Preisen.
+    public var support: SupportState?
     /// Tage, die die Zeiten-Seite beim Start vor (+) oder zurück (−) zeigt (`-debugDayOffset`), −365 bis 365.
     public var dayOffset = 0
     /// Gebet, dessen Durchlauf „Schritt für Schritt“ beim Start offen ist (`-debugWalk`).
@@ -199,6 +231,9 @@ public struct LaunchOptions: Equatable, Sendable {
                 qiblaAccuracy = value(of: argument, from: &rest, expected: "eine Abweichung in Grad, z. B. 40") {
                     Double($0).flatMap { $0.isFinite ? $0 : nil }
                 }
+            case "-debugSupport":
+                let states = SupportState.allCases.map(\.rawValue).joined(separator: ", ")
+                support = value(of: argument, from: &rest, expected: "einer der Zustände \(states)") { SupportState(rawValue: $0) }
             case "-debugCatalog":
                 let sections = ComponentCatalog.Section.allCases.map(\.rawValue).joined(separator: ", ")
                 catalog = value(of: argument, from: &rest, expected: "einer der Abschnitte \(sections)") {
@@ -227,11 +262,44 @@ public struct LaunchOptions: Equatable, Sendable {
             problems.append("-debugSound wirkt nur zusammen mit -debugFixtureTimes.")
         }
         if style != nil, !fixtureTimes {
-            problems.append("-debugAccent, -debugLiveStyle und -debugLiveInverted wirken nur zusammen mit -debugFixtureTimes.")
+            problems.append("-debugAccent, -debugLiveStyle, -debugLiveInverted und -debugSupport sub-gold wirken nur zusammen mit -debugFixtureTimes.")
         }
         if onboardingStep != nil, skipOnboarding {
             problems.append("-debugOnboarding zeigt das Onboarding; -debugSkipOnboarding wird übergangen.")
         }
+    }
+
+    /// Die Unterstützung zu den Argumenten (Phase 24): mit `-debugSupport` oder `-debugFixtureTimes` Mock-Preise, ohne
+    /// Zahlung und mit flüchtiger Erinnerung; sonst `nil` – dann gilt der App Store.
+    ///
+    /// - Parameter now: die Uhr der App beim Start; ein laufendes Abo verlängert sich einen Monat später, die fällige
+    ///   Erinnerung zählt vom ersten Start 10 Tage zurück.
+    public func supportSetup(now: Date) -> SupportStore.Setup? {
+        guard support != nil || fixtureTimes else { return nil }
+        var scenario = FixtureSupportBackend.Scenario()
+        var setup = SupportStore.Setup.fixture
+        let renewal = FixtureSupportBackend.nextMonth(after: now)
+        switch support {
+        case nil, .ready: break
+        case .amounts: setup.initialScroll = .bottom
+        case .low: (setup.initialStep, setup.initialScroll) = (.lowest, .once)
+        case .top: (setup.initialStep, setup.initialScroll) = (.highest, .once)
+        case .buying: (setup.initialPhase, setup.initialScroll) = (.buying(.once), .once)
+        case .thanks: (setup.initialPhase, setup.initialScroll) = (.thanks(.once), .note)
+        case .pending: (setup.initialPhase, setup.initialScroll) = (.pending, .note)
+        case .failed: (setup.initialPhase, setup.initialScroll) = (.failed, .note)
+        case .unavailable: (scenario.hasProducts, setup.initialScroll) = (false, .note)
+        case .disabled: (scenario.canMakePayments, setup.initialScroll) = (false, .note)
+        case .loading: (scenario.loadsForever, setup.initialScroll) = (true, .once)
+        case .sub, .subGold: scenario.subscription = .renewing(on: renewal)
+        case .subThanks:
+            scenario.subscription = .renewing(on: renewal)
+            (setup.initialPhase, setup.initialScroll) = (.thanks(.monthly), .note)
+        case .subEnding: (scenario.subscription, setup.initialScroll) = (.ending(on: renewal), .bottom)
+        case .reminder: setup.reminder = .ephemeral(SupportReminderRecord(firstLaunch: now.addingTimeInterval(-SupportReminder.interval)))
+        }
+        setup.backend = .fixture(scenario)
+        return setup
     }
 
     /// Der Startwert des Kompasskurses im Prototyp (`S.qibla.heading`).

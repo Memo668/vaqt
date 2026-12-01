@@ -56,6 +56,9 @@ public struct AppEnvironment: Sendable {
     public var appIcons: AppIconTarget
     /// `-debugAlarmIn`: ein zusätzlicher Wecker zu diesem Zeitpunkt (Uhr der App).
     public var alarmTestDate: Date?
+    /// Die Unterstützung mit Zahlung (Phase 24): App Store und die UserDefaults der App, mit `-debugFixtureTimes` und
+    /// `-debugSupport` Mock-Preise ohne Zahlung.
+    public var support: SupportStore.Setup = .live
     public var initialTab: AppTab
     /// Die Seite des Gebete-Tabs beim Start.
     public var initialPage: PrayersPage
@@ -103,6 +106,7 @@ public struct AppEnvironment: Sendable {
         alarmScheduler: any FajrAlarmScheduling = FixedFajrAlarmScheduler(),
         plansAlarms: Bool = true,
         alarmTestDate: Date? = nil,
+        support: SupportStore.Setup = .fixture,
         appIcons: AppIconTarget = .memory(),
         initialTab: AppTab = .prayers,
         initialPage: PrayersPage = .today,
@@ -131,6 +135,7 @@ public struct AppEnvironment: Sendable {
         self.alarmScheduler = alarmScheduler
         self.plansAlarms = plansAlarms
         self.alarmTestDate = alarmTestDate
+        self.support = support
         self.appIcons = appIcons
         self.initialTab = initialTab
         self.initialPage = initialPage
@@ -156,6 +161,7 @@ public struct AppEnvironment: Sendable {
             widgetPublisher: outsidePublisher,
             liveActivityScheduler: SystemLiveActivityScheduler(),
             alarmScheduler: SystemFajrAlarmScheduler(),
+            support: .live,
             appIcons: .system
         )
     }
@@ -286,6 +292,8 @@ extension AppEnvironment {
         } else {
             alarmTestDate = nil
         }
+        // Mit Mock-Zeiten oder `-debugSupport` Mock-Preise ohne Zahlung, sonst der App Store (Phase 24).
+        support = options.supportSetup(now: clock.now) ?? .live
         initialTab = AppTab(options.page)
         // Der Durchlauf liegt über der Anleitung; ohne `-debugTab` ist sie die Seite darunter.
         initialPage = options.walkPrayer != nil && options.page == nil ? .guide : PrayersPage(options.page)

@@ -47,6 +47,8 @@ struct SettingsDestination: View {
 struct SettingsPage: View {
     @Environment(SettingsModel.self) private var model
     @Environment(FajrAlarmModel.self) private var alarm
+    /// Die Unterstützung, für das Abzeichen „Unterstützer“ an der Zeile (Spec § 15.3); ohne sie keins.
+    @Environment(SupportStore.self) private var support: SupportStore?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
@@ -185,13 +187,15 @@ struct SettingsPage: View {
         }
     }
 
-    /// „Gebetszeiten unterstützen“ mit rotem Herz, auch nach dem Onboarding (Spec § 9.9).
+    /// „Vaqt unterstützen“ mit rotem Herz, auch nach dem Onboarding (Spec § 9.9); solange das Abo läuft, mit dem
+    /// Abzeichen „Unterstützer“ (Spec § 15.3).
     private var supportSection: some View {
         Section {
             NavigationLink(value: SettingsRoute.support) {
                 IconRowLabel(
                     L10n.supportRow(app: L10n.appName), detail: L10n.supportRowSub,
-                    systemImage: "heart", tint: Palette.red
+                    systemImage: "heart", tint: Palette.red,
+                    badge: support?.isSupporter == true ? L10n.supBadge : nil
                 )
             }
             .listRowMetrics()
@@ -524,6 +528,8 @@ struct AppearancePage: View {
 /// abweicht, „Standard wiederherstellen“.
 struct StylePage: View {
     @Environment(SettingsModel.self) private var model
+    /// Die Unterstützung: Mit laufendem Abo gibt es den Schalter „Goldenes App-Icon“ (Spec § 15.3).
+    @Environment(SupportStore.self) private var support: SupportStore?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Aufgeklappt oder nicht (`S.palOpen`). Beim Öffnen der Seite aufgeklappt, wenn eine weitere Farbe gewählt ist;
     /// danach wechselt es nur über den Pfeil – sonst klappte das Raster unter dem Finger zu.
@@ -559,12 +565,26 @@ struct StylePage: View {
             } footer: {
                 ListSectionFooter(L10n.styleColorFooter)
             }
+            // Seit Phase 24 (Spec § 15.3): für Unterstützer mit Abo das goldene Icon, eigene Gruppe über der des Icons.
+            let showsGoldIcon = model.offersAppIconSwitch && support?.isSupporter == true
+            if showsGoldIcon {
+                Section {
+                    ListSwitchRow(L10n.styleGoldIcon, isOn: Binding(
+                        get: { model.settings.style.supporterIcon }, set: model.setSupporterIcon
+                    ))
+                    .listRowMetrics()
+                } footer: {
+                    ListSectionFooter(L10n.styleGoldIconFooter)
+                }
+            }
             // Seit Phase 20 (Spec § 13.2): eigene Gruppe unter der Grundfarbe; ohne alternative Icons gibt es sie nicht.
+            // Solange das goldene Icon an ist, gilt die Grundfarbe nicht für das Icon.
             if model.offersAppIconSwitch {
                 Section {
                     ListSwitchRow(L10n.styleIconTint, isOn: Binding(
                         get: { model.settings.style.tintsAppIcon }, set: model.setTintsAppIcon
                     ))
+                    .disabled(showsGoldIcon && style.supporterIcon)
                     .listRowMetrics()
                 } footer: {
                     ListSectionFooter(L10n.styleIconFooter)
@@ -683,50 +703,6 @@ struct LicensesPage: View {
         var attributed = AttributedString(text)
         attributed.languageIdentifier = "en"
         return attributed
-    }
-}
-
-/// Einstellungen › Unterstützen (`PAGES.support`, Spec § 9.9): wofür Spenden gedacht sind, der Hinweis,
-/// dass Spenden bald möglich sind, und „App weiterempfehlen“. Gezahlt wird in v1 nichts (entschieden am
-/// 15.11.2026: „Erst nur der Hinweis“).
-struct SupportPage: View {
-    @Environment(SettingsModel.self) private var model
-
-    var body: some View {
-        SettingsList {
-            // Der Kopf hat seinen Abstand selbst (`.sup-hero`: 18 pt unten); die Liste legt keinen dazu.
-            Section {
-                SupportHero(title: L10n.ob4Title, message: L10n.supportLead(app: L10n.appName))
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-            }
-            .listSectionSpacing(0)
-            Section {
-                IconRowLabel(L10n.supAcc, detail: L10n.supAccSub, systemImage: "shield")
-                    .listRowMetrics()
-                IconRowLabel(L10n.supCare, detail: L10n.supCareSub, systemImage: "gearshape")
-                    .listRowMetrics()
-                IconRowLabel(L10n.supContent, detail: L10n.supContentSub, systemImage: "book")
-                    .listRowMetrics()
-            } header: {
-                ListSectionHeader(L10n.supportWhat)
-            }
-            Section {
-                SupportSoonCard(title: L10n.supportSoon, message: L10n.supportSoonBody) {
-                    if let url = model.appStoreURL {
-                        // Während der Beta die Einladung zu TestFlight (project.yml, APP_STORE_URL).
-                        ShareLink(item: url) {
-                            PillButtonLabel(L10n.supportShare, systemImage: "square.and.arrow.up")
-                        }
-                        .buttonStyle(PillButtonStyle())
-                    }
-                }
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-            } footer: {
-                ListSectionFooter(L10n.supportFoot)
-            }
-        }
     }
 }
 

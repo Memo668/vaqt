@@ -100,18 +100,35 @@ public final class AppIconSwitcher {
 /// dem Verlassen der Seite: Wer Stil über den Home-Bildschirm verlässt, bekommt das neue Icon beim nächsten Öffnen.
 /// Im Hintergrund lehnt iOS den Wechsel ab („Vorgang abgebrochen“, im Simulator geprüft). Hat sich nichts geändert,
 /// ruft die App iOS nicht.
+///
+/// Seit Phase 24 (Spec § 15.3): Ist das Abo zu Ende, geht das goldene Icon aus, sobald die App wieder vorn ist – erst,
+/// wenn der Stand des Abos gelesen ist.
 struct AppIconPlanning: View {
     let model: SettingsModel
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(SupportStore.self) private var support: SupportStore?
 
     var body: some View {
         Color.clear
             .accessibilityHidden(true)
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard Self.applies(in: phase, isStylePageShown: model.isStylePageShown) else { return }
-                Task { await model.applyAppIcon() }
+                Task {
+                    if let support {
+                        await support.refreshSubscription()
+                        if Self.endsSupporterIcon(knowsSubscription: support.knowsSubscription, isSupporter: support.isSupporter) {
+                            model.endSupporterIcon()
+                        }
+                    }
+                    await model.applyAppIcon()
+                }
             }
+    }
+
+    /// Das goldene Icon geht aus, wenn feststeht, dass kein Abo läuft.
+    nonisolated static func endsSupporterIcon(knowsSubscription: Bool, isSupporter: Bool) -> Bool {
+        knowsSubscription && !isSupporter
     }
 
     /// Nur vorn und nicht auf der Seite Stil – dort wechselt das Icon erst beim Verlassen.

@@ -13,6 +13,9 @@ public struct RootView: View {
 
     @State private var settings: SettingsStore
     @State private var navigation: AppNavigation
+    /// Die Unterstützung mit Zahlung (Phase 24). Sie liegt hier, nicht im Inhalt: Der baut sich in einer neuen Sprache
+    /// neu auf, der Zuhörer auf den App Store soll aber ab dem Start durchgehend laufen.
+    @State private var support: SupportStore
 
     public init(environment: AppEnvironment) {
         self.environment = environment
@@ -31,6 +34,7 @@ public struct RootView: View {
         )
         navigation.opensKerahatSheetOnAppear = environment.opensKerahatSheet
         _navigation = State(initialValue: navigation)
+        _support = State(initialValue: SupportStore(setup: environment.support, clock: environment.clock))
     }
 
     public var body: some View {
@@ -52,6 +56,12 @@ public struct RootView: View {
         L10n.chosenLanguage = settings.language
         return AppContent(environment: environment, settings: settings, navigation: navigation)
             .id(settings.language)
+            // Ab dem Start: offene Käufe abschließen, auf Freigaben und Verlängerungen hören, den Stand des Abos lesen
+            // (Spec § 15.2).
+            .environment(support)
+            .task {
+                await support.start()
+            }
             // Wo die senkrechte Leiste steht (iPhone Duo), für die obere Leiste und die Abstände der Seiten.
             .readsVerticalBarEdge()
             .environment(\.locale, L10n.locale)
@@ -222,7 +232,8 @@ struct AppContent: View {
         .background {
             FajrAlarmPlanning(model: alarm)
         }
-        // Das App-Icon in der Grundfarbe, wenn die App vorn ist und Stil nicht offen (Spec § 13.2).
+        // Das App-Icon in der Grundfarbe, wenn die App vorn ist und Stil nicht offen (Spec § 13.2); endet das Abo, das
+        // der Grundfarbe statt des goldenen (Spec § 15.3).
         .background {
             AppIconPlanning(model: settingsModel)
         }
@@ -293,5 +304,17 @@ enum AppInfo {
     static var appStoreURL: URL? {
         (Bundle.main.object(forInfoDictionaryKey: "AppStoreURL") as? String)
             .flatMap { $0.isEmpty ? nil : URL(string: $0) }
+    }
+
+    /// Die Nutzungsbedingungen der Käufe: Apples Standard-Lizenzvertrag (EULA), entschieden am 01.12.2026 (Spec § 15.1).
+    static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+
+    /// Die Datenschutzerklärung online (`PrivacyPolicyURLGerman`, `PrivacyPolicyURL` aus project.yml): deutsch, wenn die
+    /// App deutsch spricht, sonst englisch. Ohne Eintrag – etwa in Tests – die englische auf GitHub.
+    static var privacyPolicyURL: URL {
+        let key = L10n.currentLanguage == .de ? "PrivacyPolicyURLGerman" : "PrivacyPolicyURL"
+        return (Bundle.main.object(forInfoDictionaryKey: key) as? String)
+            .flatMap { $0.isEmpty ? nil : URL(string: $0) }
+            ?? URL(string: "https://github.com/Memo668/vaqt/blob/main/docs/PRIVACY.md")!
     }
 }

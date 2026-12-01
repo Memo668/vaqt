@@ -1,0 +1,1292 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "ACF2B459-EF9F-58E0-9F04-15E53AF471AD",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "1937593085",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0099",
+      "referenceName" : "Einmalig 0,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "3356977885",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0199",
+      "referenceName" : "Einmalig 1,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "3308082375",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0299",
+      "referenceName" : "Einmalig 2,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "9337454291",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0399",
+      "referenceName" : "Einmalig 3,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "9005361717",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0499",
+      "referenceName" : "Einmalig 4,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "2307863752",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0599",
+      "referenceName" : "Einmalig 5,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "6.99",
+      "familyShareable" : false,
+      "internalID" : "7353814097",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0699",
+      "referenceName" : "Einmalig 6,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "7.99",
+      "familyShareable" : false,
+      "internalID" : "4877212496",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0799",
+      "referenceName" : "Einmalig 7,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "8.99",
+      "familyShareable" : false,
+      "internalID" : "9551064579",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0899",
+      "referenceName" : "Einmalig 8,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "9242629786",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.0999",
+      "referenceName" : "Einmalig 9,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "14.99",
+      "familyShareable" : false,
+      "internalID" : "1328237532",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.1499",
+      "referenceName" : "Einmalig 14,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "3804992914",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.1999",
+      "referenceName" : "Einmalig 19,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "24.99",
+      "familyShareable" : false,
+      "internalID" : "8090728091",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.2499",
+      "referenceName" : "Einmalig 24,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "1504044520",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.2999",
+      "referenceName" : "Einmalig 29,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "34.99",
+      "familyShareable" : false,
+      "internalID" : "3082112337",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.3499",
+      "referenceName" : "Einmalig 34,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "39.99",
+      "familyShareable" : false,
+      "internalID" : "2747979480",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.3999",
+      "referenceName" : "Einmalig 39,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "44.99",
+      "familyShareable" : false,
+      "internalID" : "1835646020",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.4499",
+      "referenceName" : "Einmalig 44,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "3604370368",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.4999",
+      "referenceName" : "Einmalig 49,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "59.99",
+      "familyShareable" : false,
+      "internalID" : "1270348952",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.5999",
+      "referenceName" : "Einmalig 59,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "69.99",
+      "familyShareable" : false,
+      "internalID" : "7935491115",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.6999",
+      "referenceName" : "Einmalig 69,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "79.99",
+      "familyShareable" : false,
+      "internalID" : "6243773872",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.7999",
+      "referenceName" : "Einmalig 79,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "89.99",
+      "familyShareable" : false,
+      "internalID" : "6581898407",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.8999",
+      "referenceName" : "Einmalig 89,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "99.99",
+      "familyShareable" : false,
+      "internalID" : "8471491233",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.9999",
+      "referenceName" : "Einmalig 99,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "149.99",
+      "familyShareable" : false,
+      "internalID" : "9544687963",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.14999",
+      "referenceName" : "Einmalig 149,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "199.99",
+      "familyShareable" : false,
+      "internalID" : "4389426744",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.19999",
+      "referenceName" : "Einmalig 199,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "249.99",
+      "familyShareable" : false,
+      "internalID" : "3644961317",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.24999",
+      "referenceName" : "Einmalig 249,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "299.99",
+      "familyShareable" : false,
+      "internalID" : "3012585714",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.29999",
+      "referenceName" : "Einmalig 299,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "349.99",
+      "familyShareable" : false,
+      "internalID" : "6111713194",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.34999",
+      "referenceName" : "Einmalig 349,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "399.99",
+      "familyShareable" : false,
+      "internalID" : "7671039249",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.39999",
+      "referenceName" : "Einmalig 399,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "449.99",
+      "familyShareable" : false,
+      "internalID" : "6106403584",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.44999",
+      "referenceName" : "Einmalig 449,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "499.99",
+      "familyShareable" : false,
+      "internalID" : "2042686821",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.49999",
+      "referenceName" : "Einmalig 499,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "599.99",
+      "familyShareable" : false,
+      "internalID" : "5401450895",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.59999",
+      "referenceName" : "Einmalig 599,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "699.99",
+      "familyShareable" : false,
+      "internalID" : "8106972769",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.69999",
+      "referenceName" : "Einmalig 699,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "799.99",
+      "familyShareable" : false,
+      "internalID" : "8400704264",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.79999",
+      "referenceName" : "Einmalig 799,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "899.99",
+      "familyShareable" : false,
+      "internalID" : "6711205506",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.89999",
+      "referenceName" : "Einmalig 899,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "999.99",
+      "familyShareable" : false,
+      "internalID" : "2297399161",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.99999",
+      "referenceName" : "Einmalig 999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1499.99",
+      "familyShareable" : false,
+      "internalID" : "8108715491",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.149999",
+      "referenceName" : "Einmalig 1499,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1999.99",
+      "familyShareable" : false,
+      "internalID" : "8190365484",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.199999",
+      "referenceName" : "Einmalig 1999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2499.99",
+      "familyShareable" : false,
+      "internalID" : "2773336134",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.249999",
+      "referenceName" : "Einmalig 2499,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2999.99",
+      "familyShareable" : false,
+      "internalID" : "3219606135",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.299999",
+      "referenceName" : "Einmalig 2999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3499.99",
+      "familyShareable" : false,
+      "internalID" : "4273520533",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.349999",
+      "referenceName" : "Einmalig 3499,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "3999.99",
+      "familyShareable" : false,
+      "internalID" : "6190479169",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.399999",
+      "referenceName" : "Einmalig 3999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4499.99",
+      "familyShareable" : false,
+      "internalID" : "9734653316",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.449999",
+      "referenceName" : "Einmalig 4499,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4999.99",
+      "familyShareable" : false,
+      "internalID" : "6799109181",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.499999",
+      "referenceName" : "Einmalig 4999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "5999.99",
+      "familyShareable" : false,
+      "internalID" : "1768299770",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.599999",
+      "referenceName" : "Einmalig 5999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "6999.99",
+      "familyShareable" : false,
+      "internalID" : "2041158681",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.699999",
+      "referenceName" : "Einmalig 6999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "7999.99",
+      "familyShareable" : false,
+      "internalID" : "5698067199",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.799999",
+      "referenceName" : "Einmalig 7999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "8999.99",
+      "familyShareable" : false,
+      "internalID" : "9417219803",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.899999",
+      "referenceName" : "Einmalig 8999,99 €",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "9999.99",
+      "familyShareable" : false,
+      "internalID" : "2975435657",
+      "localizations" : [
+        {
+          "description" : "Freiwilliger Beitrag, schaltet nichts frei",
+          "displayName" : "Einmalige Unterstützung",
+          "locale" : "de"
+        },
+        {
+          "description" : "A voluntary contribution, unlocks nothing",
+          "displayName" : "One-time support",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Gönüllü katkı, hiçbir şeyin kilidini açmaz",
+          "displayName" : "Tek seferlik destek",
+          "locale" : "tr"
+        }
+      ],
+      "productID" : "de.mehmetyilmaz.gebetszeiten.support.once.999999",
+      "referenceName" : "Einmalig 9999,99 €",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "de_DE",
+    "_storefront" : "DEU",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "8413942617",
+      "localizations" : [],
+      "name" : "Unterstützung",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "1.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "3950544505",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Jeden Monat; Dank: Abzeichen und goldenes Icon",
+              "displayName" : "Monatliche Unterstützung",
+              "locale" : "de"
+            },
+            {
+              "description" : "Every month; thanks: badge and golden icon",
+              "displayName" : "Monthly support",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Her ay; teşekkür: rozet ve altın simge",
+              "displayName" : "Aylık destek",
+              "locale" : "tr"
+            }
+          ],
+          "productID" : "de.mehmetyilmaz.gebetszeiten.support.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monatlich 1,99 €",
+          "subscriptionGroupID" : "8413942617",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
