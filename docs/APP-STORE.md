@@ -81,6 +81,7 @@ Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers vol
 
 Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). Version 1.0 kommt ohne Käufe (Phase 26); das Impressum bleibt in der App und auf der Store-Seite. In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
 
+- **Marketing-URL** der App-Store-Seite, Deutsch und Englisch: `https://vaqt.online` (Phase 26, Spec § 17) – dieselbe Adresse wie die Zeile „Website“ unter Einstellungen › Über. Die Seite darf, solange die App auf sie verlinkt, keine Bezahlung und keinen Aufruf zum Unterstützen außerhalb der In-App-Käufe enthalten (Regel 3.1.1); kommt so etwas dazu, den Link in der App vorher neu prüfen.
 - **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Online seit dem 01.12.2026: mit Phase 25 nach der Abnahme gepusht („Erst mit Phase 25“, dann „Ja, pushen“).
 - **Beschreibung:** als letzte Zeile die Adresse des Impressums.
   - Deutsch: `Impressum: https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
@@ -106,7 +107,7 @@ Einzutragen in App Store Connect › TestFlight › Testinformationen, auf Deuts
 |---|---|
 | Beta-Beschreibung (Beta App Description) | unten, Pflicht |
 | Feedback-E-Mail | die Adresse aus der Datenschutzerklärung (eingetragen am 16.11.2026); sie ist auch die Antwortadresse der Einladungen |
-| Marketing-URL | – |
+| Marketing-URL | `https://vaqt.online` (seit Phase 26, wie die Zeile „Website“ in der App) |
 | Datenschutzrichtlinie (URL) | `docs/DATENSCHUTZ.md` und `docs/PRIVACY.md` auf GitHub (oben) |
 | Was testen (What to Test) | je Build, unten |
 | Beta-App-Prüfung: Kontakt | Name, Telefon und E-Mail für Rückfragen von Apple, eingetragen am 16.11.2026 (die Telefonnummer steht nur in App Store Connect) |
