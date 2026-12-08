@@ -57,8 +57,9 @@ public struct AppEnvironment: Sendable {
     /// `-debugAlarmIn`: ein zusätzlicher Wecker zu diesem Zeitpunkt (Uhr der App).
     public var alarmTestDate: Date?
     /// Die Unterstützung mit Zahlung (Phase 24): App Store und die UserDefaults der App, mit `-debugFixtureTimes` und
-    /// `-debugSupport` Mock-Preise ohne Zahlung.
-    public var support: SupportStore.Setup = .live
+    /// `-debugSupport` Mock-Preise ohne Zahlung. `nil`, solange sie nicht angeboten wird – in Vaqt 1.0 (Phase 26,
+    /// `SupportAvailability.isOffered`, Spec § 15.6): dann entsteht kein `SupportStore`, und die App fragt StoreKit nicht.
+    public var support: SupportStore.Setup?
     public var initialTab: AppTab
     /// Die Seite des Gebete-Tabs beim Start.
     public var initialPage: PrayersPage
@@ -106,7 +107,7 @@ public struct AppEnvironment: Sendable {
         alarmScheduler: any FajrAlarmScheduling = FixedFajrAlarmScheduler(),
         plansAlarms: Bool = true,
         alarmTestDate: Date? = nil,
-        support: SupportStore.Setup = .fixture,
+        support: SupportStore.Setup? = SupportAvailability.isOffered ? .fixture : nil,
         appIcons: AppIconTarget = .memory(),
         initialTab: AppTab = .prayers,
         initialPage: PrayersPage = .today,
@@ -161,7 +162,8 @@ public struct AppEnvironment: Sendable {
             widgetPublisher: outsidePublisher,
             liveActivityScheduler: SystemLiveActivityScheduler(),
             alarmScheduler: SystemFajrAlarmScheduler(),
-            support: .live,
+            // In Vaqt 1.0 ohne Unterstützung (Phase 26, Spec § 15.6).
+            support: SupportAvailability.isOffered ? .live : nil,
             appIcons: .system
         )
     }
@@ -292,8 +294,10 @@ extension AppEnvironment {
         } else {
             alarmTestDate = nil
         }
-        // Mit Mock-Zeiten oder `-debugSupport` Mock-Preise ohne Zahlung, sonst der App Store (Phase 24).
-        support = options.supportSetup(now: clock.now) ?? .live
+        // Mit Mock-Zeiten oder `-debugSupport` Mock-Preise ohne Zahlung, sonst der App Store (Phase 24). Seit Phase 26 gilt
+        // der Schalter auch hier: Ist die Unterstützung aus (Vaqt 1.0), gibt es sie nur mit `-debugSupport` oder
+        // `-debugTab support`.
+        support = options.supportSetup(now: clock.now)
         initialTab = AppTab(options.page)
         // Der Durchlauf liegt über der Anleitung; ohne `-debugTab` ist sie die Seite darunter.
         initialPage = options.walkPrayer != nil && options.page == nil ? .guide : PrayersPage(options.page)

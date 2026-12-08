@@ -102,7 +102,8 @@ public final class AppIconSwitcher {
 /// ruft die App iOS nicht.
 ///
 /// Seit Phase 24 (Spec § 15.3): Ist das Abo zu Ende, geht das goldene Icon aus, sobald die App wieder vorn ist – erst,
-/// wenn der Stand des Abos gelesen ist.
+/// wenn der Stand des Abos gelesen ist. Seit Phase 26 (Spec § 15.6): Ohne Unterstützung (Vaqt 1.0) gibt es kein Abo; ein
+/// goldenes Icon aus einem früheren Build geht gleich aus.
 struct AppIconPlanning: View {
     let model: SettingsModel
 
@@ -115,20 +116,22 @@ struct AppIconPlanning: View {
             .onChange(of: scenePhase, initial: true) { _, phase in
                 guard Self.applies(in: phase, isStylePageShown: model.isStylePageShown) else { return }
                 Task {
-                    if let support {
-                        await support.refreshSubscription()
-                        if Self.endsSupporterIcon(knowsSubscription: support.knowsSubscription, isSupporter: support.isSupporter) {
-                            model.endSupporterIcon()
-                        }
+                    await support?.refreshSubscription()
+                    if Self.endsSupporterIcon(
+                        offersSupport: support != nil, knowsSubscription: support?.knowsSubscription ?? false,
+                        isSupporter: support?.isSupporter ?? false
+                    ) {
+                        model.endSupporterIcon()
                     }
                     await model.applyAppIcon()
                 }
             }
     }
 
-    /// Das goldene Icon geht aus, wenn feststeht, dass kein Abo läuft.
-    nonisolated static func endsSupporterIcon(knowsSubscription: Bool, isSupporter: Bool) -> Bool {
-        knowsSubscription && !isSupporter
+    /// Das goldene Icon geht aus, wenn feststeht, dass kein Abo läuft – und immer, wenn die App die Unterstützung nicht
+    /// anbietet (Vaqt 1.0, Spec § 15.6).
+    nonisolated static func endsSupporterIcon(offersSupport: Bool = true, knowsSubscription: Bool, isSupporter: Bool) -> Bool {
+        !offersSupport || (knowsSubscription && !isSupporter)
     }
 
     /// Nur vorn und nicht auf der Seite Stil – dort wechselt das Icon erst beim Verlassen.

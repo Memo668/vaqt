@@ -271,12 +271,20 @@ public struct LaunchOptions: Equatable, Sendable {
     }
 
     /// Die Unterstützung zu den Argumenten (Phase 24): mit `-debugSupport` oder `-debugFixtureTimes` Mock-Preise, ohne
-    /// Zahlung und mit flüchtiger Erinnerung; sonst `nil` – dann gilt der App Store.
+    /// Zahlung und mit flüchtiger Erinnerung; sonst der App Store.
     ///
-    /// - Parameter now: die Uhr der App beim Start; ein laufendes Abo verlängert sich einen Monat später, die fällige
-    ///   Erinnerung zählt vom ersten Start 10 Tage zurück.
-    public func supportSetup(now: Date) -> SupportStore.Setup? {
-        guard support != nil || fixtureTimes else { return nil }
+    /// Seit Phase 26 (Spec § 15.6) gilt der Schalter `SupportAvailability.isOffered` auch in DEBUG: Ist er aus, gibt es
+    /// keine Unterstützung (`nil`) – so sehen Aufnahmen aus wie Vaqt 1.0. `-debugSupport` und `-debugTab support` schalten
+    /// sie trotzdem ein, für die Referenzbilder von § 15.
+    ///
+    /// - Parameters:
+    ///   - now: die Uhr der App beim Start; ein laufendes Abo verlängert sich einen Monat später, die fällige
+    ///     Erinnerung zählt vom ersten Start 10 Tage zurück.
+    ///   - offered: der Schalter; die Tests prüfen beide Stellungen.
+    public func supportSetup(now: Date, offered: Bool = SupportAvailability.isOffered) -> SupportStore.Setup? {
+        guard offered || support != nil || page == .support else { return nil }
+        // Ohne Mock-Zeiten und ohne `-debugSupport` der App Store – auch mit `-debugTab support` (wie vor Phase 26).
+        guard support != nil || fixtureTimes else { return .live }
         var scenario = FixtureSupportBackend.Scenario()
         var setup = SupportStore.Setup.fixture
         let renewal = FixtureSupportBackend.nextMonth(after: now)

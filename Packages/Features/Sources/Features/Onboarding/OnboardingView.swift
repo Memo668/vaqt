@@ -15,6 +15,8 @@ struct OnboardingView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    /// Die Unterstützung (Phase 24); ohne sie (Vaqt 1.0) nennt Schritt 5 die Einstellungen › Unterstützen nicht.
+    @Environment(SupportStore.self) private var support: SupportStore?
     @AccessibilityFocusState private var primaryFocused: Bool
 
     var body: some View {
@@ -105,7 +107,7 @@ struct OnboardingView: View {
                 OnboardingNote(L10n.ob3Live(app: L10n.appName))
             }
         case .free:
-            OnboardingPage(title: L10n.ob4Title, message: L10n.ob4Body(app: L10n.appName)) {
+            OnboardingPage(title: L10n.ob4Title, message: Self.freeMessage(offersSupport: support != nil)) {
                 IconBadge(systemImage: "heart", symbolSize: IconBadgeMetrics.heartSymbolSize)
             } footer: {
                 OnboardingChips([L10n.ob4P1, L10n.ob4P2, L10n.ob4P3])
@@ -168,6 +170,16 @@ struct OnboardingView: View {
 /// dem Doppelpfeil, die ein Menü mit den vier Schulen öffnet – ein `Picker` im Menü, die gewählte mit Haken. Die
 /// Kapsel ist ein eigenes Etikett des Menüs, damit sie aussieht wie im Prototyp (Füllung `--fill-3`, 44 pt hoch,
 /// Schrift halbfett); der `Picker` mit `.pickerStyle(.menu)` zeigte nur Text in Akzentfarbe.
+extension OnboardingView {
+
+    /// Der Text von Schritt 5 „Kostenlos. Ohne Werbung.“ (Spec § 9.9): mit Unterstützung der Hinweis auf Einstellungen ›
+    /// Unterstützen (`ob4Body`), ohne sie – Vaqt 1.0, Phase 26, Spec § 15.6 – derselbe Text ohne diesen Satz
+    /// (`ob4BodyNoSupport`).
+    static func freeMessage(offersSupport: Bool) -> String {
+        offersSupport ? L10n.ob4Body(app: L10n.appName) : L10n.ob4BodyNoSupport(app: L10n.appName)
+    }
+}
+
 private struct MadhabMenu: View {
     @Binding var selection: Madhab
 

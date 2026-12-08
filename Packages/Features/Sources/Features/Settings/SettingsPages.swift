@@ -7,6 +7,8 @@ import UIKit
 /// und Zurück-Knopf des Systems, darunter die Gruppen. Die Startseite hat den großen Titel.
 struct SettingsDestination: View {
     let route: SettingsRoute
+    /// Die Unterstützung (Phase 24); `nil` in Vaqt 1.0 (Phase 26, Spec § 15.6).
+    @Environment(SupportStore.self) private var support: SupportStore?
 
     var body: some View {
         page
@@ -36,7 +38,11 @@ struct SettingsDestination: View {
         case .privacy: PrivacyPage()
         case .imprint: ImprintPage()
         case .licenses: LicensesPage()
-        case .support: SupportPage()
+        case .support:
+            // Ohne Unterstützung führt kein Weg hierher; eine leere Seite statt eines Absturzes, falls doch.
+            if support != nil {
+                SupportPage()
+            }
         }
     }
 }
@@ -44,11 +50,13 @@ struct SettingsDestination: View {
 // MARK: - Startseite
 
 /// Die Einstellungen: Standort, Darstellung, Berechnung, Mitteilungen, Unterstützen, Über (`PAGES.settings`).
-/// Seit dem Nachtrag zu Phase 18 steht „Darstellung“ über „Berechnung“ (Spec § 11.4).
+/// Seit dem Nachtrag zu Phase 18 steht „Darstellung“ über „Berechnung“ (Spec § 11.4). „Unterstützen“ nur, wenn die App
+/// die Unterstützung anbietet – in Vaqt 1.0 nicht (Phase 26, Spec § 15.6).
 struct SettingsPage: View {
     @Environment(SettingsModel.self) private var model
     @Environment(FajrAlarmModel.self) private var alarm
-    /// Die Unterstützung, für das Abzeichen „Unterstützer“ an der Zeile (Spec § 15.3); ohne sie keins.
+    /// Die Unterstützung, für die Zeile „Vaqt unterstützen“ und ihr Abzeichen „Unterstützer“ (Spec § 15.3); ohne sie
+    /// keine Zeile (Vaqt 1.0, Spec § 15.6).
     @Environment(SupportStore.self) private var support: SupportStore?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
@@ -59,7 +67,9 @@ struct SettingsPage: View {
             appearanceSection
             calculationSection
             notificationSection
-            supportSection
+            if support != nil {
+                supportSection
+            }
             aboutSection
         }
         .groupedListMetrics()

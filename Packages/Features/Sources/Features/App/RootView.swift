@@ -14,8 +14,9 @@ public struct RootView: View {
     @State private var settings: SettingsStore
     @State private var navigation: AppNavigation
     /// Die Unterstützung mit Zahlung (Phase 24). Sie liegt hier, nicht im Inhalt: Der baut sich in einer neuen Sprache
-    /// neu auf, der Zuhörer auf den App Store soll aber ab dem Start durchgehend laufen.
-    @State private var support: SupportStore
+    /// neu auf, der Zuhörer auf den App Store soll aber ab dem Start durchgehend laufen. `nil`, solange die App sie nicht
+    /// anbietet (Vaqt 1.0, Phase 26, Spec § 15.6) – dann gibt es weder Zeile noch Erinnerung, Herz, Abzeichen oder Gold.
+    @State private var support: SupportStore?
 
     public init(environment: AppEnvironment) {
         self.environment = environment
@@ -34,7 +35,7 @@ public struct RootView: View {
         )
         navigation.opensKerahatSheetOnAppear = environment.opensKerahatSheet
         _navigation = State(initialValue: navigation)
-        _support = State(initialValue: SupportStore(setup: environment.support, clock: environment.clock))
+        _support = State(initialValue: environment.support.map { SupportStore(setup: $0, clock: environment.clock) })
     }
 
     public var body: some View {
@@ -57,10 +58,10 @@ public struct RootView: View {
         return AppContent(environment: environment, settings: settings, navigation: navigation)
             .id(settings.language)
             // Ab dem Start: offene Käufe abschließen, auf Freigaben und Verlängerungen hören, den Stand des Abos lesen
-            // (Spec § 15.2).
+            // (Spec § 15.2). Ohne Unterstützung (Vaqt 1.0) fragt die App StoreKit nicht.
             .environment(support)
             .task {
-                await support.start()
+                await support?.start()
             }
             // Wo die senkrechte Leiste steht (iPhone Duo), für die obere Leiste und die Abstände der Seiten.
             .readsVerticalBarEdge()
