@@ -706,8 +706,16 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
 
 ---
 
+## 17. Website (v0.18, Phase 26, decided 08./09.12.2026)
+
+Wish of the product owner on 08.12.2026: a link to the website of Vaqt in the app. Placement decided on 09.12.2026 ("Über „Quellcode“").
+- **Row "Website"** (`website`, 16 languages) as the first row of Settings › Über, above "Quellcode": subline the address without protocol, `vaqt.online` (not translated), the arrow ↗ like "Quellcode"; tapping opens `https://vaqt.online` in the browser. In the app the address comes from `WEBSITE_URL` in project.yml; without it there is no row.
+- **No word about support, donations or payment** in the row or anywhere else that leads to the website: outside the US an app may not link or point to payment outside In-App Purchase (App Review Guideline 3.1.1). If the website ever offers payment, the link in the app has to be checked again.
+- The App Store page uses the same address as its marketing URL.
+- Reference: `iphone/72-settings-bottom` and `72-settings-bottom-supporter` (each + `-dark`).
+
 ## Changelog
-- **v0.18 (08.12.2026, Phase 26):** version 1.0 without purchases (§ 15.6): one switch hides the support of § 15 – settings group and page, reminder, golden heart, badge, golden icon – and the app does not touch StoreKit; onboarding step 5 without the sentence about Settings › Unterstützen (`ob4BodyNoSupport`, 16 languages). The code of § 15 stays for a later version.
+- **v0.18 (08.12.2026, Phase 26):** version 1.0 without purchases (§ 15.6): one switch hides the support of § 15 – settings group and page, reminder, golden heart, badge, golden icon – and the app does not touch StoreKit; onboarding step 5 without the sentence about Settings › Unterstützen (`ob4BodyNoSupport`, 16 languages). The code of § 15 stays for a later version. A row "Website" with `vaqt.online` as the first row of Settings › Über (§ 17).
 - **v0.17 (01.12.2026, Phase 25):** Impressum under § 5 DDG (§ 16): a row "Impressum" under Settings › Über and a page with name, address, e-mail and phone, German in every language; only the title exists in 16 languages. The same data in `docs/IMPRESSUM.md` as the support URL of the App Store page.
 - **v0.16 (01.12.2026, Phase 24):** rights of the verse translations settled (§ 11.1); support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
 - **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.

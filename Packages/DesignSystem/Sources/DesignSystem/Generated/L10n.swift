@@ -969,6 +969,8 @@ public enum L10n {
     public static var imprint: String { text("imprint") }
     /// „{app} ist kostenlos und bleibt es – vollständig und für alle.“
     public static func ob4BodyNoSupport(app: String) -> String { text("ob4BodyNoSupport", app) }
+    /// „Website“
+    public static var website: String { text("website") }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1458,6 +1460,7 @@ public enum L10n {
         "supReminderClose",
         "imprint",
         "ob4BodyNoSupport",
+        "website",
         "surah_2",
         "surah_13",
         "surah_20",

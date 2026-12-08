@@ -3207,6 +3207,15 @@ Object.keys(T).forEach(l => { delete T[l].supportSoon; delete T[l].supportSoonBo
  ['ar','{app} مجاني وسيبقى كذلك: كاملًا وللجميع.'], ['ur','{app} مفت ہے اور مفت ہی رہے گی: مکمل، سب کے لیے۔'], ['id','{app} gratis dan akan tetap gratis: lengkap, untuk semua orang.'], ['ms','{app} percuma dan akan kekal begitu: lengkap, untuk semua.'],
  ['bn','{app} বিনামূল্যে এবং সবসময় তা-ই থাকবে: সম্পূর্ণ, সবার জন্য।'], ['fa','{app} رایگان است و رایگان می‌ماند: کامل، برای همه.'], ['ru','Приложение {app} бесплатно и останется таким: полностью и для всех.'], ['it','L’app {app} è gratuita e lo resterà: completa, per tutti.']
 ].forEach(([l, a]) => Object.assign(T[l], {ob4BodyNoSupport:a}));
+/* Phase 26, Teil B (Spec § 17, 09.12.2026): die Zeile „Website“ unter Einstellungen › Über, Untertitel die Adresse
+   (`WEBSITE`, nicht übersetzt). Deutsch, Türkisch, Englisch und Spanisch geschrieben, die zwölf ab Französisch als Entwurf. */
+[['de','Website'], ['tr','Web sitesi'], ['en','Website'], ['es','Sitio web'],
+ ['fr','Site web'], ['nl','Website'], ['bs','Web stranica'], ['sq','Faqja e internetit'],
+ ['ar','الموقع الإلكتروني'], ['ur','ویب سائٹ'], ['id','Situs web'], ['ms','Laman web'],
+ ['bn','ওয়েবসাইট'], ['fa','وب‌سایت'], ['ru','Веб-сайт'], ['it','Sito web']
+].forEach(([l, a]) => Object.assign(T[l], {website:a}));
+/* Die Website von Vaqt (Spec § 17): Adresse ohne Protokoll als Untertitel; in der App `WEBSITE_URL` in project.yml. */
+const WEBSITE = 'vaqt.online';
 /* Die Angaben des Impressums (Spec § 16): Name und E-Mail wie in docs/DATENSCHUTZ.md, Anschrift und Telefon vom Inhaber
    (01.12.2026); eine USt-IdNr. oder W-IdNr. gibt es nicht. Nicht übersetzt; dieselben Angaben in der App und in docs/IMPRESSUM.md. */
 const IMPRINT = {
@@ -4060,7 +4069,9 @@ const PAGES = {
     + (!S.supportOn ? '' : group(`<button class="row support-row" data-act="push" data-v="support" data-fkey="nav-support"><span class="row-ic">${ic('heart',20)}</span>
         <span class="row-label">${t('supportRow',{app:t('appName')})}${S.tipSub ? ' ' + supBadge() : ''}${sub(t('supportRowSub'))}</span>${ic('chevronRight',14,'chev flip-rtl')}</button>`))
     + group(
-        `<button class="row" data-act="link-source" data-fkey="lnk-source"><span class="row-label">${t('source')}${sub(t('sourceSub'))}</span>${ic('arrowUpRight',16,'chev')}</button>`
+        /* Phase 26, Teil B (Spec § 17): die Website zuerst, dann der Quellcode – beide Links nach außen */
+        `<button class="row" data-act="link-web" data-fkey="lnk-web"><span class="row-label">${t('website')}${sub(WEBSITE)}</span>${ic('arrowUpRight',16,'chev')}</button>`
+      + `<button class="row" data-act="link-source" data-fkey="lnk-source"><span class="row-label">${t('source')}${sub(t('sourceSub'))}</span>${ic('arrowUpRight',16,'chev')}</button>`
       + rowNav({label:t('privacy'), value:t('privacyValue'), v:'privacy'})
       + rowNav({label:t('imprint'), v:'imprint'})   // Phase 25 (Spec § 16): zwei Schritte von jedem Tab, ⚙︎ und diese Zeile
       + rowValue(t('version'), '1.0 (1)'),
@@ -4715,7 +4726,7 @@ function renderPanel(){
   const jump = (v, l) => `<button class="pn-btn" data-act="jump" data-v="${v}" data-fkey="pn-j-${v}">${l}</button>`;
   document.getElementById('panel').innerHTML = `
     <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.18 (Phase 26: Unterstützung in 1.0 ausgeblendet)</div>
-    <section class="pn-sec pn-chg" lang="de"><h3>Phase 26: 1.0 ohne Käufe (08.12.2026)</h3><p class="pn-chg-lead">Spec v0.18 § 15.6. Vaqt 1.0 erscheint ohne In-App-Käufe, die Unterstützung kommt später. Ein Schalter blendet sie aus: keine Zeile unter Einstellungen, keine Erinnerung, kein Herz, kein Abzeichen, kein goldenes Icon; Schritt 5 des Onboardings ohne den Satz zu „Unterstützen“. Die Sprünge von Phase 24 schalten sie zum Ansehen ein.</p>
+    <section class="pn-sec pn-chg" lang="de"><h3>Phase 26: 1.0 ohne Käufe (08.12.2026)</h3><p class="pn-chg-lead">Spec v0.18 § 15.6. Vaqt 1.0 erscheint ohne In-App-Käufe, die Unterstützung kommt später. Ein Schalter blendet sie aus: keine Zeile unter Einstellungen, keine Erinnerung, kein Herz, kein Abzeichen, kein goldenes Icon; Schritt 5 des Onboardings ohne den Satz zu „Unterstützen“. Die Sprünge von Phase 24 schalten sie zum Ansehen ein. Teil B (§ 17): unter Einstellungen › Über die Zeile „Website“ mit vaqt.online, ohne Hinweis auf Unterstützen oder Bezahlen.</p>
       ${sw('supportOn', 'Unterstützung angeboten', 'In 1.0 aus. Ein: wie Phase 24')}</section>
     <section class="pn-sec pn-chg" lang="de"><h3>Phase 25: Impressum (01.12.2026)</h3><p class="pn-chg-lead">Spec v0.17 § 16. Impressum nach § 5 DDG, nötig ab 1.0 mit den Käufen. Eine Zeile unter Einstellungen › Über, dahinter die Angaben auf Deutsch, in jeder Sprache; übersetzt ist nur der Titel. E-Mail und Telefon öffnen Mail und Telefon. Zum Ansehen antippen.</p>
       <ol class="pn-chg-list">${[['row','Einstellungen: Zeile „Impressum“ unter „Über“'],['page','Seite „Impressum“']]
@@ -5175,6 +5186,7 @@ const ACT = {
     else stopAdhan();
     renderStage(); },
   'link-source'(){ toast(t('linkToast'), 'arrowUpRight'); },
+  'link-web'(){ toast(WEBSITE, 'arrowUpRight'); },   // Phase 26, Teil B: öffnet in der App https://vaqt.online
   /* Phase 25: Impressum – die App öffnet Mail bzw. fragt, ob sie anrufen soll (iOS); der Prototyp nennt nur den Link */
   'imp-mail'(){ toast('mailto:' + IMPRINT.email, 'arrowUpRight'); },
   'imp-phone'(){ toast('tel:' + IMPRINT.phone.replace(/\s/g, ''), 'arrowUpRight'); },
