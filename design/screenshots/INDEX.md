@@ -25,6 +25,8 @@ Wenn nichts anderes steht: Deutsch, hell, Berlin, 14:25 (Asr aktiv).
 
 **Spec v0.17 (Phase 25, 01.12.2026, § 16):** Impressum. Neu ist die Seite `iphone/89-settings-imprint` (hell und dunkel); wegen der neuen Zeile unter „Über“ neu aufgenommen sind `72-settings-bottom` und `72-settings-bottom-supporter` (je hell und dunkel). Die übrigen Bilder bleiben: Alle 175 bisherigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen – 124 gleich, der Rest nur mit dem Rauschen der Aufnahme (Live-Aktivität und CarPlay bis rund 500 Pixel, `system/99-homescreen-widgets-arc-inverted` rund 4600, wie in v0.15).
 
+**Spec v0.18 (Phase 26, 08.12.2026, § 15.6):** Vaqt 1.0 erscheint ohne Unterstützung; ein Schalter blendet sie aus (`S.supportOn` im Prototyp, Start aus). Neu aufgenommen sind deshalb `iphone/06-onboarding-5-free` (Text ohne den Satz zu Einstellungen › Unterstützen), `71-settings-middle` (unten fehlt die Gruppe „Vaqt unterstützen“) und `72-settings-bottom` (je hell und dunkel, `71` nur hell). Die Bilder der Unterstützung (`28`, `29`, `72-settings-bottom-supporter`, `83-settings-support-*`, `87-settings-style-supporter`) entstehen mit eingeschalteter Unterstützung und sind Pixel für Pixel gleich geblieben. Alle 177 Zustände alt gegen neu verglichen: sonst nur das Rauschen der Aufnahme (`system/99-homescreen-widgets-arc-inverted` rund 3900 Pixel, ein zweiter Lauf 20, `system/95` 20, `carplay/cp-21` 1).
+
 **Nachtrag 16.11.2026 (Spec § 9.14):** Der Sonnenaufgang steht als Punkt im Bogen, gleich groß wie die Gebete. Neu aufgenommen sind deshalb `iphone/10`–`23` sowie `system/90`, `91`, `93`, `94` und `96`. Die Bilder unter `duo/*` sind weiter von v0.7 und zeigen den Bogen noch ohne Sonnenaufgang.
 
 **Phase 14 (15.11.2026):** `system/90`–`96` aus dem Prototyp v0.8 neu (Ansichten `widgets`, `live` und die der Mitteilungen; `screen` in `capture-prototype.mjs` wählt den Bildschirm): Rechteck mit Mini-Bogen, Widget „Live“ über dem mittleren, Kerahat auf der Spur der Live-Aktivität, App-Symbol im Kopf und in den Mitteilungen. Wegen des Namens „Vaqt“ (Spec § 9.13) neu: `04` (Dialog des Systems, jetzt auch aus dem Prototyp), `05`, `71`, `72`, `83` (Texte mit `{app}`). Nach dem Änderungswunsch zum Rechteck (Stil der Live-Aktivität, Spec § 9.11) noch einmal neu: `90`, `93`, `96`.
@@ -50,7 +52,7 @@ Abweichungen des Prototyps, denen die App nicht folgt (Spec > Screenshot > HTML)
 | `iphone/03-onboarding-3-madhab-menu.png` | Same with the menu of the four schools open (in the app: tap the button) |
 | `iphone/04-alert-location.png` | iOS location alert over step 2 (system UI, for flow context only) |
 | `iphone/05-onboarding-4-notifications.png` | Onboarding step 4 (notification priming; until Phase 18 `03-onboarding-3-notifications`) |
-| `iphone/06-onboarding-5-free.png` | Onboarding step 5 „Kostenlos. Ohne Werbung.“ (§ 9.9; until Phase 18 `05-onboarding-4-free`) |
+| `iphone/06-onboarding-5-free.png` | Onboarding step 5 „Kostenlos. Ohne Werbung.“ (§ 9.9; until Phase 18 `05-onboarding-4-free`); since v0.18 the text of version 1.0 without support (`ob4BodyNoSupport`, § 15.6) |
 | `iphone/06-onboarding-5-free-dark.png` | Same in dark mode |
 
 ## Zeiten (Home) – Phase 2 + 3
@@ -142,10 +144,10 @@ Vollbild über der Anleitung; `-debugWalk dhuhr -debugWalkStep N` mit `N` wie `S
 | Datei | Zeigt |
 |---|---|
 | `iphone/70-settings.png` | Settings root (top) |
-| `iphone/71-settings-middle.png` | Settings: notifications (incl. Live Activity) + appearance (Kerahat toggle) |
-| `iphone/72-settings-bottom.png` | Settings: about (since v0.17 with „Impressum“, § 16) + disclaimer + tagline |
-| `iphone/72-settings-bottom-dark.png` | Same in dark mode – support row, app icon over the tagline (§ 9.1, 9.9) |
-| `iphone/72-settings-bottom-supporter.png` | Subscription active, golden icon on: badge „Unterstützer“ next to the support row, golden icon over the tagline (§ 15.3) |
+| `iphone/71-settings-middle.png` | Settings: notifications (incl. Live Activity) + appearance (Kerahat toggle); since v0.18 no support group below (§ 15.6) |
+| `iphone/72-settings-bottom.png` | Settings: about (since v0.17 with „Impressum“, § 16) + disclaimer + tagline; since v0.18 without the support group (version 1.0, § 15.6) |
+| `iphone/72-settings-bottom-dark.png` | Same in dark mode – app icon over the tagline (§ 9.1); since v0.18 without the support row (§ 15.6) |
+| `iphone/72-settings-bottom-supporter.png` | Support switched on (not in 1.0, § 15.6), subscription active, golden icon on: badge „Unterstützer“ next to the support row, golden icon over the tagline (§ 15.3) |
 | `iphone/72-settings-bottom-supporter-dark.png` | Same in dark mode |
 | `iphone/73-settings-method.png` | Settings › Calculation method (searchable, auto per country) |
 | `iphone/74-settings-asr.png` | Settings › Asr (standard / Hanafi) |

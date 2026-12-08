@@ -25389,6 +25389,108 @@
         }
       }
     },
+    "ob4BodyNoSupport" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ مجاني وسيبقى كذلك: كاملًا وللجميع."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ বিনামূল্যে এবং সবসময় তা-ই থাকবে: সম্পূর্ণ, সবার জন্য।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija %@ je besplatna i takva će i ostati: potpuna, za sve."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ist kostenlos und bleibt es – vollständig und für alle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is free and stays free – complete, for everyone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ es gratis y lo seguirá siendo: completa y para todos."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ رایگان است و رایگان می‌ماند: کامل، برای همه."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app %@ est gratuite et le restera : complète, pour tout le monde."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gratis dan akan tetap gratis: lengkap, untuk semua orang."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app %@ è gratuita e lo resterà: completa, per tutti."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ percuma dan akan kekal begitu: lengkap, untuk semua."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ is gratis en blijft dat ook: volledig, voor iedereen."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение %@ бесплатно и останется таким: полностью и для всех."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacioni %@ është falas dhe do të mbetet i tillë: i plotë, për të gjithë."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ücretsizdir ve öyle kalacak: eksiksiz ve herkes için."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ مفت ہے اور مفت ہی رہے گی: مکمل، سب کے لیے۔"
+          }
+        }
+      }
+    },
     "ob4P1" : {
       "extractionState" : "manual",
       "localizations" : {

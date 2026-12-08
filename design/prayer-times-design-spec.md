@@ -1,8 +1,8 @@
-# Prayer Times (iOS) – Design Spec v0.17
+# Prayer Times (iOS) – Design Spec v0.18
 
 Handoff for building the native SwiftUI app. The visual reference is `prayer-times-prototype.html` (single file, open it in a browser). Design tokens are in its `:root` CSS, every string is in the JS object `T` (16 languages since v0.8, § 9.10), mock data is in `CITIES` / `BERLIN_SUMMER` / `METHODS`, and the app state model is `S`.
 
-Product guardrails: free, no ads, no tracking, no accounts, no social features. Since v0.16 people can support the app voluntarily through In-App Purchase; nothing in the app depends on it (§ 15). All calculation happens on device. Since v0.3 there is a small "Verses" area (verse of the day, last 7 days); it is deliberately not a Quran reader.
+Product guardrails: free, no ads, no tracking, no accounts, no social features. Since v0.16 people can support the app voluntarily through In-App Purchase; nothing in the app depends on it (§ 15). Version 1.0 ships without it: the support is hidden and comes with a later version (§ 15.6). All calculation happens on device. Since v0.3 there is a small "Verses" area (verse of the day, last 7 days); it is deliberately not a Quran reader.
 
 ---
 
@@ -255,6 +255,7 @@ Own card at the **very bottom** of the page (after the counters per prayer, befo
 - Settings: own group with the row "{App} unterstützen" (red heart, subline "Kostenlos und werbefrei, dank Spenden") → page "Unterstützen": hero, "Wofür Spenden gedacht sind" (Apple developer account 99 € a year, maintenance, content), card "Spenden sind bald möglich" with "App weiterempfehlen" (share sheet), footnote "Spenden sind freiwillig …".
 - **No payment in v1** (decided 15.11.2026, "Erst nur der Hinweis"). A later donation needs In-App Purchase (Apple's rule for supporting developers) and the paid-apps agreement.
 - **Superseded by § 15 (v0.16, Phase 24):** the support page takes payments through In-App Purchase, the card "Spenden sind bald möglich" is gone, and the texts say "Unterstützung" and "kostenlos" instead of "Spende" and "gemeinnützig".
+- **Hidden in version 1.0 (v0.18, Phase 26):** the group, the page and everything of § 15 (§ 15.6).
 
 ### 9.10 Sixteen languages
 DE, TR, EN, ES plus **FR, NL, BS, SQ, AR, UR, ID, MS, BN, FA, RU, IT** (decided 15.11.2026). Arabic, Urdu and Persian are right-to-left: the layout mirrors (arc from right to left, chevrons, columns). All strings live in `T` (prototype) / the String Catalog; the twelve new languages are AI drafts and need a native-speaker review before the App Store. Counts need plural variants in the catalog (several drafts use a fixed plural): the forms per language and text are in `PLURAL` (CLDR categories, `t()` picks them with `Intl.PluralRules`), the catalog gets them as plural variations. Verse translations exist only for DE/TR/EN/ES (placeholders); other languages fall back to English, Arabic shows no translation under the verse. Dates use the system calendar of the locale (fa-IR shows the Persian calendar); if that calendar is itself Islamic (e.g. ar-SA), the first date line stays Gregorian so the Hijri date does not appear twice (decided 15.11.2026). Digits follow the system of the locale (decided 15.11.2026): Persian always uses ۰–۹, Arabic uses ٠–٩ only where the region does (e.g. Saudi Arabia, Egypt), Urdu and Bengali use 0–9 – prayer times, countdowns, numbers, dates and the digits inside texts alike. The prototype keeps times in 0–9.
@@ -622,7 +623,7 @@ A centred column (`wNowHTML()`, `.w-page`), 6 pt from the sides:
 
 ## 15. Support with payment (v0.16, Phase 24, decided 01.12.2026)
 
-Decided by the product owner on 24.11., 27.11. and 01.12.2026 (plan "Phase 24", prototype version 6 approved on 01.12.2026: "Passt so"). Replaces "no payment in v1" from § 9.9. Wording: **"Unterstützung"** (support), never "Spende" (donation) or "Trinkgeld" (tip), except where a text says that the support is not a donation; **"kostenlos"** (free) instead of "gemeinnützig" (non-profit) everywhere, also in the App Store text. The prototype panel lists the states under "Phase 24".
+Decided by the product owner on 24.11., 27.11. and 01.12.2026 (plan "Phase 24", prototype version 6 approved on 01.12.2026: "Passt so"). Replaces "no payment in v1" from § 9.9. Wording: **"Unterstützung"** (support), never "Spende" (donation) or "Trinkgeld" (tip), except where a text says that the support is not a donation; **"kostenlos"** (free) instead of "gemeinnützig" (non-profit) everywhere, also in the App Store text. The prototype panel lists the states under "Phase 24". **Hidden in version 1.0** (§ 15.6).
 
 ### 15.1 Page "Unterstützen"
 - **Order:** hero (heart, `ob4Title`, `supportLead`; with an active subscription the badge of § 15.3 under the title) · group "Wofür die Unterstützung gedacht ist" (the three rows of § 9.9) · a note card when needed · group **Einmalig unterstützen** · group **Monatlich unterstützen** · row "Käufe wiederherstellen" · row "App weiterempfehlen" (share sheet, footer `tipShareFoot`) · footnote `supportFoot`. Nothing on the page is highlighted (wish of 24.11.2026): both kinds of support are plain rows.
@@ -654,7 +655,17 @@ Shown only while the subscription runs (subscribed or in the grace period), on e
 
 ### 15.5 Wording
 - Changed in all 16 languages: `tagline` ("Kostenlos · Werbefrei · Ohne Tracking"), `ob1Body`, `ob4Body`, `supportRowSub`, `supportLead`, `supportWhat`, `supportFoot`. Removed: `supportSoon`, `supportSoonBody`. The twelve languages from FR on and the new Spanish texts are AI drafts.
-- Reference: `iphone/01-onboarding-1-welcome`, `iphone/06-onboarding-5-free`, `iphone/72-settings-bottom` (each + `-dark`).
+- Reference: `iphone/01-onboarding-1-welcome`, `iphone/06-onboarding-5-free`, `iphone/72-settings-bottom` (each + `-dark`). Since v0.18 the last two show version 1.0 without support (§ 15.6).
+
+### 15.6 Hidden in version 1.0 (v0.18, Phase 26, decided 08.12.2026)
+Decision of the product owner on 08.12.2026: 1.0 without purchases, the support comes later. One switch hides everything of § 15; the code, the tests and the golden icon stay in the app.
+- **Switch:** the constant `SupportAvailability.isOffered` in the package Features, `false` for 1.0. Set to `true`, § 15 comes back unchanged, including `ob4Body`. Prototype: `S.supportOn` (switch in the panel under "Phase 26"); the jumps of "Phase 24" turn it on.
+- **Hidden while off:** the group "{App} unterstützen" in Settings and the page "Unterstützen" – "App weiterempfehlen" goes with it (decided 08.12.2026) –, the reminder (§ 15.4), the golden heart, the badge and the switch "Goldenes App-Icon" (§ 15.3). A golden icon stored by an earlier build is switched off.
+- **No StoreKit:** no support store, no listener on `Transaction.updates`, no product request. The reminder starts counting with the first launch of a version that offers the support.
+- **Onboarding step 5:** `ob4BodyNoSupport` instead of `ob4Body` – without the sentence about Settings › Unterstützen: "{app} ist kostenlos und bleibt es – vollständig und für alle." (decided 08.12.2026; EN "{app} is free and stays free – complete, for everyone."). Turkish, English and Spanish written, the twelve languages from FR on AI drafts.
+- **Unchanged:** `tagline` and `ob1Body` ("kostenlos"), the licence note of the verse translations (it covers voluntary purchases), Apple Watch, widgets and Live Activity (they never depended on the support).
+- **Debug:** without `-debugSupport` a debug build behaves like 1.0, also with `-debugFixtureTimes`; `-debugSupport <state>` and `-debugTab support` switch the support on with mock prices for the references of § 15.1–15.4.
+- Reference: `iphone/06-onboarding-5-free`, `iphone/72-settings-bottom` (each + `-dark`) without support; the references of § 15.1–15.4 show it switched on.
 
 ## 16. Impressum (v0.17, Phase 25, decided 01.12.2026)
 
@@ -696,6 +707,7 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
 ---
 
 ## Changelog
+- **v0.18 (08.12.2026, Phase 26):** version 1.0 without purchases (§ 15.6): one switch hides the support of § 15 – settings group and page, reminder, golden heart, badge, golden icon – and the app does not touch StoreKit; onboarding step 5 without the sentence about Settings › Unterstützen (`ob4BodyNoSupport`, 16 languages). The code of § 15 stays for a later version.
 - **v0.17 (01.12.2026, Phase 25):** Impressum under § 5 DDG (§ 16): a row "Impressum" under Settings › Über and a page with name, address, e-mail and phone, German in every language; only the title exists in 16 languages. The same data in `docs/IMPRESSUM.md` as the support URL of the App Store page.
 - **v0.16 (01.12.2026, Phase 24):** rights of the verse translations settled (§ 11.1); support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
 - **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.

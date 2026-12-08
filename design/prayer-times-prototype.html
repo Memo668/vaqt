@@ -3199,6 +3199,14 @@ Object.keys(T).forEach(l => { delete T[l].supportSoon; delete T[l].supportSoonBo
  ['bs','Impresum'], ['sq','Impresum'], ['ar','إشعار قانوني'], ['ur','قانونی معلومات'], ['id','Informasi Hukum'], ['ms','Notis Undang-Undang'],
  ['bn','আইনি বিজ্ঞপ্তি'], ['fa','اطلاعات حقوقی'], ['ru','Выходные данные'], ['it','Note legali']
 ].forEach(([l, a]) => Object.assign(T[l], {imprint:a}));
+/* Phase 26 (Spec § 15.6, 08.12.2026): In Vaqt 1.0 ist die Unterstützung ausgeblendet (`S.supportOn`, Start: aus). Schritt 5
+   des Onboardings dann ohne den Satz zu Einstellungen › Unterstützen; mit Unterstützung gilt wieder `ob4Body`. Deutsch,
+   Türkisch, Englisch und Spanisch geschrieben, die zwölf Sprachen ab Französisch als Entwurf („Needs Review“). */
+[['de','{app} ist kostenlos und bleibt es – vollständig und für alle.'], ['tr','{app} ücretsizdir ve öyle kalacak: eksiksiz ve herkes için.'], ['en','{app} is free and stays free – complete, for everyone.'], ['es','{app} es gratis y lo seguirá siendo: completa y para todos.'],
+ ['fr','L’app {app} est gratuite et le restera : complète, pour tout le monde.'], ['nl','{app} is gratis en blijft dat ook: volledig, voor iedereen.'], ['bs','Aplikacija {app} je besplatna i takva će i ostati: potpuna, za sve.'], ['sq','Aplikacioni {app} është falas dhe do të mbetet i tillë: i plotë, për të gjithë.'],
+ ['ar','{app} مجاني وسيبقى كذلك: كاملًا وللجميع.'], ['ur','{app} مفت ہے اور مفت ہی رہے گی: مکمل، سب کے لیے۔'], ['id','{app} gratis dan akan tetap gratis: lengkap, untuk semua orang.'], ['ms','{app} percuma dan akan kekal begitu: lengkap, untuk semua.'],
+ ['bn','{app} বিনামূল্যে এবং সবসময় তা-ই থাকবে: সম্পূর্ণ, সবার জন্য।'], ['fa','{app} رایگان است و رایگان می‌ماند: کامل، برای همه.'], ['ru','Приложение {app} бесплатно и останется таким: полностью и для всех.'], ['it','L’app {app} è gratuita e lo resterà: completa, per tutti.']
+].forEach(([l, a]) => Object.assign(T[l], {ob4BodyNoSupport:a}));
 /* Die Angaben des Impressums (Spec § 16): Name und E-Mail wie in docs/DATENSCHUTZ.md, Anschrift und Telefon vom Inhaber
    (01.12.2026); eine USt-IdNr. oder W-IdNr. gibt es nicht. Nicht übersetzt; dieselben Angaben in der App und in docs/IMPRESSUM.md. */
 const IMPRINT = {
@@ -3316,6 +3324,9 @@ const S = {
      tipStep = Stufe in TIP_LADDER (Start 2,99 €). tipSub = Abo läuft, tipEnding = gekündigt, läuft bis zum Ende des Monats.
      supRem = Erinnerung fällig (in der App nach Regeln, im Prototyp über das Panel). goldIcon = Schalter „Goldenes App-Icon“ (Entwurf A, gewählt am 01.12.2026). */
   tip:{state:'ready', which:null}, tipStep:2, tipSub:false, tipEnding:false, supRem:false, goldIcon:false,
+  /* Phase 26 (Spec § 15.6): Unterstützung angeboten? In 1.0 nicht – keine Zeile, keine Erinnerung, kein Herz, kein Abzeichen,
+     kein Gold, Schritt 5 ohne den Satz zu „Unterstützen“. In der App die Konstante `SupportAvailability.isOffered`. */
+  supportOn:false,
   madhab:'hanafi' /* Nachtrag zu Phase 18: Rechtsschule für die Verbotszeiten – 'hanafi' | 'maliki' | 'shafii' | 'hanbali' */, obMenu:false /* Auswahlmenü im Onboarding offen */,
   /* Nachtrag zu Phase 18: Stil der Live-Aktivität ('full' farbig | 'arc' nur Bogen | 'mono' schwarz-weiß), invertiert; `accent` steht oben beim Panel */
   palOpen:null /* Farbraster aufgeklappt; null = von der Wahl abhängig (aufgeklappt, wenn eine weitere Farbe gewählt ist) */,
@@ -3606,7 +3617,7 @@ function onboardingHTML(){
           data-act="ob-menu-pick" data-v="${k}" data-fkey="ob-menu-${k}"><span class="ob-menu-check">${S.madhab === k ? ic('check',16) : ''}</span><span>${t('madhab_' + k)}</span></button>`).join('')}</div>` : ''}</div>`],
     /* Änderung vom 18.11.2026: Hinweis auf die Live-Aktivität und dass sie sich in den Einstellungen abschalten lässt */
     [`<div class="onb-badge">${ic('bellWave',48)}</div>`, t('ob3Title'), t('ob3Body'), `<p class="ob-live">${ic('info',16)}<span>${t('ob3Live',{app:t('appName')})}</span></p>`],
-    [`<div class="onb-badge">${ic('heart',50)}</div>`, t('ob4Title'), t('ob4Body',{app:t('appName')}), free]
+    [`<div class="onb-badge">${ic('heart',50)}</div>`, t('ob4Title'), t(S.supportOn ? 'ob4Body' : 'ob4BodyNoSupport',{app:t('appName')}), free]
   ];
   const b = (cls, act, label, fk) => `<button class="btn ${cls}" data-act="${act}" data-fkey="${fk}">${label}</button>`;
   const actions = s === 0 ? b('btn-primary','ob-next',t('obContinue'),'ob-p0')
@@ -3636,7 +3647,7 @@ function topBarHTML(ph){
   /* Änderung 3: der Einstellungsknopf sitzt rechts (in der Leiste ganz außen), die Chips links */
   /* Phase 24: golden pochendes Herz für Unterstützer, links im Platz, den die Leiste für die Symmetrie freihält (Duo: unter dem Zahnrad) */
   return `<div class="topbar">
-    ${S.tipSub && S.section === 'prayers' ? `<button class="heart-btn lg" data-act="heart" data-fkey="heart" aria-label="${esc(t('tipSubActive',{app:t('appName')}))}">${ic('heart',24)}</button>` : ''}
+    ${supSub() && S.section === 'prayers' ? `<button class="heart-btn lg" data-act="heart" data-fkey="heart" aria-label="${esc(t('tipSubActive',{app:t('appName')}))}">${ic('heart',24)}</button>` : ''}
     ${S.section !== 'prayers' ? '' : `<div class="chips" role="tablist" aria-label="${esc(t('navPrayers'))}">${chips.map(([id, icon, name, val, spoken]) => {
       const label = !withVal;
       return `<button class="chip lg" role="tab" aria-selected="${S.tab === id}" data-act="tab" data-v="${id}" data-fkey="tab-${id}"
@@ -3954,7 +3965,7 @@ function homePage(ph0){
       ${S.offline ? `<p class="hint-pill">${ic('wifiSlash',14)}<span>${t('offline')}</span></p>` : ''}
     </header>
     ${S.locDenied ? `<div class="banner">${ic('locSlash',18,'muted')}<span>${t('locOffBanner')}</span><button class="text-btn" data-act="open-city" data-fkey="banner-change">${t('change')}</button></div>` : ''}
-    ${S.supRem && !S.tipSub && !S.locDenied && !off ? `<div class="banner sup-rem"><span class="sup-rem-ic">${ic('heart',18)}</span><button class="sup-rem-main" data-act="rem-open" data-fkey="rem-open">${t('supReminder',{app:t('appName')})}</button><button class="sup-rem-x" data-act="rem-close" data-fkey="rem-x" aria-label="${esc(t('supReminderClose'))}">${ic('xmark',16)}</button></div>` : ''}
+    ${S.supportOn && S.supRem && !S.tipSub && !S.locDenied && !off ? `<div class="banner sup-rem"><span class="sup-rem-ic">${ic('heart',18)}</span><button class="sup-rem-main" data-act="rem-open" data-fkey="rem-open">${t('supReminder',{app:t('appName')})}</button><button class="sup-rem-x" data-act="rem-close" data-fkey="rem-x" aria-label="${esc(t('supReminderClose'))}">${ic('xmark',16)}</button></div>` : ''}
     ${off ? `<div class="hero ${S.showArc ? '' : 'no-arc'}" role="group" aria-label="${esc(relDayText(off) + ', ' + gregDate(vd))}">
       ${S.showArc ? arcHTML(ph) : ''}
       <div class="hero-text"><div class="hero-label">${iso(relDayText(off))}</div>
@@ -3984,7 +3995,9 @@ const TIP_MONTH = 1.99;
 const tipMoney = v => iso(new Intl.NumberFormat(LOC[S.lang], {style:'currency', currency:'EUR'}).format(v));
 const tipPrice = k => tipMoney(k === 'Monthly' ? TIP_MONTH : TIP_LADDER[S.tipStep]);
 const tipName = k => t(k === 'Monthly' ? 'tipMonthly' : 'tipOnce');
-const supGold = () => S.tipSub && S.goldIcon;
+/* Phase 26 (Spec § 15.6): Ohne Unterstützung (1.0) gibt es kein Abo – kein Herz, kein Abzeichen, kein Gold. */
+const supSub = () => S.supportOn && S.tipSub;
+const supGold = () => supSub() && S.goldIcon;
 const supBadge = () => `<span class="sup-badge">${ic('heart',13)}${t('supBadge')}</span>`;
 /* Nur Prototyp: Platzhalter für das Kauf-Fenster von iOS und Hinweise anstelle von Abo-Verwaltung, Wiederherstellen und Links.
    Stehen bewusst nicht in `T`: Sie kommen nicht in den String Catalog. */
@@ -4043,9 +4056,9 @@ const PAGES = {
       + rowNav({label:t('sound'), value:t(SOUND_KEY[S.sound]), v:'sound'})
       + rowLink({label:t('previewAdhan'), act:'open-adhan', icon:'waveform'}),
         {header:t('secNotif'), footer:S.notifAllowed === false ? t('notifDeniedFooter') : ''})
-    /* Änderung 8: Unterstützen auch nach dem Onboarding */
-    + group(`<button class="row support-row" data-act="push" data-v="support" data-fkey="nav-support"><span class="row-ic">${ic('heart',20)}</span>
-        <span class="row-label">${t('supportRow',{app:t('appName')})}${S.tipSub ? ' ' + supBadge() : ''}${sub(t('supportRowSub'))}</span>${ic('chevronRight',14,'chev flip-rtl')}</button>`)
+    /* Änderung 8: Unterstützen auch nach dem Onboarding – seit Phase 26 nur, wenn die Unterstützung angeboten wird (nicht in 1.0) */
+    + (!S.supportOn ? '' : group(`<button class="row support-row" data-act="push" data-v="support" data-fkey="nav-support"><span class="row-ic">${ic('heart',20)}</span>
+        <span class="row-label">${t('supportRow',{app:t('appName')})}${S.tipSub ? ' ' + supBadge() : ''}${sub(t('supportRowSub'))}</span>${ic('chevronRight',14,'chev flip-rtl')}</button>`))
     + group(
         `<button class="row" data-act="link-source" data-fkey="lnk-source"><span class="row-label">${t('source')}${sub(t('sourceSub'))}</span>${ic('arrowUpRight',16,'chev')}</button>`
       + rowNav({label:t('privacy'), value:t('privacyValue'), v:'privacy'})
@@ -4193,7 +4206,7 @@ const PAGES = {
             data-act="toggle-pal" data-fkey="st-pal">${!open && !isStd ? `<i class="st-more-dot" style="--sw-l:${cur.l};--sw-d:${cur.d}" aria-hidden="true"></i>` : ''}${ic('chevronRight',15,'chev')}</button>`, {header:t('styleColor'), footer:t('styleColorFooter')})
       /* Phase 20 (Spec § 13.2): das Icon auf dem Home-Bildschirm wechselt in der App beim Verlassen der Seite, nicht bei jedem Antippen. */
       /* Phase 24: für Unterstützer das goldene App-Icon; solange es an ist, gilt die Grundfarbe für das Icon nicht */
-      + (S.tipSub ? group(rowSwitch({id:'sw-gold', label:t('styleGoldIcon'), on:S.goldIcon, act:'toggle-gold'}), {footer:t('styleGoldIconFooter')}) : '')
+      + (supSub() ? group(rowSwitch({id:'sw-gold', label:t('styleGoldIcon'), on:S.goldIcon, act:'toggle-gold'}), {footer:t('styleGoldIconFooter')}) : '')
       + group(rowSwitch({id:'sw-icon', label:t('styleIconTint'), on:S.iconTint, act:'toggle-icon', disabled:supGold()}), {footer:t('styleIconFooter')})
       + group(`<div class="st-tiles" role="radiogroup" aria-label="${esc(t('liveAct'))}">${LA_STYLES.map(tile).join('')}</div>`
           + rowSwitch({id:'sw-inv', label:t('laInvert'), subText:t('laInvertSub'), on:S.laInv, act:'toggle-inv'}), {header:t('liveAct'), footer:t('styleLiveFooter')})
@@ -4701,7 +4714,9 @@ function renderPanel(){
   const swatch = (k, c) => `<button class="swatch" style="background:${c}" data-act="pn-set" data-k="accent" data-v="${k}" aria-pressed="${S.accent === k}" aria-label="Accent ${k}" data-fkey="pn-acc-${k}"></button>`;
   const jump = (v, l) => `<button class="pn-btn" data-act="jump" data-v="${v}" data-fkey="pn-j-${v}">${l}</button>`;
   document.getElementById('panel').innerHTML = `
-    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.17 (Phase 25: Impressum)</div>
+    <div class="pn-title" lang="de">Vaqt · iOS-Prototyp</div><div class="pn-sub" lang="de">Design-Referenz für die SwiftUI-App · Spec v0.18 (Phase 26: Unterstützung in 1.0 ausgeblendet)</div>
+    <section class="pn-sec pn-chg" lang="de"><h3>Phase 26: 1.0 ohne Käufe (08.12.2026)</h3><p class="pn-chg-lead">Spec v0.18 § 15.6. Vaqt 1.0 erscheint ohne In-App-Käufe, die Unterstützung kommt später. Ein Schalter blendet sie aus: keine Zeile unter Einstellungen, keine Erinnerung, kein Herz, kein Abzeichen, kein goldenes Icon; Schritt 5 des Onboardings ohne den Satz zu „Unterstützen“. Die Sprünge von Phase 24 schalten sie zum Ansehen ein.</p>
+      ${sw('supportOn', 'Unterstützung angeboten', 'In 1.0 aus. Ein: wie Phase 24')}</section>
     <section class="pn-sec pn-chg" lang="de"><h3>Phase 25: Impressum (01.12.2026)</h3><p class="pn-chg-lead">Spec v0.17 § 16. Impressum nach § 5 DDG, nötig ab 1.0 mit den Käufen. Eine Zeile unter Einstellungen › Über, dahinter die Angaben auf Deutsch, in jeder Sprache; übersetzt ist nur der Titel. E-Mail und Telefon öffnen Mail und Telefon. Zum Ansehen antippen.</p>
       <ol class="pn-chg-list">${[['row','Einstellungen: Zeile „Impressum“ unter „Über“'],['page','Seite „Impressum“']]
         .map(([v, l]) => `<li><button class="pn-btn" data-act="imp" data-v="${v}" data-fkey="pn-imp-${v}">${l}</button></li>`).join('')}</ol></section>
@@ -5098,6 +5113,7 @@ const ACT = {
   tipj(el){
     const v = el.dataset.v; stopAdhan(); S.view = 'app'; S.sheet = null; S.alert = null; S.busy = false; S.walk = null; S.dayOff = 0;
     S.onboarded = true; S.section = 'prayers'; S.tab = 'today'; S.stack.settings = ['settings', 'support']; S.tip = {state:'ready', which:null};
+    S.supportOn = true;   // Phase 26: Die Sprünge zeigen die Unterstützung, auch wenn sie in 1.0 aus ist
     S.tipSub = false; S.tipEnding = false; S.supRem = false; S.goldIcon = false; S.scrollPos['pg-support'] = 0; S.tipStep = TIP_START;
     if (v === 'row' || v === 'row-sub'){ S.stack.settings = ['settings']; S.scrollPos['pg-settings'] = 9999; S.tipSub = v === 'row-sub'; }
     else if (v === 'ob1' || v === 'ob5'){ S.onboarded = false; S.obStep = v === 'ob1' ? 0 : 4; S.stack.settings = []; }
