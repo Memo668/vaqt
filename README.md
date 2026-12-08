@@ -1,6 +1,6 @@
 # Vaqt
 
-Kostenlose Gebetszeiten-App für iOS: werbefrei, ohne Tracking, ohne Konto; wer mag, unterstützt sie freiwillig per In-App-Kauf (seit Phase 24). Die App wird nativ in SwiftUI gebaut, eins zu eins nach dem Prototyp in `design/`.
+Kostenlose Gebetszeiten-App für iOS: werbefrei, ohne Tracking, ohne Konto; wer mag, unterstützt sie freiwillig per In-App-Kauf (seit Phase 24; in Version 1.0 ausgeblendet, Phase 26). Die App wird nativ in SwiftUI gebaut, eins zu eins nach dem Prototyp in `design/`.
 
 Unter dem Symbol und in der App heißt sie seit dem 15.11.2026 **„Vaqt“** (Arbeitsname, in allen Sprachen gleich; im App Store „Vaqt – Prayer Time“, Spec § 9.13). Bundle-ID, App Group, Targets, Schema, Ordner und Typen heißen weiter „Gebetszeiten“ – Nutzer sehen sie nicht.
 
@@ -143,7 +143,7 @@ Versteht die App ein Debug-Argument nicht, schreibt sie das beim Start in die Ko
 | `-debugQiblaHeading` | fester Kompasskurs statt des Kompasses des Geräts. Mit `-debugFixtureTimes` gilt ohne Angabe 99°, der Startwert des Prototyps (`S.qibla.heading`) |
 | `-debugQiblaAccuracy` | Genauigkeit dieses Kurses in Grad, wie `CLHeading.headingAccuracy` (negativ heißt ungültig). Über 25° erscheint die Karte „Kompass kalibrieren“ – die Referenzbilder zeigen sie immer, die App nur bei ungenauem Kompass |
 | `-debugCatalog` | Katalog der Bausteine statt der App |
-| `-debugSupport` | Unterstützen mit Mock-Preisen in Euro statt des App Store (Spec § 15): die Seite in diesem Zustand (`ready`, `amounts` ganz unten, `low`/`top` kleinster und größter Betrag, `buying`, `thanks`, `pending`, `failed`, `unavailable`, `disabled`, `loading`), das laufende Abo (`sub`, mit dem goldenen Icon `sub-gold`, `sub-thanks`, gekündigt `sub-ending`) oder die fällige Erinnerung auf der Zeiten-Seite (`reminder`). Gekauft wird nichts. Mit `-debugFixtureTimes` gelten immer Mock-Preise ohne Abo; `sub-gold` braucht `-debugFixtureTimes` |
+| `-debugSupport` | Unterstützen mit Mock-Preisen in Euro statt des App Store (Spec § 15): die Seite in diesem Zustand (`ready`, `amounts` ganz unten, `low`/`top` kleinster und größter Betrag, `buying`, `thanks`, `pending`, `failed`, `unavailable`, `disabled`, `loading`), das laufende Abo (`sub`, mit dem goldenen Icon `sub-gold`, `sub-thanks`, gekündigt `sub-ending`) oder die fällige Erinnerung auf der Zeiten-Seite (`reminder`). Gekauft wird nichts. Mit `-debugFixtureTimes` gelten immer Mock-Preise ohne Abo; `sub-gold` braucht `-debugFixtureTimes`. Seit Phase 26 schaltet `-debugSupport` (wie `-debugTab support`) die Unterstützung ein, die in Version 1.0 aus ist; ohne beide sieht ein DEBUG-Build aus wie 1.0 |
 
 `-debugSkipOnboarding` übergeht das Onboarding; ohne das Argument erscheint es, solange es nicht durchlaufen ist – mit `-debugFixtureTimes` also bei jedem Start. Ohne `-debugFixtureTimes` rechnet die App echt und behält ihre Einstellungen; ohne `-debugCity` fragt sie Core Location, ohne festen Kurs den Kompass des Geräts – den hat der Simulator nicht, die Qibla-Seite zeigt dort „Kein Kompass verfügbar“.
 
@@ -458,6 +458,7 @@ xcrun simctl spawn booted log show --last 15m --predicate "subsystem == \"$(scri
 
 Seit Phase 24 (Spec § 15) lässt sich Vaqt freiwillig unterstützen: einmalig in 49 festen Stufen von 0,99 € bis 9 999,99 € (Verbrauchsartikel, Start bei 2,99 €) und monatlich mit 1,99 € (Abo). Die Käufe laufen über StoreKit 2 auf dem Gerät, ohne Server (`SupportStore` und `SupportBackend` in `Features/Support/`, die Regeln in `PrayerCore/Support/`). Das Abo bekommt als Dank das Abzeichen „Unterstützer“, ein golden pochendes Herz in der oberen Leiste und das goldene App-Icon `AppIcon-supporter` (Schalter unter Stil); ohne Abo erinnert alle 10 Tage ein Banner auf der Zeiten-Seite.
 
+- **In Version 1.0 ausgeblendet** (Phase 26, Spec § 15.6): Der Schalter `SupportAvailability.isOffered` (`Features/Support/SupportAvailability.swift`) steht auf `false`. Dann entsteht kein `SupportStore`: keine Zeile unter Einstellungen, keine Erinnerung, kein Herz, kein Abzeichen, kein goldenes Icon, und die App fragt StoreKit nicht; Schritt 5 des Onboardings zeigt `ob4BodyNoSupport`. Für eine spätere Version genügt `true`. Im Prototyp heißt der Schalter `S.supportOn` (Panel „Phase 26“).
 - **Ohne App Store:** `-debugSupport` (oben) mit Mock-Preisen. In Xcode nimmt das Schema „Gebetszeiten“ beim Ausführen die Testdatei `App/Support.storekit` (alle 50 Produkte, Storefront Deutschland); `make run` startet über `simctl` und nutzt sie nicht.
 - **Im System:** `make harness SCRIPTS='scripts/ui-harness/scripts/phase-24-support.txt'` (Abzeichen, Herz, Plus, Kauf mit Mock-Preis, Erinnerung) und `phase-24-icon.txt` (das goldene Icon auf dem Home-Bildschirm und sein Rückfall, wenn das Abo endet).
 - **Produkte, Prüfung, Datenschutz:** `docs/APP-STORE.md` („In-App-Käufe“).

@@ -1,0 +1,39 @@
+# Phase 26 (Spec § 15.6): Vaqt 1.0 ohne Unterstützung – Debug-Build mit Mock-Zeiten, ohne -debugSupport.
+#   iphone/70, 71, 72-settings-bottom: keine Gruppe „Vaqt unterstützen“ zwischen Mitteilungen und „Über“
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab settings
+wait 6
+shot {OUT}/settings-70.png
+drag 201 750 201 250
+wait 2
+shot {OUT}/settings-71.png
+drag 201 750 201 150
+drag 201 750 201 150
+drag 201 750 201 150
+wait 2
+shot {OUT}/settings-72.png
+dump {OUT}/settings-72-tree.txt
+#   iphone/87-settings-style: kein Schalter „Goldenes App-Icon“
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab style
+wait 6
+drag 201 750 201 150
+drag 201 750 201 150
+wait 2
+shot {OUT}/style-87-end.png
+dump {OUT}/style-87-tree.txt
+#   iphone/10-home-asr-active: keine Erinnerung, kein Herz – auch wenn sie fällig wäre (-debugSupport fehlt)
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab today
+wait 6
+shot {OUT}/today-10.png
+dump {OUT}/today-10-tree.txt
+#   iphone/06-onboarding-5-free: der Text ohne den Satz zu Einstellungen › Unterstützen
+launch -AppleLanguages (de) -AppleLocale de_DE -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugOnboarding 5
+wait 6
+shot {OUT}/onboarding-06.png
+dump {OUT}/onboarding-06-tree.txt
+#   Gegenprobe: mit -debugSupport ist alles wieder da (iphone/28, 72-supporter)
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab today -debugSupport reminder
+wait 6
+shot {OUT}/today-28-reminder.png
+launch -AppleLanguages (de) -AppleLocale de_DE -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugOnboarding 5 -debugSupport ready
+wait 6
+shot {OUT}/onboarding-06-with-support.png

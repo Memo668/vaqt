@@ -17,7 +17,7 @@ Apple versteht unter „erfassen“, dass Daten das Gerät so verlassen, dass de
 | Standort (genau und ungefähr) | Core Location „Beim Verwenden der App“ für Gebetszeiten und Qibla, angefragt mit drei Kilometern Genauigkeit (iOS kann genauer liefern). Der Ort bleibt auf dem Gerät (UserDefaults der App Group). Für den Stadtnamen gehen die Koordinaten an Apples Geocoder (`MKReverseGeocodingRequest`). | Nein: Die Koordinaten gehen nur an Apple und nur, um die Anfrage zu beantworten; beim Anbieter kommt nichts an. |
 | Suchverlauf | Der Suchtext der Ortssuche geht an `MKLocalSearchCompleter` (Apple). | Nein, aus demselben Grund. |
 | Nutzerinhalte und sonstige Daten | Zahlen des Nachholens, Einstellungen, gespeicherte Städte, Glocken | Nein: nur in den UserDefaults auf dem Gerät. |
-| Käufe (seit Phase 24) | Einmalige und monatliche Unterstützung über StoreKit 2. Die App prüft die Transaktion auf dem Gerät und merkt sich in den UserDefaults der App, ob ein Abo läuft und wann zuletzt bezahlt wurde (Dank und Erinnerung). | Nein: Kauf und Zahlung laufen bei Apple; beim Anbieter kommt nichts an außer Apples Umsatzberichten ohne Personenbezug. |
+| Käufe (seit Phase 24; in Version 1.0 ausgeblendet, Phase 26) | Einmalige und monatliche Unterstützung über StoreKit 2. Die App prüft die Transaktion auf dem Gerät und merkt sich in den UserDefaults der App, ob ein Abo läuft und wann zuletzt bezahlt wurde (Dank und Erinnerung). Version 1.0 bietet keine Käufe an und fragt StoreKit nicht. | Nein: Kauf und Zahlung laufen bei Apple; beim Anbieter kommt nichts an außer Apples Umsatzberichten ohne Personenbezug. |
 | Kennungen, Nutzungsdaten, Diagnose, Kontaktdaten, Gesundheit, Finanzen | – | Nein: Die App hat nichts davon. |
 
 **Tracking:** nein. Das Manifest sagt `NSPrivacyTracking = false` und nennt keine Tracking-Domains.
@@ -45,6 +45,17 @@ Für den App Store Pflicht, für TestFlight mit externen Testern ebenfalls. Der 
 
 ## In-App-Käufe: Unterstützen (Phase 24, Spec § 15)
 
+**Version 1.0 ohne In-App-Käufe** (Phase 26, Spec § 15.6). Entscheidung des Nutzers am 08.12.2026: 1.0 ohne Käufe, die Unterstützung kommt später. Ein Schalter in der App (`SupportAvailability.isOffered = false`) blendet sie aus; die App fragt StoreKit nicht. Für 1.0 gilt deshalb:
+
+- **Produkte nicht anlegen**, auch nicht mit `scripts/asc-support-products`; keine Käufe zur Prüfung einreichen, den Hinweis für die Prüfung der Käufe (unten) nicht eintragen.
+- **Store-Texte ohne Unterstützung:** Beschreibung, Untertitel, Werbetext, „Neu in dieser Version“ und Bildschirmfotos nennen weder die Unterstützung noch Käufe, kein Bild der Seite „Unterstützen“. „Kostenlos“ bleibt.
+- **Händlerstatus nach dem Digital Services Act:** für 1.0 „kein Händler“. Das trägt der Nutzer selbst in App Store Connect ein. Die Händlerangaben im Abschnitt „Impressum und Support-URL“ gelten erst, wenn eine Version Käufe bringt.
+- **Nutzungsbedingungen:** Ohne Abo braucht die Beschreibung keinen Link zur EULA.
+- **„App weiterempfehlen“** steht nur auf der Seite „Unterstützen“ und ist in 1.0 nicht zu sehen; `APP_STORE_URL` kann trotzdem auf die Seite der App zeigen, für später.
+- **Später:** `isOffered = true` (eine Zeile, `Features/Support/SupportAvailability.swift`), dann gilt alles in diesem Abschnitt wieder.
+
+Was folgt, gilt für die Version, die die Unterstützung bringt.
+
 Entschieden am 24.11., 27.11. und 01.12.2026 (Plan „Phase 24“). Die Käufe schalten nichts frei; das Abo bekommt als Dank das Abzeichen „Unterstützer“, ein goldenes Herz auf der Zeiten-Seite und ein goldenes App-Icon (Richtlinie 3.1.2 (a) und (c)). Vertrag „Paid Apps“ vom Nutzer am 01.12.2026 abgeschickt.
 
 | | Produkt-ID | Typ | Preis |
@@ -68,13 +79,13 @@ Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers vol
 
 ## Impressum und Support-URL (Phase 25, Spec § 16)
 
-Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
+Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). Version 1.0 kommt ohne Käufe (Phase 26); das Impressum bleibt in der App und auf der Store-Seite. In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
 
 - **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Online seit dem 01.12.2026: mit Phase 25 nach der Abnahme gepusht („Erst mit Phase 25“, dann „Ja, pushen“).
 - **Beschreibung:** als letzte Zeile die Adresse des Impressums.
   - Deutsch: `Impressum: https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
   - Englisch: `Legal notice (Impressum): https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
-- **Händlerangaben** nach dem Digital Services Act (Status „Händler“): dieselbe Anschrift, Telefonnummer und E-Mail wie im Impressum. Sie trägt der Inhaber selbst in App Store Connect ein; Apple prüft Telefon und E-Mail mit Codes.
+- **Händlerangaben** nach dem Digital Services Act (Status „Händler“): dieselbe Anschrift, Telefonnummer und E-Mail wie im Impressum. Für Version 1.0 ohne Käufe gilt „kein Händler“ (Phase 26, oben unter „In-App-Käufe“); die Angaben hier erst mit der Version, die Käufe bringt. Sie trägt der Inhaber selbst in App Store Connect ein; Apple prüft Telefon und E-Mail mit Codes.
 - **Ändert sich eine Angabe,** ändern sich die App (`Imprint`), der Prototyp (`IMPRINT`), `docs/IMPRESSUM.md` und die Händlerangaben zusammen.
 
 ## Exportkontrolle

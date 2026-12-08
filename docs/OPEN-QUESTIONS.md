@@ -2,7 +2,7 @@
 
 Hier steht, was für die erste Beta und vor dem App Store noch fehlt, was eine Entscheidung braucht und was entschieden ist. Darunter steht je Phase, was die App annimmt und wo sie von den Referenzbildern abweicht. Die offenen Designfragen der Spec selbst stehen in `design/prayer-times-design-spec.md` § 6.
 
-Stand: 01.12.2026, spät abends: Phase 25 (Impressum nach § 5 DDG, Spec v0.17 § 16) ist gebaut auf `claude/intelligent-mcnulty-440f78` (ab `main` = `fc37785`) und am selben Abend abgenommen („Abnehmen“), auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht; damit ist `docs/IMPRESSUM.md` online (Entscheidungen unter „Impressum“, Annahmen unten). Davor am selben Abend: Phase 24 (Unterstützen mit Zahlung, Spec v0.16 § 15) ist gebaut auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`) und am selben Abend abgenommen („Abnehmen“, nach „Erst ansehen“ im Simulator); auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht, zusammen mit Phase 21 (Annahmen unten); dazu sind die Rechte der Vers-Übersetzungen nachgetragen. Davor am selben Tag: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen, per Fast-Forward in `main` gebracht und mit Phase 24 gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
+Stand: 08.12.2026, abends: Phase 26 (Vaqt 1.0 ohne Käufe, Spec v0.18 § 15.6) ist gebaut auf `claude/eager-euclid-0f6029` (ab `main` = `475f141`) und wartet auf die Abnahme; ein Schalter (`SupportAvailability.isOffered = false`) blendet die Unterstützung aus (Entscheidungen unter „1.0 ohne Käufe“, Annahmen unten). Davor, 01.12.2026, spät abends: Phase 25 (Impressum nach § 5 DDG, Spec v0.17 § 16) ist gebaut auf `claude/intelligent-mcnulty-440f78` (ab `main` = `fc37785`) und am selben Abend abgenommen („Abnehmen“), auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht; damit ist `docs/IMPRESSUM.md` online (Entscheidungen unter „Impressum“, Annahmen unten). Davor am selben Abend: Phase 24 (Unterstützen mit Zahlung, Spec v0.16 § 15) ist gebaut auf `claude/phase-24-unterstuetzen-f2635d` (ab `main` = `0f5c455`) und am selben Abend abgenommen („Abnehmen“, nach „Erst ansehen“ im Simulator); auf „Ja, nach main“ per Fast-Forward in `main` gebracht und auf „Ja, pushen“ gepusht, zusammen mit Phase 21 (Annahmen unten); dazu sind die Rechte der Vers-Übersetzungen nachgetragen. Davor am selben Tag: Phase 21 (Apple Watch, die App, Spec v0.15 § 14) ist gebaut auf `claude/phase-21-watch-1dec56`, am selben Tag abgenommen, per Fast-Forward in `main` gebracht und mit Phase 24 gepusht (Annahmen unten). Davor 26.11.2026, Golden Beta 0.9.1 (Build 7): In `main` zusammengeführt sind Phase 19 (CarPlay-Widgets, StandBy und Live-Aktivität „klein“, Spec § 12), Phase 20 (App-Icon, Spec § 13) und der Hotfix „App weiterempfehlen“ (Absturz beim Teilen mit einer anderen Grundfarbe als Petrol, `ba8782c`); Phase 19 und 20 abgenommen am 26.11.2026. Build 0.9.1 (7) und (8) sind bei „Intern“; für „Extern“ ist Build 8 zur Beta-App-Prüfung eingereicht („Waiting for Review“, Build 7 dafür zurückgezogen; bis dahin haben die externen Tester Build 0.1.0 (5)). Davor Phase 18 (Verse und Adhan, Spec § 11.1–11.2, mit dem Nachtrag Klang, Stil, Rechtsschule und Onboarding, Spec § 11.3–11.7), abgenommen am 25.11.2026. Dazu der Nachtrag zu Phase 20: eigene Symbole statt SF Symbols im Icon (Spec v0.14 § 13.1), am 26.11.2026 abgenommen („Ja, Build 8“) und per Fast-Forward in `main` (`fdbffd1`); daraus Build 0.9.1 (8).
 
 ## Für die erste Beta
 
@@ -71,6 +71,20 @@ Nach den Vorschlägen vom 24.11.2026 (Prototyp https://claude.ai/artifact/QM1rUz
 | Erinnerung | „Banner in der App (Empfohlen)“; „Mit laufendem Abo nie. Das erste Mal 10 Tage nach dem ersten Start. Nach einer einmaligen Unterstützung 180 Tage Ruhe, danach wieder alle 10 Tage.“ (01.12.2026) | `SupportReminder` (PrayerCore) |
 | Nutzungsbedingungen | „Apples Standard-EULA (Empfohlen)“ (01.12.2026) | Link unter „Monatlich unterstützen“ |
 | Produkte anlegen | „Skript mit API-Schlüssel (Empfohlen)“ (01.12.2026) | Schlüssel und `.p8` legt der Nutzer an, außerhalb des Repos; das Skript legt erst nach seinem Go an |
+
+## 1.0 ohne Käufe, entschieden am 08.12.2026
+
+Entscheidung des Nutzers am 08.12.2026: 1.0 ohne Käufe, die Unterstützung kommt später. Beschreibung in Spec § 15.6, Bau in Phase 26 (Plan per Auswahl am 08.12.2026 freigegeben). Der Code von Phase 24 bleibt; ein Schalter blendet die Unterstützung aus.
+
+| Frage | Antwort des Nutzers | Umsetzung |
+|---|---|---|
+| Unterstützung in 1.0? | „1.0 ohne Kauf“ (08.12.2026) | Phase 26; das Release von 1.0 wartet nicht mehr auf die Käufe |
+| Wie sieht der Schalter aus? | „Swift-Konstante (Empfohlen)“ | `SupportAvailability.isOffered = false` (`Features/Support/SupportAvailability.swift`); später genügt `true` |
+| Text von Schritt 5 des Onboardings | „A: vollständig, für alle (Empfohlen)“: „{app} ist kostenlos und bleibt es – vollständig und für alle.“ | `ob4BodyNoSupport` in 16 Sprachen; mit Unterstützung wieder `ob4Body` |
+| „App weiterempfehlen“ (nur auf der Seite „Unterstützen“) | „Fällt mit weg (Empfohlen)“ | keine neue Zeile; der Link ist in 1.0 nicht zu sehen |
+| Händlerstatus nach dem Digital Services Act | „kein Händler“ für 1.0; trägt der Nutzer selbst in App Store Connect ein | `docs/APP-STORE.md` („In-App-Käufe“) |
+| Produkte in App Store Connect | nicht anlegen | `scripts/asc-support-products` bleibt ungenutzt |
+| Bauen | „Go, so bauen (Empfohlen)“ | Phase 26, Zweig `claude/eager-euclid-0f6029` |
 
 ## Impressum, entschieden am 01.12.2026
 
@@ -260,7 +274,7 @@ Offen bzw. Annahmen:
 
 ## Vor dem App Store
 
-- **„App weiterempfehlen“** zeigt seit dem 18.11.2026 auf die Einladung zu TestFlight (`APP_STORE_URL` in project.yml, Wunsch des Nutzers). Vor dem App Store die Seite der App eintragen: `https://apps.apple.com/app/id6835351684`. `scripts/check-archive` weist auf den TestFlight-Link hin und lehnt die Platzhalter-Kennung `id0000000000` ab.
+- **„App weiterempfehlen“** zeigt seit dem 18.11.2026 auf die Einladung zu TestFlight (`APP_STORE_URL` in project.yml, Wunsch des Nutzers). Vor dem App Store die Seite der App eintragen: `https://apps.apple.com/app/id6835351684`. `scripts/check-archive` weist auf den TestFlight-Link hin und lehnt die Platzhalter-Kennung `id0000000000` ab. In Version 1.0 ist der Link nicht zu sehen: Er steht nur auf der Seite „Unterstützen“, die Phase 26 ausblendet.
 
 **Inhalte und Rechte**
 
@@ -285,6 +299,7 @@ Offen bzw. Annahmen:
 
 **Unterstützen mit Zahlung** (Phase 24, Spec § 15)
 
+- **Version 1.0 ohne Käufe** (Phase 26, Spec § 15.6, oben „1.0 ohne Käufe“): Die Unterstützung ist ausgeblendet. Für 1.0 keine Produkte anlegen, Händlerstatus „kein Händler“, in den Store-Texten kein Hinweis auf die Unterstützung. Die folgenden Punkte gelten erst für die Version, die die Käufe bringt.
 - **Produkte anlegen:** mit dem Skript für App Store Connect, erst nach dem Go des Nutzers; die 13 hohen Stufen (ab 1 499,99 €) erst nach Apples Freigabe hoher Preispunkte (Antrag stellt der Nutzer). Danach die Anzeigenamen in allen Sprachen, die Bildschirmfotos und den Hinweis für die Prüfung eintragen (`docs/APP-STORE.md`).
 - **Länder der Käufe:** Laut Anhang B zum Vertrag (Stand 18.11.2026) führt Apple die Umsatzsteuer der Kunden nicht in allen Ländern selbst ab, darunter Pakistan, Jordanien, Kuwait, Katar, Algerien, Tunesien, Irak und Libanon; für Brasilien gilt laut Anhang C dasselbe. Zu entscheiden: Käufe überall anbieten oder nur in den Ländern aus Anhang B (die App selbst bleibt überall). Die Frage gehört zum Steuerberater, zusammen mit der Umsatzsteuer auf die Auszahlungen aus Irland (Anhang C, Abschnitt 16).
 - **Händlerstatus nach dem Digital Services Act:** in App Store Connect festlegen (der Nutzer entscheidet; als Händler erscheinen Adresse und Kontakt im EU-App-Store). Seit dem 01.12.2026: als Händler, mit derselben Anschrift und Telefonnummer wie im Impressum (unten); eintragen tut der Nutzer selbst.
@@ -649,6 +664,33 @@ Die Berliner Mock-Zeiten passen eher zum 6./7. November. Die übrigen vier Städ
 | Ausrichtung | „Ja, so lassen“ | nur Hochformat. Phase 10: Die Info.plist bleibt so; auf dem inneren Display des iPhone Duo zeigt iOS die App trotzdem quer und hoch (siehe „Annahmen in Phase 10“). |
 | Nachholen | „Ja, so lassen“ | Die App startet leer: kein Zeitraum, nichts offen, 5 Gebete pro Tag, ohne Witr. `iphone/60` und `61` zeigen die Beispielzahlen des Prototyps; die gibt es nur in DEBUG (`QadaLedger.prototypeSample`). Annahme für Phase 6: Mit `-debugFixtureTimes` zeigt die Seite sie. |
 | JAKIM und Kemenag | „Ja, so lassen“ | reine Winkel 20°/18°. Vor der Veröffentlichung gegen offizielle Tabellen zu prüfen, siehe oben. |
+
+## Annahmen in Phase 26
+
+Gebaut am 08.12.2026 auf `claude/eager-euclid-0f6029` (ab `main` = `475f141`), Spec v0.18 § 15.6. Abgleich im Simulator (iPhone 18 Pro, iOS 27.2) in `docs/REFERENCE-CHECK.md`.
+
+### Was mit den Referenzbildern übereinstimmt
+- **Onboarding Schritt 5** (`iphone/06-onboarding-5-free`): der Text ohne den Satz zu Einstellungen › Unterstützen; Herz, Titel, Chips und Knopf wie bisher.
+- **Einstellungen** (`70`, `71-settings-middle`, `72-settings-bottom`): Nach „Mitteilungen“ folgt direkt „Über“; die Gruppe „Vaqt unterstützen“ fehlt, auch im Baum der Bedienungshilfen.
+- **Stil** (`87-settings-style`) ohne den Schalter „Goldenes App-Icon“, **Zeiten-Seite** (`10`) ohne Erinnerung und Herz.
+- **Gegenprobe:** Mit `-debugSupport` sind Erinnerung (`28`), Herz, Zeile und der Text mit dem Verweis wieder da; die Bilder von Phase 24 bleiben damit prüfbar.
+
+### Was abweicht und bleibt
+- **Umbruch in Schritt 5:** Die App bricht nach „es –“ um, das Bild nach „vollständig“ – SF Pro läuft breiter als die Schrift der Referenzbilder, wie in allen Phasen.
+- **Lizenzen:** Zwischen „Impressum“ und „Version“ steht in der App weiter „Lizenzen“ (seit Phase 13 nur in der App).
+
+### Annahmen in der Umsetzung
+- **Der Schalter** ist eine Konstante im Paket Features (`SupportAvailability.isOffered`), keine Build-Einstellung (Auswahl des Nutzers). Er gilt für Release und DEBUG gleich; nur `-debugSupport` und `-debugTab support` schalten die Unterstützung in DEBUG trotzdem ein. `-debugTab support` ohne Mock-Zeiten nimmt wie vorher den App Store, damit der Test mit `App/Support.storekit` in Xcode bleibt.
+- **Was am Store hängt:** Die App fragt nicht die Konstante an vielen Stellen, sondern ob es einen `SupportStore` gibt. Zeile, Seite, Erinnerung, Herz, Abzeichen, Schalter „Goldenes App-Icon“ und der Text von Schritt 5 folgen ihm; deshalb zeigt ein DEBUG-Build mit `-debugSupport` auch wieder `ob4Body`.
+- **Goldenes Icon:** Ohne Store schaltet die App ein gespeichertes `supporterIcon` beim Start aus. Das gibt es nur aus Entwicklungs-Builds von Phase 24; keine ausgelieferte Version hatte Käufe.
+- **Erinnerung:** Ohne Store merkt sich die App keinen ersten Start. Kommt die Unterstützung mit einer späteren Version, zählen die 10 Tage ab deren erstem Start (Spec § 15.4: „first launch of a version with this feature“).
+- **Was im Paket bleibt:** der Code von Phase 24 mit Tests, das goldene Icon `AppIcon-supporter` (eins der 24 alternativen Icons, unsichtbar ohne Abo), die Texte der Unterstützung im Katalog und `scripts/asc-support-products`. `App/Support.storekit` gehört nur zum Schema in Xcode, nicht ins Paket der App.
+- **„App weiterempfehlen“** fällt mit der Seite weg (Auswahl des Nutzers); `APP_STORE_URL` bleibt in `project.yml`, für später.
+- **Lizenzhinweis der Vers-Übersetzungen:** „including with voluntary purchases“ bleibt; er beschreibt die Zusage der Rechteinhaber, nicht die App.
+- **Texte:** `ob4BodyNoSupport` auf Deutsch, Türkisch, Englisch und Spanisch geschrieben, die zwölf Sprachen ab Französisch als Entwurf („Needs Review“), gebaut aus dem ersten und letzten Teil der bisherigen Übersetzung von `ob4Body`.
+
+### Was sich im Simulator nicht prüfen lässt
+- App Store Connect: dass für 1.0 keine Käufe angelegt sind und der Händlerstatus „kein Händler“ gilt – das trägt der Nutzer ein.
 
 ## Annahmen in Phase 25
 

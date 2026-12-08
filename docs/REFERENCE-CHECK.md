@@ -1,5 +1,20 @@
 # Schlussabgleich der Referenzbilder
 
+## Phase 26 (08.12.2026, Unterstützung in 1.0 ausgeblendet, Spec v0.18 § 15.6)
+
+Neu aus dem Prototyp (Start mit `S.supportOn: false`): `iphone/06-onboarding-5-free` und `72-settings-bottom` (je hell und dunkel), `71-settings-middle`. Die Bilder der Unterstützung (`28`, `29`, `72-settings-bottom-supporter`, `83-settings-support-*`, `87-settings-style-supporter`) entstehen mit `supportOn: true` und sind Pixel für Pixel gleich geblieben; alle 177 Zustände alt gegen neu verglichen, sonst nur Rauschen (`system/99` rund 3900 Pixel, ein zweiter Lauf 20). Die App im Simulator (iPhone 18 Pro, iOS 27.2) mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25`, ohne `-debugSupport`; Ausgaben in `screenshots-out/phase-26/` (nicht versioniert).
+
+| Bild | Befehl | Ergebnis |
+|---|---|---|
+| `iphone/06-onboarding-5-free` | `-debugOnboarding 5` (`WAIT=20 scripts/compare-settings 06`) | stimmt – „Vaqt ist kostenlos und bleibt es – vollständig und für alle.“; der Umbruch liegt ein Wort früher („es – / vollständig“), weil SF Pro breiter läuft als die Schrift des Bilds |
+| `iphone/70-settings` | `-debugTab settings` (`compare-settings 70`) | stimmt wie bisher |
+| `iphone/71-settings-middle`, `72-settings-bottom` | UI-Skript `iphone-71-72-settings.txt`, `compare-settings 71 72` | stimmt – nach „Mitteilungen“ folgt direkt „Über“, keine Gruppe „Vaqt unterstützen“ (auch im Baum der Bedienungshilfen); dazwischen wie seit Phase 13 „Lizenzen“, das es nur in der App gibt |
+| `iphone/87-settings-style` | UI-Skript `phase-26-no-support.txt` (`-debugTab style`) | stimmt – kein Schalter „Goldenes App-Icon“; „Gold“ steht nur als Grundfarbe in der Fußzeile |
+| `iphone/10-home-asr-active` | `-debugTab today` | stimmt – keine Erinnerung, kein goldenes Herz in der Leiste |
+| Gegenprobe `28`, Schritt 5 | dieselben Starts mit `-debugSupport reminder` bzw. `ready` | stimmt – Erinnerung oben auf der Zeiten-Seite, Schritt 5 wieder mit „… unter Einstellungen › Unterstützen …“ |
+| StoreKit | `log stream` (Prozess „Gebetszeiten“, `storekit`), ohne Mock-Zeiten | mit `-debugTab support` (App Store) sofort Zeilen von `com.apple.storekit` und die Verbindung zu `storekitd`; ohne Unterstützung in 25 s keine einzige |
+| Release-Build | Konfiguration Release für den Simulator, frisch installiert, Standort erlaubt; UI-Skript `phase-26-release.txt` mit `log stream` | stimmt – „Überspringen“ führt zu Schritt 5 mit dem Text ohne den Satz zu „Unterstützen“; Zeiten-Seite (Berlin, echte Zeiten) ohne Erinnerung und Herz; Einstellungen bis unten ohne die Gruppe; in den Bäumen der Bedienungshilfen kein „unterstützen“. Im Protokoll keine Zeile von `com.apple.storekit` und keine Verbindung zu `storekitd`; gelesen wird nur das Bedienungshilfen-Bundle `StoreKitFramework.axbundle`, das der UI-Test für jedes gelinkte Framework lädt |
+
 ## Phase 25 (01.12.2026, Impressum, Spec v0.17 § 16)
 
 Neu aus dem Prototyp: `iphone/89-settings-imprint` (hell und dunkel); wegen der neuen Zeile unter „Über“ neu `72-settings-bottom` und `72-settings-bottom-supporter` (je hell und dunkel). Die übrigen Zustände aus dem Prototyp von `main` und aus dem neuen aufgenommen und Pixel für Pixel verglichen: 124 von 175 gleich, die übrigen nur mit dem Rauschen der Aufnahme. Die App im Simulator (iPhone 18 Pro, iOS 27.2) mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25`.

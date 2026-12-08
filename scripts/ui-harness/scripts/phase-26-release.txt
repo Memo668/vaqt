@@ -1,0 +1,27 @@
+# Phase 26 (Spec § 15.6): der Release-Build ohne Unterstützung. Vorher: App deinstallieren, den Release-Build
+# installieren, Standort erlauben und setzen (simctl privacy … grant location, simctl location … set) – die
+# Debug-Argumente wirken im Release-Build nicht, die App startet wie nach dem Laden aus dem App Store.
+#   Onboarding: „Überspringen“ führt zu Schritt 5 „Kostenlos. Ohne Werbung.“ – ohne den Satz zu „Unterstützen“
+launch -AppleLanguages (de) -AppleLocale de_DE
+wait 12
+shot {OUT}/release-onboarding-1.png
+taplabel Überspringen
+wait 3
+shot {OUT}/release-onboarding-5.png
+dump {OUT}/release-onboarding-5-tree.txt
+#   Zeiten-Seite: keine Erinnerung, kein goldenes Herz in der Leiste
+taplabel Los geht’s
+wait 6
+shot {OUT}/release-today.png
+dump {OUT}/release-today-tree.txt
+#   Einstellungen bis unten: keine Gruppe „Vaqt unterstützen“
+taplabel Einstellungen
+wait 3
+shot {OUT}/release-settings-top.png
+drag 201 750 201 150
+drag 201 750 201 150
+drag 201 750 201 150
+wait 2
+shot {OUT}/release-settings-bottom.png
+dump {OUT}/release-settings-bottom-tree.txt
+alive 2
