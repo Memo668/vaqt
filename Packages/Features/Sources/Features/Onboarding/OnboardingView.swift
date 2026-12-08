@@ -166,10 +166,6 @@ struct OnboardingView: View {
     }
 }
 
-/// Die Wahl der Rechtsschule im Onboarding (`.ob-pick`, Spec § 11.5): eine Kapsel mit der gewählten Schule und
-/// dem Doppelpfeil, die ein Menü mit den vier Schulen öffnet – ein `Picker` im Menü, die gewählte mit Haken. Die
-/// Kapsel ist ein eigenes Etikett des Menüs, damit sie aussieht wie im Prototyp (Füllung `--fill-3`, 44 pt hoch,
-/// Schrift halbfett); der `Picker` mit `.pickerStyle(.menu)` zeigte nur Text in Akzentfarbe.
 extension OnboardingView {
 
     /// Der Text von Schritt 5 „Kostenlos. Ohne Werbung.“ (Spec § 9.9): mit Unterstützung der Hinweis auf Einstellungen ›
@@ -180,6 +176,10 @@ extension OnboardingView {
     }
 }
 
+/// Die Wahl der Rechtsschule im Onboarding (`.ob-pick`, Spec § 11.5): eine Kapsel mit der gewählten Schule und
+/// dem Doppelpfeil, die ein Menü mit den vier Schulen öffnet – ein `Picker` im Menü, die gewählte mit Haken. Die
+/// Kapsel ist ein eigenes Etikett des Menüs, damit sie aussieht wie im Prototyp (Füllung `--fill-3`, 44 pt hoch,
+/// Schrift halbfett); der `Picker` mit `.pickerStyle(.menu)` zeigte nur Text in Akzentfarbe.
 private struct MadhabMenu: View {
     @Binding var selection: Madhab
 
