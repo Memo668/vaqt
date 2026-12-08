@@ -185,7 +185,8 @@ struct AppContent: View {
         _settingsModel = State(initialValue: SettingsModel(
             settings: settings, today: today, navigation: navigation,
             timesSource: environment.timesSource, notificationAuthorizer: environment.notificationAuthorizer,
-            sourceCodeURL: AppInfo.sourceCodeURL, appStoreURL: AppInfo.appStoreURL, version: AppInfo.version,
+            sourceCodeURL: AppInfo.sourceCodeURL, websiteURL: AppInfo.websiteURL, appStoreURL: AppInfo.appStoreURL,
+            version: AppInfo.version,
             appIcons: AppIconSwitcher(target: environment.appIcons.make())
         ))
         _onboarding = State(initialValue: OnboardingModel(navigation: navigation, today: today, notifications: notifications))
@@ -297,6 +298,12 @@ enum AppInfo {
     /// Adresse des Quellcodes (`SourceCodeURL`, gefüllt aus `SOURCE_CODE_URL` in project.yml).
     static var sourceCodeURL: URL? {
         (Bundle.main.object(forInfoDictionaryKey: "SourceCodeURL") as? String)
+            .flatMap { $0.isEmpty ? nil : URL(string: $0) }
+    }
+
+    /// Adresse der Website (`WebsiteURL`, gefüllt aus `WEBSITE_URL` in project.yml; Phase 26, Spec § 17).
+    static var websiteURL: URL? {
+        (Bundle.main.object(forInfoDictionaryKey: "WebsiteURL") as? String)
             .flatMap { $0.isEmpty ? nil : URL(string: $0) }
     }
 

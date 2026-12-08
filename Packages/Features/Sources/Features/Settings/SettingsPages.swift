@@ -215,6 +215,12 @@ struct SettingsPage: View {
 
     private var aboutSection: some View {
         Section {
+            // Spec § 17 (Phase 26): die Website zuerst, dann der Quellcode. Kein Hinweis auf Unterstützen oder Bezahlen
+            // (App Review 3.1.1).
+            if let url = model.websiteURL {
+                ExternalLinkRow(L10n.website, detail: SettingsModel.websiteDetail(for: url), destination: url)
+                    .listRowMetrics()
+            }
             if let url = model.sourceCodeURL {
                 ExternalLinkRow(L10n.source, detail: L10n.sourceSub, destination: url)
                     .listRowMetrics()

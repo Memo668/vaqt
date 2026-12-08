@@ -48,6 +48,15 @@ struct SettingsModelTests {
 
     // MARK: - Startseite
 
+    @Test("Website (Spec § 17): Untertitel ist die Adresse ohne Protokoll; ohne Adresse keine Zeile")
+    func website() throws {
+        #expect(SettingsModel.websiteDetail(for: try #require(URL(string: "https://vaqt.online"))) == "vaqt.online")
+        #expect(SettingsModel.websiteDetail(for: try #require(URL(string: "https://www.vaqt.online/"))) == "vaqt.online")
+        // Im Test gibt es die Info.plist der App nicht: keine Adresse, also keine Zeile – wie beim Quellcode.
+        #expect(fixture().model.websiteURL == nil)
+        #expect(AppInfo.websiteURL == nil)
+    }
+
     @Test("die Werte der Startseite sind die von iphone/70")
     func rootValues() throws {
         let model = fixture().model
