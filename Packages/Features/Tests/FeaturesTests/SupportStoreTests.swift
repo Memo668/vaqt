@@ -240,14 +240,16 @@ struct SupportStoreTests {
         let reminder = SupportStore(setup: try setup("reminder"), clock: TestClock(start))
         await reminder.start()
         #expect(reminder.isReminderDue(at: start))
-        // Ohne -debugSupport mit Mock-Zeiten: Mock-Preise, nichts fällig.
+        // Ohne -debugSupport mit Mock-Zeiten: Mock-Preise, nichts fällig – sobald die Unterstützung angeboten wird
+        // (Phase 26: in 1.0 nicht, siehe `SupportAvailabilityTests`).
         let plain = SupportStore(
-            setup: try #require(LaunchOptions(arguments: ["-debugFixtureTimes"]).supportSetup(now: start)), clock: TestClock(start)
+            setup: try #require(LaunchOptions(arguments: ["-debugFixtureTimes"]).supportSetup(now: start, offered: true)),
+            clock: TestClock(start)
         )
         await plain.start()
         #expect(!plain.isReminderDue(at: start))
         // Ohne beides: der App Store.
-        #expect(LaunchOptions(arguments: []).supportSetup(now: start) == nil)
+        #expect(LaunchOptions(arguments: []).supportSetup(now: start, offered: true)?.backend == .storeKit)
     }
 
     @Test("-debugSupport sub-gold schaltet das goldene Icon an; ein unbekannter Zustand wird gemeldet")
@@ -267,6 +269,8 @@ struct SupportStoreTests {
         #expect(AppIconPlanning.endsSupporterIcon(knowsSubscription: true, isSupporter: false))
         #expect(!AppIconPlanning.endsSupporterIcon(knowsSubscription: false, isSupporter: false))
         #expect(!AppIconPlanning.endsSupporterIcon(knowsSubscription: true, isSupporter: true))
+        // Phase 26 (Spec § 15.6): Ohne Unterstützung geht es immer aus.
+        #expect(AppIconPlanning.endsSupporterIcon(offersSupport: false, knowsSubscription: false, isSupporter: false))
     }
 
     @Test("Modell: goldenes Icon an, „Standard wiederherstellen“ lässt es stehen, das Ende des Abos schaltet es aus")
