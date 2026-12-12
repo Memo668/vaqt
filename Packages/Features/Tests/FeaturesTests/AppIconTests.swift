@@ -111,7 +111,7 @@ struct AppIconTests {
                 locale: Locale(identifier: "de_DE")
             ),
             navigation: AppNavigation(), timesSource: FixtureTimesSource(),
-            notificationAuthorizer: FixedNotificationAuthorizer(), sourceCodeURL: nil, version: "1.0 (1)",
+            notificationAuthorizer: FixedNotificationAuthorizer(), version: "1.0 (1)",
             locale: Locale(identifier: "de_DE"), appIcons: AppIconSwitcher(target: icons)
         )
         #expect(model.offersAppIconSwitch)

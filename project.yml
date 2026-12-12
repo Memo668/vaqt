@@ -28,11 +28,12 @@ settings:
     # Skripte über scripts/bundle-id, das Protokoll über die Bundle-ID der App.
     APP_BUNDLE_ID: de.mehmetyilmaz.gebetszeiten
     APP_GROUP_ID: group.de.mehmetyilmaz.gebetszeiten
-    # Adresse hinter Einstellungen › Quellcode („Open Source auf GitHub“), seit 16.11.2026 das öffentliche Repo.
-    SOURCE_CODE_URL: https://github.com/Memo668/vaqt
     # Adresse hinter Einstellungen › Über › Website (Phase 26, Spec § 17), dieselbe wie die Marketing-URL im App Store.
     # Leer gelassen, fehlt die Zeile.
     WEBSITE_URL: https://vaqt.online
+    # Adresse hinter Einstellungen › Über › Instagram (Phase 26, Teil C, Spec § 17): der Kanal @vaqt.online. Leer gelassen,
+    # fehlt die Zeile. Die Zeile „Quellcode“ (SOURCE_CODE_URL) ist seit dem 12.12.2026 entfallen.
+    INSTAGRAM_URL: https://www.instagram.com/vaqt.online/
     # Adresse hinter Einstellungen › Unterstützen › „App weiterempfehlen“. Während der Beta die öffentliche
     # Einladung zu TestFlight (entschieden am 18.11.2026); vor dem App Store die Seite der App eintragen,
     # https://apps.apple.com/app/id6835351684 (docs/OPEN-QUESTIONS.md, „Vor dem App Store“).
@@ -110,10 +111,10 @@ targets:
         # Die App Group, in deren UserDefaults die Einstellungen liegen (Features: SettingsStore),
         # damit Widgets und Live-Aktivität sie ab Phase 9 lesen können.
         AppGroupIdentifier: $(APP_GROUP_ID)
-        # Adresse hinter Einstellungen › Quellcode (Features: AppInfo.sourceCodeURL).
-        SourceCodeURL: $(SOURCE_CODE_URL)
         # Adresse hinter Einstellungen › Über › Website (Features: AppInfo.websiteURL, Phase 26).
         WebsiteURL: $(WEBSITE_URL)
+        # Adresse hinter Einstellungen › Über › Instagram (Features: AppInfo.instagramURL, Phase 26).
+        InstagramURL: $(INSTAGRAM_URL)
         # Adresse im App Store für „App weiterempfehlen“ (Features: AppInfo.appStoreURL).
         AppStoreURL: $(APP_STORE_URL)
         # Datenschutzerklärung beim Abo (Features: AppInfo.privacyPolicyURL), englisch und deutsch.

@@ -40,7 +40,7 @@ struct SettingsModelTests {
         let model = SettingsModel(
             settings: settings, today: today, navigation: navigation, timesSource: source,
             notificationAuthorizer: FixedNotificationAuthorizer(status: notifications),
-            sourceCodeURL: nil, version: "1.0 (1)", locale: Locale(identifier: "de_DE")
+            version: "1.0 (1)", locale: Locale(identifier: "de_DE")
         )
         today.refresh()
         return Fixture(settings: settings, today: today, navigation: navigation, model: model)
@@ -55,6 +55,14 @@ struct SettingsModelTests {
         // Im Test gibt es die Info.plist der App nicht: keine Adresse, also keine Zeile – wie beim Quellcode.
         #expect(fixture().model.websiteURL == nil)
         #expect(AppInfo.websiteURL == nil)
+    }
+
+    @Test("Instagram (Spec § 17): Untertitel ist der Kanal mit @; ohne Adresse keine Zeile")
+    func instagram() throws {
+        #expect(SettingsModel.instagramDetail(for: try #require(URL(string: "https://www.instagram.com/vaqt.online/"))) == "@vaqt.online")
+        #expect(SettingsModel.instagramDetail(for: try #require(URL(string: "https://instagram.com/vaqt.online"))) == "@vaqt.online")
+        #expect(fixture().model.instagramURL == nil)
+        #expect(AppInfo.instagramURL == nil)
     }
 
     @Test("die Werte der Startseite sind die von iphone/70")
@@ -259,7 +267,7 @@ struct SettingsModelTests {
         )
         let model = SettingsModel(
             settings: settings, today: today, navigation: AppNavigation(), timesSource: source,
-            notificationAuthorizer: FixedNotificationAuthorizer(), sourceCodeURL: nil, version: ""
+            notificationAuthorizer: FixedNotificationAuthorizer(), version: ""
         )
         #expect(model.todayTime(of: .dhuhr) == "")
         model.prepareTimes()

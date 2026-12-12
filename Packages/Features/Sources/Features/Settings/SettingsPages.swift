@@ -215,14 +215,14 @@ struct SettingsPage: View {
 
     private var aboutSection: some View {
         Section {
-            // Spec § 17 (Phase 26): die Website zuerst, dann der Quellcode. Kein Hinweis auf Unterstützen oder Bezahlen
-            // (App Review 3.1.1).
+            // Spec § 17 (Phase 26): die Website, dann Instagram – nur Links, kein Hinweis auf Unterstützen oder Bezahlen
+            // (App Review 3.1.1). Die Zeile „Quellcode“ ist seit dem 12.12.2026 entfallen.
             if let url = model.websiteURL {
                 ExternalLinkRow(L10n.website, detail: SettingsModel.websiteDetail(for: url), destination: url)
                     .listRowMetrics()
             }
-            if let url = model.sourceCodeURL {
-                ExternalLinkRow(L10n.source, detail: L10n.sourceSub, destination: url)
+            if let url = model.instagramURL {
+                ExternalLinkRow(L10n.instagram, detail: SettingsModel.instagramDetail(for: url), destination: url)
                     .listRowMetrics()
             }
             NavigationLink(value: SettingsRoute.privacy) {

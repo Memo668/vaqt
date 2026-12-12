@@ -285,7 +285,7 @@ struct SupportStoreTests {
                 locale: german
             ),
             navigation: AppNavigation(), timesSource: FixtureTimesSource(),
-            notificationAuthorizer: FixedNotificationAuthorizer(), sourceCodeURL: nil, version: "1.0 (1)",
+            notificationAuthorizer: FixedNotificationAuthorizer(), version: "1.0 (1)",
             locale: german, appIcons: AppIconSwitcher(target: icons)
         )
         model.setAccent(.ocean)

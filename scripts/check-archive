@@ -205,10 +205,15 @@ project_id="$("$ROOT/scripts/bundle-id")"
 case "$app_id" in
   com.example.*) note "Bundle-ID und App Group sind noch Platzhalter ($app_id, $group); die echten kommen mit dem Konto (project.yml)" ;;
 esac
-source_url="$(value "$INFO" SourceCodeURL)"
-case "$source_url" in
-  *example.com*) note "Link „Quellcode“ ist noch ein Platzhalter ($source_url; SOURCE_CODE_URL in project.yml)" ;;
-esac
+# Links unter Einstellungen › Über (Phase 26, Spec § 17): Website und Instagram; die Zeile „Quellcode“ ist entfallen.
+for key in WebsiteURL InstagramURL; do
+  link="$(value "$INFO" "$key")"
+  case "$link" in
+    https://*) ok "Link $key: $link" ;;
+    *) note "Link $key fehlt oder ist kein https (${link:-leer}; project.yml) – dann fehlt die Zeile unter „Über“" ;;
+  esac
+done
+[ -z "$(value "$INFO" SourceCodeURL)" ] || fail "SourceCodeURL steht noch in der Info.plist – die Zeile „Quellcode“ ist seit Phase 26 entfallen"
 # „App weiterempfehlen“ darf nicht auf eine App-Kennung zeigen, die es nicht gibt (Sicherheitsprüfung vom 17.11.2026).
 share_url="$(value "$INFO" AppStoreURL)"
 case "$share_url" in

@@ -24,10 +24,10 @@ public final class SettingsModel {
     /// Wechselt das App-Icon passend zum Stil (Spec § 13.2).
     @ObservationIgnored private let appIcons: AppIconSwitcher
 
-    /// Adresse hinter „Quellcode“; `nil`, solange keine eingetragen ist.
-    public let sourceCodeURL: URL?
     /// Adresse hinter „Website“ (Phase 26, Spec § 17); ohne Adresse fehlt die Zeile.
     public let websiteURL: URL?
+    /// Adresse hinter „Instagram“ (Phase 26, Teil C, Spec § 17); ohne Adresse fehlt die Zeile.
+    public let instagramURL: URL?
     /// Adresse der App im App Store – was „App weiterempfehlen“ teilt; ohne Adresse fehlt der Knopf.
     public let appStoreURL: URL?
     /// „1.0 (1)“ – Version und Build der App.
@@ -41,7 +41,7 @@ public final class SettingsModel {
     init(
         settings: SettingsStore, today: TodayModel, navigation: AppNavigation,
         timesSource: any PrayerTimesSource, notificationAuthorizer: any NotificationAuthorizing,
-        sourceCodeURL: URL?, websiteURL: URL? = nil, appStoreURL: URL? = nil, version: String, locale: Locale = L10n.locale,
+        websiteURL: URL? = nil, instagramURL: URL? = nil, appStoreURL: URL? = nil, version: String, locale: Locale = L10n.locale,
         appIcons: AppIconSwitcher = AppIconSwitcher(target: FixedAlternateIcons())
     ) {
         self.settings = settings
@@ -49,8 +49,8 @@ public final class SettingsModel {
         self.navigation = navigation
         self.timesSource = timesSource
         self.notificationAuthorizer = notificationAuthorizer
-        self.sourceCodeURL = sourceCodeURL
         self.websiteURL = websiteURL
+        self.instagramURL = instagramURL
         self.appStoreURL = appStoreURL
         self.version = version
         self.locale = locale
@@ -61,6 +61,12 @@ public final class SettingsModel {
     nonisolated static func websiteDetail(for url: URL) -> String {
         guard let host = url.host(), !host.isEmpty else { return url.absoluteString }
         return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+
+    /// Der Untertitel der Zeile „Instagram“: der Name des Kanals mit „@“ (`@vaqt.online`, nicht übersetzt).
+    nonisolated static func instagramDetail(for url: URL) -> String {
+        guard let name = url.pathComponents.first(where: { $0 != "/" }), !name.isEmpty else { return url.absoluteString }
+        return "@" + name
     }
 
     private var location: PlaceModel { today.location }

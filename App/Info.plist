@@ -49,6 +49,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>InstagramURL</key>
+	<string>$(INSTAGRAM_URL)</string>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Damit der Wecker zu Fadschr auch im Stummmodus und bei Fokus klingelt.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
@@ -59,8 +61,6 @@
 	<string>$(PRIVACY_POLICY_URL)</string>
 	<key>PrivacyPolicyURLGerman</key>
 	<string>$(PRIVACY_POLICY_URL_DE)</string>
-	<key>SourceCodeURL</key>
-	<string>$(SOURCE_CODE_URL)</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
