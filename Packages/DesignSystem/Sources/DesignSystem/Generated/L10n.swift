@@ -427,10 +427,6 @@ public enum L10n {
     public static var language: String { text("language") }
     /// „Über“
     public static var secAbout: String { text("secAbout") }
-    /// „Quellcode“
-    public static var source: String { text("source") }
-    /// „Open Source auf GitHub“
-    public static var sourceSub: String { text("sourceSub") }
     /// „Datenschutz“
     public static var privacy: String { text("privacy") }
     /// „Keine Daten erhoben“
@@ -447,8 +443,6 @@ public enum L10n {
     public static var privacyBody2: String { text("privacyBody2") }
     /// „App-Store-Datenschutzangabe: „Keine Daten erfasst“.“
     public static var privacyBody3: String { text("privacyBody3") }
-    /// „Öffnet github.com/… (Prototyp)“
-    public static var linkToast: String { text("linkToast") }
     /// „Öffnet die iOS-Einstellungen (Prototyp)“
     public static var settingsToast: String { text("settingsToast") }
     /// „Stadt wählen“
@@ -971,6 +965,8 @@ public enum L10n {
     public static func ob4BodyNoSupport(app: String) -> String { text("ob4BodyNoSupport", app) }
     /// „Website“
     public static var website: String { text("website") }
+    /// „Instagram“
+    public static var instagram: String { text("instagram") }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1185,8 +1181,6 @@ public enum L10n {
         "apDark",
         "language",
         "secAbout",
-        "source",
-        "sourceSub",
         "privacy",
         "privacyValue",
         "version",
@@ -1195,7 +1189,6 @@ public enum L10n {
         "privacyBody1",
         "privacyBody2",
         "privacyBody3",
-        "linkToast",
         "settingsToast",
         "citySheetTitle",
         "cancel",
@@ -1461,6 +1454,7 @@ public enum L10n {
         "imprint",
         "ob4BodyNoSupport",
         "website",
+        "instagram",
         "surah_2",
         "surah_13",
         "surah_20",

@@ -18,7 +18,7 @@ struct ImprintTests {
 
     @Test("E-Mail öffnet Mail, Telefon wählt die Nummer ohne Leerzeichen")
     func links() {
-        #expect(Imprint.emailURL.absoluteString == "mailto:vaqt@m-yilmaz.com")
+        #expect(Imprint.emailURL.absoluteString == "mailto:mail@vaqt.online")
         #expect(Imprint.phoneURL.absoluteString == "tel:+491705913978")
         #expect(Imprint.phone == "+49 170 5913978")
     }

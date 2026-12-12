@@ -25,7 +25,8 @@ struct CatalogSettings: View {
                     .padding(ListRowMetrics.insets)
                 ValueRowLabel(L10n.privacy, value: L10n.privacyValue)
                     .padding(ListRowMetrics.insets)
-                ExternalLinkRow(L10n.source, detail: L10n.sourceSub, destination: URL(string: "https://example.com")!)
+                // Seit Phase 26 (Spec § 17) die Website statt des Quellcodes.
+                ExternalLinkRow(L10n.website, detail: "vaqt.online", destination: URL(string: "https://example.com")!)
                     .padding(ListRowMetrics.insets)
                 ListLinkRow(L10n.previewAdhan, systemImage: "waveform") {}
                     .padding(ListRowMetrics.insets)

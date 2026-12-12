@@ -21,7 +21,7 @@ public enum Imprint {
     /// Kopf der zweiten Gruppe.
     public static let contact = "Kontakt"
     public static let emailLabel = "E-Mail"
-    public static let email = "vaqt@m-yilmaz.com"
+    public static let email = "mail@vaqt.online"
     public static let phoneLabel = "Telefon"
     /// Die Nummer, wie sie auf der Seite steht; gewählt wird sie ohne Leerzeichen (`phoneURL`).
     public static let phone = "+49 170 5913978"

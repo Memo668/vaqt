@@ -41,7 +41,7 @@ Settings
      ├─ Calculation: Method → searchable list · Asr → picker · High Latitude → picker · Minute Adjustments → steppers
      ├─ Notifications: Per Prayer → segmented pickers · Reminder Before → picker · Live Activity → picker (Off · 30 · 60 min before) · Sound → picker · Preview Adhan → Adhan sheet
      ├─ Appearance: Appearance → picker · Language → picker · Show Kerahat Times (Toggle, default on)
-     └─ About: Source Code ↗ · Privacy → page · Impressum → page (since v0.17, § 16) · Version   (footer: calculation disclaimer)
+     └─ About: Website ↗ · Instagram ↗ (since v0.18, § 17) · Privacy → page · Impressum → page (since v0.17, § 16) · Version   (footer: calculation disclaimer)
 
 Sheets: City search (.large, searchable) · Adhan player (.large)
 Outside the app: Widgets (small, medium, accessoryCircular, accessoryRectangular, accessoryInline; since v0.12 the small "Tagesbogen") · Live Activity (Lock Screen, Dynamic Island compact / minimal / expanded; since v0.12 "small" for CarPlay and the Apple Watch Smart Stack) · Local notifications (prayer + reminder) · StandBy and CarPlay show the small widgets without background (§ 12)
@@ -690,7 +690,7 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
 |---|---|
 | Name | Mehmet Zahit Yilmaz, as in `docs/DATENSCHUTZ.md` |
 | Address | Hauptstraße 4, 77855 Achern, Deutschland – the home address (01.12.2026) |
-| E-mail | vaqt@m-yilmaz.com, as in `docs/DATENSCHUTZ.md` |
+| E-mail | mail@vaqt.online, as in `docs/DATENSCHUTZ.md` (since 12.12.2026; before vaqt@m-yilmaz.com) |
 | Phone | +49 170 5913978 – own number for Vaqt, no premium-rate number (01.12.2026) |
 | VAT ID / W-IdNr. | none (01.12.2026); a line comes only once one exists |
 
@@ -706,16 +706,18 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
 
 ---
 
-## 17. Website (v0.18, Phase 26, decided 08./09.12.2026)
+## 17. Website and Instagram (v0.18, Phase 26, decided 08./09./12.12.2026)
 
 Wish of the product owner on 08.12.2026: a link to the website of Vaqt in the app. Placement decided on 09.12.2026 ("Über „Quellcode“").
-- **Row "Website"** (`website`, 16 languages) as the first row of Settings › Über, above "Quellcode": subline the address without protocol, `vaqt.online` (not translated), the arrow ↗ like "Quellcode"; tapping opens `https://vaqt.online` in the browser. In the app the address comes from `WEBSITE_URL` in project.yml; without it there is no row.
-- **No word about support, donations or payment** in the row or anywhere else that leads to the website: outside the US an app may not link or point to payment outside In-App Purchase (App Review Guideline 3.1.1). If the website ever offers payment, the link in the app has to be checked again.
+- **Row "Website"** (`website`, 16 languages) as the first row of Settings › Über: subline the address without protocol, `vaqt.online` (not translated), the arrow ↗; tapping opens `https://vaqt.online` in the browser. In the app the address comes from `WEBSITE_URL` in project.yml; without it there is no row.
+- **Row "Instagram"** (since 12.12.2026, wish of the product owner): the second row, after "Website". Title `instagram` – the brand name, "Instagram" in all 16 languages like `appName` –, subline the channel `@vaqt.online` (not translated), the arrow ↗; tapping opens `https://www.instagram.com/vaqt.online/` (Instagram app or browser). Only a link: no SDK, no embedded content, no Instagram logo (brand guidelines). In the app the address comes from `INSTAGRAM_URL` in project.yml.
+- **No row "Quellcode"** any more (decided 12.12.2026): the project will not be presented as open source after the release. The texts `source`, `sourceSub` and the prototype toast `linkToast` are gone.
+- **No word about support, donations or payment** in these rows or anywhere else that leads to the website or the channel: outside the US an app may not link or point to payment outside In-App Purchase (App Review Guideline 3.1.1). If the website ever offers payment, the link in the app has to be checked again.
 - The App Store page uses the same address as its marketing URL.
 - Reference: `iphone/72-settings-bottom` and `72-settings-bottom-supporter` (each + `-dark`).
 
 ## Changelog
-- **v0.18 (08.12.2026, Phase 26):** version 1.0 without purchases (§ 15.6): one switch hides the support of § 15 – settings group and page, reminder, golden heart, badge, golden icon – and the app does not touch StoreKit; onboarding step 5 without the sentence about Settings › Unterstützen (`ob4BodyNoSupport`, 16 languages). The code of § 15 stays for a later version. A row "Website" with `vaqt.online` as the first row of Settings › Über (§ 17).
+- **v0.18 (08.12.2026, Phase 26):** version 1.0 without purchases (§ 15.6): one switch hides the support of § 15 – settings group and page, reminder, golden heart, badge, golden icon – and the app does not touch StoreKit; onboarding step 5 without the sentence about Settings › Unterstützen (`ob4BodyNoSupport`, 16 languages). The code of § 15 stays for a later version. Settings › Über starts with "Website" (`vaqt.online`) and "Instagram" (`@vaqt.online`); the row "Quellcode" is gone (§ 17). The Impressum names mail@vaqt.online (§ 16.3).
 - **v0.17 (01.12.2026, Phase 25):** Impressum under § 5 DDG (§ 16): a row "Impressum" under Settings › Über and a page with name, address, e-mail and phone, German in every language; only the title exists in 16 languages. The same data in `docs/IMPRESSUM.md` as the support URL of the App Store page.
 - **v0.16 (01.12.2026, Phase 24):** rights of the verse translations settled (§ 11.1); support with payment (§ 15): one-time support in 49 tiers from 0,99 € (start 2,99 €) and monthly support of 1,99 € through In-App Purchase with StoreKit 2; for subscribers the badge "Unterstützer", a golden beating heart in the top bar and a golden app icon; a reminder banner every 10 days without a subscription; "kostenlos" instead of "gemeinnützig" and "Unterstützung" instead of "Spende" in all 16 languages.
 - **v0.15 (01.12.2026, Phase 21):** Apple Watch (§ 14): an app with the pages "Jetzt", "Heute" and "Qibla" that calculates on its own with the state the iPhone sends (WatchConnectivity); the page without a state; the title as a toolbar item in the accent. Three new texts in 16 languages. No change on the iPhone apart from sending the state.
