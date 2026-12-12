@@ -17,12 +17,12 @@ Deutschland
 
 ## Kontakt
 
-E-Mail: [vaqt@m-yilmaz.com](mailto:vaqt@m-yilmaz.com)  
+E-Mail: [mail@vaqt.online](mailto:mail@vaqt.online)  
 Telefon: +49 170 5913978
 
 ## Legal notice
 
-Vaqt is published by Mehmet Zahit Yilmaz, Hauptstraße 4, 77855 Achern, Germany. For questions and support, write to [vaqt@m-yilmaz.com](mailto:vaqt@m-yilmaz.com) or call +49 170 5913978.
+Vaqt is published by Mehmet Zahit Yilmaz, Hauptstraße 4, 77855 Achern, Germany. For questions and support, write to [mail@vaqt.online](mailto:mail@vaqt.online) or call +49 170 5913978.
 
 ---
 

@@ -9,14 +9,14 @@
 
 # Privacy Policy for the App “Vaqt”
 
-Last updated: 1 December 2026
+Last updated: 12 December 2026
 
 **In short:** The app collects no data. There is no account, no advertising, no analytics and no server of our own. What you set up stays on your iPhone. The app only goes online to Apple: for the name of your location and for suggestions in the city search (map service) and, if you support Vaqt, for the purchase (App Store).
 
 ## Responsible
 
 Mehmet Zahit Yilmaz  
-Email: [vaqt@m-yilmaz.com](mailto:vaqt@m-yilmaz.com)
+Email: [mail@vaqt.online](mailto:mail@vaqt.online)
 
 ## What stays on your iPhone
 
@@ -54,7 +54,8 @@ Vaqt is free. If you choose to support the app, once or monthly, the purchase go
 ## Sharing and links
 
 - When you share a verse, you choose in the iOS share sheet where it goes. When you copy it, it is on the clipboard.
-- “Source Code” in the settings opens the project’s page on GitHub in your browser. GitHub’s privacy policy applies there.
+- “Website” in the settings opens vaqt.online in your browser. The app sends nothing beyond opening the page.
+- “Instagram” in the settings opens Vaqt’s channel (@vaqt.online) in the Instagram app or in your browser. Instagram’s (Meta’s) privacy policy applies there, and Instagram may collect data of its own. The app itself passes nothing to Instagram.
 
 ## What Apple collects
 

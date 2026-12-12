@@ -1,0 +1,5 @@
+# Phase 26, Teil C: Impressum mit mail@vaqt.online bei großer Schrift (vorher simctl ui … content_size setzen, OUT je Größe), Baum der Bedienungshilfen
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab imprint
+wait 6
+shot {OUT}/imprint.png
+dump {OUT}/imprint-tree.txt

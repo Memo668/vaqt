@@ -106,7 +106,7 @@ Einzutragen in App Store Connect › TestFlight › Testinformationen, auf Deuts
 | Feld | Inhalt |
 |---|---|
 | Beta-Beschreibung (Beta App Description) | unten, Pflicht |
-| Feedback-E-Mail | die Adresse aus der Datenschutzerklärung (eingetragen am 16.11.2026); sie ist auch die Antwortadresse der Einladungen |
+| Feedback-E-Mail | die Adresse aus der Datenschutzerklärung (eingetragen am 16.11.2026); sie ist auch die Antwortadresse der Einladungen. Seit dem 12.12.2026 mail@vaqt.online (Phase 26, Teil C) – in App Store Connect selbst umstellen |
 | Marketing-URL | `https://vaqt.online` (seit Phase 26, wie die Zeile „Website“ in der App) |
 | Datenschutzrichtlinie (URL) | `docs/DATENSCHUTZ.md` und `docs/PRIVACY.md` auf GitHub (oben) |
 | Was testen (What to Test) | je Build, unten |

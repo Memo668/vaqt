@@ -524,7 +524,7 @@ Die Vorab-Erinnerung braucht im Türkischen eine Endung, die von der Uhrzeit abh
 
 Neben `noTimes` (Phase 3) und `noCompass` (Phase 4) hat der Prototyp in Phase 7 den Text `hlMoonsighting` bekommen: der Hinweis unter „Hohe Breitengrade“, dass die Regel bei Moonsighting nicht wirkt. Der Katalog hatte damit 273 Einträge, seit Phase 13 sind es 337.
 
-Die Adresse hinter „Quellcode“ steht in `project.yml` (`SOURCE_CODE_URL`, seit 16.11.2026 das öffentliche Repo `https://github.com/Memo668/vaqt`) und kommt über die Info.plist (`SourceCodeURL`) in die App. Ebenso die Adresse hinter „Website“ seit Phase 26 (`WEBSITE_URL`, `https://vaqt.online`, Info.plist `WebsiteURL`, Spec § 17); ist sie leer, fehlt die Zeile.
+Die Adressen unter Einstellungen › Über stehen in `project.yml` und kommen über die Info.plist in die App: hinter „Website“ seit Phase 26 (`WEBSITE_URL`, `https://vaqt.online`, Info.plist `WebsiteURL`, Spec § 17) und hinter „Instagram“ seit Teil C (`INSTAGRAM_URL`, `https://www.instagram.com/vaqt.online/`, Info.plist `InstagramURL`); ist eine leer, fehlt ihre Zeile. Die Zeile „Quellcode“ (`SOURCE_CODE_URL`) ist seit dem 12.12.2026 entfallen.
 
 ## Große Schrift und Barrierefreiheit
 

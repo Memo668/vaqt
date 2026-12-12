@@ -10,14 +10,14 @@
 
 # Datenschutzerklärung für die App „Vaqt“
 
-Stand: 1. Dezember 2026
+Stand: 12. Dezember 2026
 
 **Kurz gesagt:** Die App erhebt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse-Werkzeuge und keinen eigenen Server. Was du einstellst, bleibt auf deinem iPhone. Ins Netz geht die App nur zu Apple: für den Namen deines Ortes und für Vorschläge in der Ortssuche (Kartendienst) und, wenn du Vaqt unterstützt, für den Kauf (App Store).
 
 ## Verantwortlich
 
 Mehmet Zahit Yilmaz  
-E-Mail: [vaqt@m-yilmaz.com](mailto:vaqt@m-yilmaz.com)
+E-Mail: [mail@vaqt.online](mailto:mail@vaqt.online)
 
 ## Was auf deinem iPhone bleibt
 
@@ -55,7 +55,8 @@ Vaqt ist kostenlos. Unterstützt du die App freiwillig, einmalig oder monatlich,
 ## Teilen und Links
 
 - Teilst du einen Vers, entscheidest du im Teilen-Menü von iOS, wohin er geht. Kopierst du ihn, liegt er in der Zwischenablage.
-- „Quellcode“ in den Einstellungen öffnet die Seite des Projekts auf GitHub in deinem Browser. Dort gilt die Datenschutzerklärung von GitHub.
+- „Website“ in den Einstellungen öffnet vaqt.online in deinem Browser. Die App überträgt dabei nichts außer dem Aufruf der Seite.
+- „Instagram“ in den Einstellungen öffnet den Kanal von Vaqt (@vaqt.online) in der Instagram-App oder in deinem Browser. Dort gilt die Datenschutzerklärung von Instagram (Meta); Instagram kann dabei eigene Daten erheben. Die App selbst gibt nichts an Instagram weiter.
 
 ## Was Apple erhebt
 

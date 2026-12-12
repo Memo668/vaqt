@@ -404,8 +404,8 @@ public enum ListRowMetrics {
     /// Größter Anteil des Werts an der Breite (`.row-value`: `max-width: 52%`).
     public static let valueMaxShare: CGFloat = 0.52
     /// Wie weit der Wert einer `LinkValueRow` ab den AX-Größen kleiner werden darf, damit eine Adresse in einer Zeile
-    /// bleibt. Gemessen auf dem iPhone 18 Pro: „vaqt@m-yilmaz.com“ braucht bei AX5 rund 0,7 und ist dann noch immer
-    /// gut ein Drittel breiter als bei AX1.
+    /// bleibt. Gemessen auf dem iPhone 18 Pro: „mail@vaqt.online“ (seit Phase 26) braucht bei AX5 rund 0,87 und füllt dann
+    /// die Breite der Zeile (338 pt), gut die Hälfte breiter als bei AX1; die frühere Adresse brauchte rund 0,7.
     public static let linkValueMinimumScale: CGFloat = 0.5
     /// Zeilenhöhe von Titel und Zusatz (`line-height: 1.3`) und ihr Abstand (`.row-sub`: `margin-top: 2px`).
     public static let lineHeight: CGFloat = 1.3
