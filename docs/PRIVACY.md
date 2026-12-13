@@ -2,7 +2,8 @@
   Privacy policy of the app, version for the first beta (14 Nov 2026; working name “Vaqt” since 15 Nov 2026,
   spec § 9.13). English counterpart of
   docs/DATENSCHUTZ.md; the German text is the reference.
-  Address: this file on GitHub once the repo is public (decided 14 Nov 2026, „GitHub, beim Quellcode“).
+  Address: since 12 Dec 2026 https://vaqt.online/privacy; this file is the template of that page (before on GitHub,
+  decided 14 Nov 2026).
   Provider and retention filled in on 16 Nov 2026 (name and email only); the text has not been
   reviewed by a lawyer yet.
 -->

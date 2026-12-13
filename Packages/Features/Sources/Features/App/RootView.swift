@@ -318,11 +318,11 @@ enum AppInfo {
     static let termsOfUseURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
     /// Die Datenschutzerklärung online (`PrivacyPolicyURLGerman`, `PrivacyPolicyURL` aus project.yml): deutsch, wenn die
-    /// App deutsch spricht, sonst englisch. Ohne Eintrag – etwa in Tests – die englische auf GitHub.
+    /// App deutsch spricht, sonst englisch. Ohne Eintrag – etwa in Tests – die englische auf vaqt.online.
     static var privacyPolicyURL: URL {
         let key = L10n.currentLanguage == .de ? "PrivacyPolicyURLGerman" : "PrivacyPolicyURL"
         return (Bundle.main.object(forInfoDictionaryKey: key) as? String)
             .flatMap { $0.isEmpty ? nil : URL(string: $0) }
-            ?? URL(string: "https://github.com/Memo668/vaqt/blob/main/docs/PRIVACY.md")!
+            ?? URL(string: "https://vaqt.online/privacy")!
     }
 }

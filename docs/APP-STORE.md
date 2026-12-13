@@ -39,7 +39,7 @@ Weitere Schnittstellen, für die Apple einen Grund verlangt – Zeitstempel von 
 
 Für den App Store Pflicht, für TestFlight mit externen Testern ebenfalls. Der Text liegt in `docs/DATENSCHUTZ.md` (Deutsch, maßgeblich) und `docs/PRIVACY.md` (Englisch), geschrieben am 14.11.2026 auf Grundlage der Seite „Datenschutz“ in der App (`PAGES.privacy`) und dieser Datei, genauer gefasst nach dem Code: was auf dem Gerät bleibt, Standort und Ortssuche über MapKit, Mitteilungen, Widgets und Live-Aktivität ohne Server, Teilen und Links, was Apple erhebt, was TestFlight an den Anbieter gibt, die Rechte nach der DSGVO.
 
-- **Adresse:** die beiden Dateien auf GitHub, sobald das Repo öffentlich ist (entschieden am 14.11.2026: „GitHub, beim Quellcode“) – dort, wohin auch „Quellcode“ zeigen soll. In App Store Connect gehört die deutsche Adresse zur deutschen Lokalisierung, die englische zur englischen.
+- **Adresse:** seit dem 12.12.2026 auf vaqt.online – `https://vaqt.online/datenschutz` (Deutsch) und `https://vaqt.online/privacy` (Englisch); die Dateien in `docs/` sind die Vorlage der Seiten. Bis dahin lagen sie auf GitHub (entschieden am 14.11.2026). In App Store Connect gehört die deutsche Adresse zur deutschen Lokalisierung, die englische zur englischen.
 - **Vor dem Veröffentlichen ausfüllen:** den Verantwortlichen (Name, Anschrift, E-Mail) und wie lange die Angaben aus TestFlight aufbewahrt werden; beides steht als `TODO(placeholder)` im Text. Danach den Text prüfen lassen.
 - **Genauer als die Seite in der App:** Die Seite „Datenschutz“ sagt wie im Prototyp: „Dein Standort wird nur auf diesem Gerät zur Berechnung verwendet und verlässt es nie.“ Für den Stadtnamen gehen die Koordinaten aber an Apple, ebenso der Suchtext der Ortssuche. Die Erklärung sagt das so; der Text in der App ist eine Frage für den App Store (`docs/OPEN-QUESTIONS.md`, „Vor dem App Store“).
 
@@ -83,10 +83,10 @@ Vaqt is free; nothing in the app is locked. Settings › Support Vaqt offers vol
 Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (Recherche und Entscheidungen vom 01.12.2026, `docs/OPEN-QUESTIONS.md`, „Impressum“). Version 1.0 kommt ohne Käufe (Phase 26); das Impressum bleibt in der App und auf der Store-Seite. In der App steht es unter Einstellungen › Über › Impressum, im Netz in `docs/IMPRESSUM.md`, beide mit denselben Angaben.
 
 - **Marketing-URL** der App-Store-Seite, Deutsch und Englisch: `https://vaqt.online` (Phase 26, Spec § 17) – dieselbe Adresse wie die Zeile „Website“ unter Einstellungen › Über. Die Seite darf, solange die App auf sie verlinkt, keine Bezahlung und keinen Aufruf zum Unterstützen außerhalb der In-App-Käufe enthalten (Regel 3.1.1); kommt so etwas dazu, den Link in der App vorher neu prüfen.
-- **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`. Online seit dem 01.12.2026: mit Phase 25 nach der Abnahme gepusht („Erst mit Phase 25“, dann „Ja, pushen“).
+- **Support-URL** der App-Store-Seite, Deutsch und Englisch: `https://vaqt.online/impressum` (seit dem 12.12.2026; die Vorlage ist `docs/IMPRESSUM.md`, bis dahin auf GitHub online). Die Seite muss vor dem Release online sein.
 - **Beschreibung:** als letzte Zeile die Adresse des Impressums.
-  - Deutsch: `Impressum: https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
-  - Englisch: `Legal notice (Impressum): https://github.com/Memo668/vaqt/blob/main/docs/IMPRESSUM.md`
+  - Deutsch: `Impressum: https://vaqt.online/impressum`
+  - Englisch: `Legal notice (Impressum): https://vaqt.online/impressum`
 - **Händlerangaben** nach dem Digital Services Act (Status „Händler“): dieselbe Anschrift, Telefonnummer und E-Mail wie im Impressum. Für Version 1.0 ohne Käufe gilt „kein Händler“ (Phase 26, oben unter „In-App-Käufe“); die Angaben hier erst mit der Version, die Käufe bringt. Sie trägt der Inhaber selbst in App Store Connect ein; Apple prüft Telefon und E-Mail mit Codes.
 - **Ändert sich eine Angabe,** ändern sich die App (`Imprint`), der Prototyp (`IMPRINT`), `docs/IMPRESSUM.md` und die Händlerangaben zusammen.
 
@@ -109,7 +109,7 @@ Einzutragen in App Store Connect › TestFlight › Testinformationen, auf Deuts
 | Beta-Beschreibung (Beta App Description) | unten, Pflicht |
 | Feedback-E-Mail | die Adresse aus der Datenschutzerklärung (eingetragen am 16.11.2026); sie ist auch die Antwortadresse der Einladungen. Seit dem 12.12.2026 mail@vaqt.online (Phase 26, Teil C) – in App Store Connect selbst umstellen |
 | Marketing-URL | `https://vaqt.online` (seit Phase 26, wie die Zeile „Website“ in der App) |
-| Datenschutzrichtlinie (URL) | `docs/DATENSCHUTZ.md` und `docs/PRIVACY.md` auf GitHub (oben) |
+| Datenschutzrichtlinie (URL) | `https://vaqt.online/datenschutz` bzw. `https://vaqt.online/privacy` (seit dem 12.12.2026, oben) |
 | Was testen (What to Test) | je Build, unten |
 | Beta-App-Prüfung: Kontakt | Name, Telefon und E-Mail für Rückfragen von Apple, eingetragen am 16.11.2026 (die Telefonnummer steht nur in App Store Connect) |
 | Beta-App-Prüfung: Anmeldung erforderlich | nein, die App hat kein Konto |

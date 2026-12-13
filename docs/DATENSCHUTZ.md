@@ -3,8 +3,8 @@
   „Vaqt“, Spec § 9.13). Englisch: docs/PRIVACY.md.
   Grundlage: die Seite „Datenschutz“ der App (PAGES.privacy im Prototyp, privacyBody1–3 im String Catalog)
   und docs/APP-STORE.md, genauer gefasst nach dem Code.
-  Adresse: diese Datei auf GitHub, sobald das Repo öffentlich ist (entschieden am 14.11.2026, „GitHub, beim
-  Quellcode“). Verantwortlicher und Aufbewahrung ausgefüllt am 16.11.2026 („Nur Name und E-Mail“); fachlich
+  Adresse: seit dem 12.12.2026 https://vaqt.online/datenschutz; diese Datei ist die Vorlage der Seite (vorher auf GitHub,
+  entschieden am 14.11.2026). Verantwortlicher und Aufbewahrung ausgefüllt am 16.11.2026 („Nur Name und E-Mail“); fachlich
   geprüft ist der Text noch nicht.
 -->
 

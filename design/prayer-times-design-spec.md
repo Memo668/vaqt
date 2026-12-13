@@ -702,7 +702,7 @@ From 1.0 on Vaqt sells In-App Purchases (§ 15). With that it is a digital servi
 | VAT ID / W-IdNr. | none (01.12.2026); a line comes only once one exists |
 
 - **Not part of it** (research of 01.12.2026): tax number and tax ID; the link to the EU ODR platform (dropped on 20.07.2025); a notice on consumer arbitration (not needed with at most 10 employees, § 36 (3) VSBG); a person responsible under § 18 (2) MStV (only for journalistic content).
-- **Online:** the same data are in `docs/IMPRESSUM.md` on GitHub. It is the support URL of the App Store page, and the App Store description (DE/EN) gets a line "Impressum: <link>" (`docs/APP-STORE.md`).
+- **Online:** since 12.12.2026 at `https://vaqt.online/impressum` (template `docs/IMPRESSUM.md`, before on GitHub). It is the support URL of the App Store page, and the App Store description (DE/EN) gets a line "Impressum: <link>" (`docs/APP-STORE.md`).
 - The privacy policy keeps only name and e-mail (decided 01.12.2026).
 - If any of the data changes, three places change together: the app, `IMPRINT` in the prototype and `docs/IMPRESSUM.md`.
 
@@ -719,7 +719,7 @@ Wish of the product owner on 08.12.2026: a link to the website of Vaqt in the ap
 - **Where:** since part D (13.12.2026) both rows stand on the page "Unterstützen" in the group "Mehr von {app}" (`supFreeMore`) – in 1.0 and, below "App weiterempfehlen", also with purchases –, no longer under Settings › Über. Each row starts with a logo of 28 pt: for the website the app mark of Vaqt (`AppMark`, the image of the accent colour, light and dark like the icon), for Instagram the Instagram glyph, unchanged in black or white (brand guidelines of Instagram).
 - **Row "Website"** (`website`, 16 languages): subline the address without protocol, `vaqt.online` (not translated), the arrow ↗; tapping opens `https://vaqt.online` in the browser. In the app the address comes from `WEBSITE_URL` in project.yml; without it there is no row.
 - **Row "Instagram"** (since 12.12.2026, wish of the product owner): after "Website". Title `instagram` – the brand name, "Instagram" in all 16 languages like `appName` –, subline the channel `@vaqt.online` (not translated), the arrow ↗; tapping opens `https://www.instagram.com/vaqt.online/` (Instagram app or browser). Only a link: no SDK, no embedded content; the glyph is the only brand element (wish of 12.12.2026). In the app the address comes from `INSTAGRAM_URL` in project.yml.
-- **No row "Quellcode"** any more (decided 12.12.2026): the project will not be presented as open source after the release. The texts `source`, `sourceSub` and the prototype toast `linkToast` are gone.
+- **No row "Quellcode"** any more (decided 12.12.2026). The texts `source`, `sourceSub` and the prototype toast `linkToast` are gone.
 - **No word about support, donations or payment** in these rows or anywhere else that leads to the website or the channel: outside the US an app may not link or point to payment outside In-App Purchase (App Review Guideline 3.1.1). If the website ever offers payment, the link in the app has to be checked again.
 - The App Store page uses the same address as its marketing URL.
 - Reference: `iphone/83-settings-support-free` (+ `-dark`); with purchases `iphone/83-settings-support-amounts`.

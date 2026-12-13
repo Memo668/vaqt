@@ -40,8 +40,9 @@ settings:
     APP_STORE_URL: https://testflight.apple.com/join/2jTMrhur
     # Datenschutzerklärung unter Einstellungen › Unterstützen › „Monatlich unterstützen“ (Phase 24, Spec § 15.1) – wie
     # in App Store Connect: deutsch für die deutsche Sprache der App, sonst englisch (docs/APP-STORE.md).
-    PRIVACY_POLICY_URL: https://github.com/Memo668/vaqt/blob/main/docs/PRIVACY.md
-    PRIVACY_POLICY_URL_DE: https://github.com/Memo668/vaqt/blob/main/docs/DATENSCHUTZ.md
+    # Seit Phase 26 (entschieden am 12.12.2026): die Rechtstexte auf vaqt.online; die Dateien in docs/ sind die Vorlage.
+    PRIVACY_POLICY_URL: https://vaqt.online/privacy
+    PRIVACY_POLICY_URL_DE: https://vaqt.online/datenschutz
     DEVELOPMENT_TEAM: V7652FBKMY
     CODE_SIGN_STYLE: Automatic
     ENABLE_USER_SCRIPT_SANDBOXING: YES
