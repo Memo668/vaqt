@@ -322,6 +322,8 @@ Offen bzw. Annahmen:
 
 **Am Gerät prüfen** – der Simulator kann es nicht:
 
+- **App-Symbol der Live-Aktivität** (Phase 26, Teil E, 13.12.2026): in CarPlay (Auto oder Device Hub) und im Smart Stack der Uhr, auch bei gesenktem Handgelenk, ob links das helle Symbol statt eines schwarzen Felds erscheint. Zeigt die Uhr während der laufenden Live-Aktivität ein Symbol, obwohl die Fassung „klein“ dort keinen Kopf hat, zeichnet es wohl das System aus dem Icon der Uhr-App (`App/AppIcon.icon`, dunkel schwarz) – das ließe sich nicht im Code der Live-Aktivität ändern.
+
 - **Kompass** (Phase 4): dass die Skala ruhig und in die richtige Richtung dreht, geografisch Nord mit und magnetisch Nord ohne Standortfreigabe, ab welcher Abweichung die Karte „Kompass kalibrieren“ erscheint (angenommen 25°), die Haptik beim Ausrichten, der Verbrauch bei offener Seite.
 - **Mitteilungen** (Phase 8): die Aufnahmen als Mitteilungston, die Hintergrundaktualisierung über Tage (rollt das Fenster weiter?), Fokus und geplante Übersicht, die Gruppierung über mehrere Tage.
 - **Widgets und Live-Aktivität** (Phase 9): der geplante Start über Stunden und Tage mit gesperrtem Gerät und beendeter App; wie schnell iOS ab Gebetsbeginn „Jetzt“ zeichnet (im Simulator bis zu zwei Minuten „0:00“); das Ende 15 Minuten nach Beginn ohne laufende App; der stille Hinweis, Apple Watch und StandBy; die Grenze von fünf Aktivitäten; getönte und klare Widgets; große Schrift (Phase 11: Die Texte wachsen bis zum 1,2-Fachen).

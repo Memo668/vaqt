@@ -1,0 +1,6 @@
+# Phase 26, Teil E: Live-Aktivität mit dem App-Symbol als festes helles Bild – Sperrbildschirm (vorher simctl ui … appearance dark)
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugLiveActivity
+wait 10
+lock
+wait 4
+shot {OUT}/live-lock.png
