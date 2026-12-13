@@ -48,6 +48,7 @@ Für den App Store Pflicht, für TestFlight mit externen Testern ebenfalls. Der 
 **Version 1.0 ohne In-App-Käufe** (Phase 26, Spec § 15.6). Entscheidung des Nutzers am 08.12.2026: 1.0 ohne Käufe, die Unterstützung kommt später. Ein Schalter in der App (`SupportAvailability.isOffered = false`) blendet sie aus; die App fragt StoreKit nicht. Für 1.0 gilt deshalb:
 
 - **Produkte nicht anlegen**, auch nicht mit `scripts/asc-support-products`; keine Käufe zur Prüfung einreichen, den Hinweis für die Prüfung der Käufe (unten) nicht eintragen.
+- **Seite „Unterstützen“ ohne Geld** (Phase 26, Teil D): In 1.0 bittet die App nur ums Teilen und verlinkt Website und Instagram; kein Wort zu Geld. Sie darf auf Bildschirmfotos erscheinen.
 - **Store-Texte ohne Unterstützung:** Beschreibung, Untertitel, Werbetext, „Neu in dieser Version“ und Bildschirmfotos nennen weder die Unterstützung noch Käufe, kein Bild der Seite „Unterstützen“. „Kostenlos“ bleibt.
 - **Händlerstatus nach dem Digital Services Act:** für 1.0 „kein Händler“. Das trägt der Nutzer selbst in App Store Connect ein. Die Händlerangaben im Abschnitt „Impressum und Support-URL“ gelten erst, wenn eine Version Käufe bringt.
 - **Nutzungsbedingungen:** Ohne Abo braucht die Beschreibung keinen Link zur EULA.

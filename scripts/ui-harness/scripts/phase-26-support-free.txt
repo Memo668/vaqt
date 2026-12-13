@@ -1,0 +1,21 @@
+# Phase 26, Teil D (Spec § 15.6): ohne Käufe – das schlichte Herz oben links öffnet „Unterstützen“ ohne Geld.
+#   iphone/10: das Herz im freien Platz am Anfang der Leiste
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab today
+wait 6
+shot {OUT}/home-10.png
+dump {OUT}/home-10-tree.txt
+#   iphone/83-settings-support-free: Antippen des Herzens öffnet die Seite
+taplabel Vaqt unterstützen
+wait 3
+alive 2
+shot {OUT}/support-free.png
+dump {OUT}/support-free-tree.txt
+#   iphone/72-settings-bottom: Zeile „Vaqt unterstützen“ mit dem Zusatz zum Teilen, „Über“ ohne Website und Instagram
+launch -AppleLanguages (de) -AppleLocale de_DE -debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab settings
+wait 6
+drag 201 750 201 150
+drag 201 750 201 150
+drag 201 750 201 150
+wait 2
+shot {OUT}/settings-72.png
+dump {OUT}/settings-72-tree.txt
