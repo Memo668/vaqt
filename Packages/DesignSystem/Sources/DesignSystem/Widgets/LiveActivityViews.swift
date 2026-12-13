@@ -250,8 +250,7 @@ public struct LiveActivityEndedRow: View {
         let colors = LiveActivityLook(content: content).colors
         return HStack(spacing: 10) {
             HStack(spacing: LiveActivityMetrics.iconGap) {
-                AppMark(size: .header)
-                    .environment(\.colorScheme, .light)
+                AppMark(size: .header, alwaysLight: true)
                     .grayscale(colors.isMonochrome ? 1 : 0)
                 Text(LiveActivityTexts.nameAndTime(content))
             }
@@ -301,9 +300,10 @@ struct LiveHeader: View {
             HStack(spacing: LiveActivityMetrics.iconGap) {
                 // Immer die helle Fassung mit Kachel: Der Akzentverlauf dahinter ist in beiden
                 // Erscheinungsbildern derselbe, und iOS zeichnet die Live-Aktivität auf dem Sperrbildschirm auch
-                // im hellen System dunkel. Die dunkle Fassung ist durchsichtig und verschwände fast (Phase 14).
-                AppMark(size: .header)
-                    .environment(\.colorScheme, .light)
+                // im hellen System dunkel. Die dunkle Fassung ist durchsichtig und verschwände fast (Phase 14). Seit Phase 26
+                // (Teil E) als festes Bild: In CarPlay und auf der Uhr wählte das System sonst trotz des hellen Environments
+                // die dunkle Fassung, ein schwarzes Feld.
+                AppMark(size: .header, alwaysLight: true)
                     .grayscale(colors.isMonochrome ? 1 : 0)
                 Text(L10n.appName)
             }

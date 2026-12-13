@@ -116,9 +116,9 @@ public struct LiveActivitySmall: View {
             if let trailing = layout.headerTrailing {
                 HStack(spacing: 8) {
                     HStack(spacing: LiveActivityMetrics.iconGap) {
-                        // Die helle Fassung mit Kachel wie im Kopf der Live-Aktivität (`LiveHeader`).
-                        AppMark(size: .smallHeader)
-                            .environment(\.colorScheme, .light)
+                        // Die helle Fassung mit Kachel wie im Kopf der Live-Aktivität (`LiveHeader`), als festes Bild
+                        // (Phase 26, Teil E): CarPlay zeichnet dunkel und nahm sonst die dunkle Fassung, ein schwarzes Feld.
+                        AppMark(size: .smallHeader, alwaysLight: true)
                             .grayscale(colors.isMonochrome ? 1 : 0)
                         Text(L10n.appName)
                     }
@@ -161,8 +161,7 @@ public struct LiveActivitySmall: View {
     private func ended(_ lines: LiveActivitySmallLayout.EndedLines, colors: LiveActivityColors) -> some View {
         VStack(spacing: LiveActivityMetrics.smallEndedGap) {
             HStack(spacing: LiveActivityMetrics.iconGap) {
-                AppMark(size: .header)
-                    .environment(\.colorScheme, .light)
+                AppMark(size: .header, alwaysLight: true)
                     .grayscale(colors.isMonochrome ? 1 : 0)
                 Text(lines.title)
             }

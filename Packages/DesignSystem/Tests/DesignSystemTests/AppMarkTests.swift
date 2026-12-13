@@ -116,6 +116,28 @@ struct AppMarkTests {
 
     // MARK: - Bilder
 
+    @Test("Live-Aktivität (Phase 26, Teil E): die helle Fassung als festes Bild, 16 und 14 pt dreifach, oben in der Mitte weiß",
+          arguments: [AccentColorID.teal, .ocean, .graphite])
+    func fixedLightBitmap(accent: AccentColorID) throws {
+        for side in [AppMarkMetrics.side(for: .header), AppMarkMetrics.side(for: .smallHeader)] {
+            let bitmap = try #require(AppMarkBitmap.light(named: AppMarkMetrics.imageName(for: accent), side: side))
+            #expect(bitmap.size == CGSize(width: side, height: side) && bitmap.scale == 3)
+            let cgImage = try #require(bitmap.cgImage)
+            let width = cgImage.width
+            #expect(width == Int(side * 3) && cgImage.height == width)
+            var data = [UInt8](repeating: 0, count: width * width * 4)
+            let context = try #require(CGContext(
+                data: &data, width: width, height: width, bitsPerComponent: 8, bytesPerRow: width * 4,
+                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ))
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: width))
+            // Über der Linse der helle Grund (bei 360 px y = 30, hier y = 1/12 der Seite) – nie der schwarze der dunklen Fassung.
+            let offset = ((width / 12) * width + width / 2) * 4
+            #expect(data[offset] > 235 && data[offset + 1] > 235 && data[offset + 2] > 235 && data[offset + 3] > 250,
+                    "\(accent) \(side) pt: \(Array(data[offset..<offset + 4]))")
+        }
+    }
+
     @Test("je Grundfarbe hell und dunkel, 360 px: oben in der Mitte weiß bzw. schwarz, die Ecke durchsichtig",
           arguments: AccentColorID.allCases)
     func images(accent: AccentColorID) throws {

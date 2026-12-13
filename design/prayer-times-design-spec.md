@@ -505,6 +505,7 @@ What Apple allows (iOS 26):
 - The drawing of the Lock Screen widget (`ARCS.acc`, 160 × 72 incl. "{p} · {time}" and countdown, § 9.11) centred on the surface of the activity, in the colours of the selected style (`--la-*`, § 11.7), but **at full opacity** instead of 30 %: in the car and in the Smart Stack no wallpaper shows through. Orange in a prohibited time (§ 10.3), violet for warm accents; black and white striped.
 - A header (app icon 14 pt, "Vaqt", the city or "Verbotszeit bis …"; 12 pt semibold, the city at 0.75) only where there is room: 240 × 100. In the flat sizes "Verbotszeit bis …" replaces "{p} · {time}" inside the arc during a prohibited time.
 - No buttons.
+- The app icon here, in the "medium" Live Activity and in the widget "Live" is always the light version, as a fixed image (Phase 26, part E, 13.12.2026): CarPlay and the Smart Stack of the watch draw dark and otherwise took the dark version, a black field at 14–16 pt.
 - After the change (`staleDate`, § 10.3): two lines, centred – app icon and "{p} · {time}", below "hat begonnen" (`laBegan`) or, for the green part before a prohibited time, "Verbotszeit ab …" (`kerahatFrom`). The single line of the Lock Screen does not fit into 170 pt.
 
 ### 12.4 StandBy

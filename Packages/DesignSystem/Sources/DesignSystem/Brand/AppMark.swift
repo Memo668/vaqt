@@ -1,5 +1,8 @@
 import PrayerCore
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 /// Das Zeichen der App: das App-Symbol selbst (Spec § 9.1, `appIconImg()` im Prototyp). Es steht groß im
 /// ersten Schritt des Onboardings, klein über der Tagline der Einstellungen und seit Phase 14 im Kopf der
@@ -31,15 +34,23 @@ public struct AppMark: View {
     }
 
     private let size: Size
+    private let alwaysLight: Bool
 
-    public init(size: Size) {
+    /// - Parameters:
+    ///   - alwaysLight: immer die helle Fassung, als festes Bild in Anzeigegröße (Phase 26, Teil E, Spec § 12.3) – für die
+    ///     Live-Aktivität und das Widget „Live“. Das System zeichnet sie in CarPlay, im Smart Stack der Uhr und auf dem
+    ///     Sperrbildschirm selbst und wählt die Fassung eines Bildsatzes dabei nach seinem eigenen Erscheinungsbild, nicht
+    ///     nach `.environment(\.colorScheme, .light)`; die dunkle Fassung (schwarzer Grund) wirkte bei 14–16 pt wie ein
+    ///     schwarzes Feld. Ein festes Bild hat keine zweite Fassung.
+    public init(size: Size, alwaysLight: Bool = false) {
         self.size = size
+        self.alwaysLight = alwaysLight
     }
 
     public var body: some View {
         let side = AppMarkMetrics.side(for: size)
         let shape = RoundedRectangle(cornerRadius: AppMarkMetrics.cornerRadius(for: size), style: .continuous)
-        Image(AppMarkMetrics.imageName(for: AccentStore.shared.iconArt), bundle: .module)
+        picture(side: side)
             .resizable()
             .interpolation(.high)
             .frame(width: side, height: side)
@@ -58,7 +69,39 @@ public struct AppMark: View {
             }
             .accessibilityHidden(true)
     }
+
+    /// Das Bild: der Bildsatz der Grundfarbe, mit `alwaysLight` dessen helle Fassung als festes Bild.
+    private func picture(side: CGFloat) -> Image {
+        let name = AppMarkMetrics.imageName(for: AccentStore.shared.iconArt)
+        #if os(iOS)
+        if alwaysLight, let bitmap = AppMarkBitmap.light(named: name, side: side) {
+            return Image(uiImage: bitmap)
+        }
+        #endif
+        return Image(name, bundle: .module)
+    }
 }
+
+#if os(iOS)
+/// Die helle Fassung eines Bildsatzes als festes Bild (Phase 26, Teil E): aus dem Bildsatz mit hellem Erscheinungsbild
+/// geladen und neu gezeichnet – in Anzeigegröße, dreifach (bei 16 pt 48 × 48 Pixel). Das neue Bild gehört zu keinem
+/// Bildsatz mehr; wer es zeichnet, kann keine dunkle Fassung wählen.
+enum AppMarkBitmap {
+    static let scale: CGFloat = 3
+
+    static func light(named name: String, side: CGFloat) -> UIImage? {
+        let light = UITraitCollection(userInterfaceStyle: .light)
+        guard side > 0, let image = UIImage(named: name, in: .module, compatibleWith: light) else { return nil }
+        let format = UIGraphicsImageRendererFormat(for: light)
+        format.scale = scale
+        format.opaque = false
+        let rect = CGRect(x: 0, y: 0, width: side, height: side)
+        return UIGraphicsImageRenderer(bounds: rect, format: format).image { _ in
+            image.draw(in: rect)
+        }
+    }
+}
+#endif
 
 /// Maße des Zeichens (`.app-icon-img`, `.ai-xl`, `.ai-tag`).
 enum AppMarkMetrics {
