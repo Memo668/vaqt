@@ -116,6 +116,36 @@ struct AppMarkTests {
 
     // MARK: - Bilder
 
+    @Test("der Glyph von Instagram (Phase 26, Teil D): Datei von Meta, hell schwarz, dunkel weiß, als Vektor")
+    func instagramGlyph() throws {
+        for dark in [false, true] {
+            let traits = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
+            let image = try #require(UIImage(named: "InstagramGlyph", in: .module, compatibleWith: traits))
+            let side: CGFloat = 24
+            let format = UIGraphicsImageRendererFormat(for: traits)
+            format.scale = 3
+            let rendered = UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).image { _ in
+                image.draw(in: CGRect(x: 0, y: 0, width: side, height: side))
+            }
+            let cgImage = try #require(rendered.cgImage)
+            let width = cgImage.width
+            var data = [UInt8](repeating: 0, count: width * width * 4)
+            let context = try #require(CGContext(
+                data: &data, width: width, height: width, bitsPerComponent: 8, bytesPerRow: width * 4,
+                space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ))
+            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: width))
+            // Auf dem linken Rand des Rahmens, halbe Höhe: deckend, hell schwarz, dunkel weiß.
+            let offset = ((width / 2) * width + 1) * 4
+            #expect(data[offset + 3] > 200, "dunkel: \(dark)")
+            if dark {
+                #expect(data[offset] > 200)
+            } else {
+                #expect(data[offset] < 55)
+            }
+        }
+    }
+
     @Test("Live-Aktivität (Phase 26, Teil E): die helle Fassung als festes Bild, 16 und 14 pt dreifach, oben in der Mitte weiß",
           arguments: [AccentColorID.teal, .ocean, .graphite])
     func fixedLightBitmap(accent: AccentColorID) throws {

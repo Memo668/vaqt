@@ -105,3 +105,18 @@ Prüfsummen (SHA-256), festgehalten am 24.11.2026:
 | `App/Sounds/adhan.caf` | `49092fe213b985881723a559150098a09218423a213c304fe3bf5ad1743887a9` |
 | Gelieferte MP3 (nicht im Repo) | `e72c637397221a8661d7580a061e9ca775d8b7524fb86f0783d55e68f76aac85` |
 | `App/Sounds/live-activity-silence.caf` | `7d04dabd0bb85e7a498394eb4d32e3e51a33c2b313d85e1a4c85ad4269233e04` (eigene Stille, kein fremder Teil) |
+
+## Instagram-Glyph
+
+| | |
+|---|---|
+| Zweck | Logo vor der Zeile „Instagram“ auf der Seite „Unterstützen“ (Phase 26, Teil D, Spec § 17), Link zum Kanal `@vaqt.online` |
+| Quelle | Metas Brand Resource Center, [Instagram brand assets and guidelines](https://www.meta.com/brand/resources/instagram/instagram-brand/), „Logo pack“ `IG_brand_asset_pack_2023.zip` (Stand 16.06.2023), geladen am 13.12.2026 mit dem OK des Nutzers; vor dem Download die Bedingungen bestätigt („I have read and accept the applicable guidelines and other terms for use“) |
+| Rechte | Marke von Meta; Nutzung nach den Richtlinien auf der Seite (nur Logos aus dem Brand Resource Center, unverändert; keine Partnerschaft andeuten; Instagram nicht zum auffälligsten Teil machen; das Wort „Instagram“ nicht übersetzen). Eine Erlaubnis braucht es laut Seite nur für Rundfunk, Außenwerbung und Druck größer als A4. |
+| Dateien | `Packages/DesignSystem/Sources/DesignSystem/Resources/Brand.xcassets/InstagramGlyph.imageset/` – `Instagram_Glyph_Black.svg` (hell) und `Instagram_Glyph_White.svg` (dunkel), unverändert aus „01 Static Glyph“ des Pakets. Das Paket selbst liegt nicht im Repo. |
+
+| Datei | SHA-256 |
+|---|---|
+| `IG_brand_asset_pack_2023.zip` (nicht im Repo) | `a9e5cbe63dc01279b3d12d536ea9d94ab5236521601bd5cc4b4caf7ba7060e82` |
+| `Instagram_Glyph_Black.svg` | `a036f8197b3856b02d1e236e08dd1b50a4ed68cb148686beb274eabf29794d51` |
+| `Instagram_Glyph_White.svg` | `3347813e9e8f082cdf48495818bd370ccff94b687efb8aa1c8a7b36cfcfb8291` |

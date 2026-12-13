@@ -93,9 +93,9 @@ struct HeartBeat: ViewModifier {
     }
 }
 
-/// Der Glyph von Instagram für die Zeile „Instagram“ (Spec § 17): Rahmen mit runden Ecken, Kreis und Punkt in der Farbe der
-/// Schrift (hell schwarz, dunkel weiß – die erlaubten Farben der Markenrichtlinien). Vorläufig nachgezeichnet wie im Prototyp
-/// (`IG_GLYPH`); sobald der Nutzer den Download erlaubt, kommt die Datei aus Metas Markenressourcen an ihre Stelle.
+/// Der Glyph von Instagram für die Zeile „Instagram“ (Spec § 17): die Datei aus Metas Markenressourcen
+/// (`IG_brand_asset_pack_2023.zip`, „Static Glyph“, schwarz und weiß, Download mit dem OK des Nutzers am 13.12.2026),
+/// unverändert als Bildsatz `InstagramGlyph` – hell schwarz, dunkel weiß, die erlaubten Farben der Markenrichtlinien.
 public struct InstagramGlyph: View {
     private let side: CGFloat
 
@@ -104,20 +104,11 @@ public struct InstagramGlyph: View {
     }
 
     public var body: some View {
-        let unit = side / 24
-        ZStack {
-            RoundedRectangle(cornerRadius: 5.4 * unit, style: .continuous)
-                .stroke(lineWidth: 2 * unit)
-                .frame(width: 18.8 * unit, height: 18.8 * unit)
-            Circle()
-                .stroke(lineWidth: 2 * unit)
-                .frame(width: 8.8 * unit, height: 8.8 * unit)
-            Circle()
-                .frame(width: 2.6 * unit, height: 2.6 * unit)
-                .offset(x: 5.4 * unit, y: -5.4 * unit)
-        }
-        .frame(width: side, height: side)
-        .foregroundStyle(Palette.label)
-        .accessibilityHidden(true)
+        Image("InstagramGlyph", bundle: .module)
+            .resizable()
+            .interpolation(.high)
+            .aspectRatio(contentMode: .fit)
+            .frame(width: side, height: side)
+            .accessibilityHidden(true)
     }
 }
