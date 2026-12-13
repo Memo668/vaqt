@@ -42890,6 +42890,413 @@
         }
       }
     },
+    "supFreeLead" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ مجاني وبلا إعلانات ولا تتبّع، وسيبقى كذلك. أكثر ما يساعدنا أن تشارك %1$@ مع أصدقائك وعائلتك."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া – এবং সবসময় তা-ই থাকবে। সবচেয়ে বেশি সাহায্য করবেন যদি %1$@ বন্ধু ও পরিবারের সঙ্গে শেয়ার করেন।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacija %1$@ je besplatna, bez reklama i praćenja – i takva će ostati. Najviše pomažete ako je podijelite s prijateljima i porodicom."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ist kostenlos, ohne Werbung und ohne Tracking – und soll es bleiben. Am meisten hilfst du, wenn du %1$@ mit Freunden und Familie teilst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is free, with no ads and no tracking – and it will stay that way. The best way to help is to share %1$@ with your friends and family."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ es gratis, sin anuncios ni rastreo, y así seguirá. Lo que más ayuda es que compartas %1$@ con tus amigos y tu familia."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ رایگان است، بدون تبلیغ و بدون ردیابی – و همین‌طور می‌ماند. بیشترین کمک این است که %1$@ را با دوستان و خانواده‌تان به اشتراک بگذارید."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app %1$@ est gratuite, sans publicité ni suivi, et le restera. Le plus utile est de la partager avec vos amis et votre famille."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ gratis, tanpa iklan dan tanpa pelacakan – dan akan tetap begitu. Cara terbaik untuk membantu adalah membagikan %1$@ kepada teman dan keluarga."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’app %1$@ è gratuita, senza pubblicità né tracciamento, e lo resterà. Il modo migliore per aiutarci è condividerla con amici e familiari."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ percuma, tanpa iklan dan tanpa penjejakan – dan akan kekal begitu. Cara terbaik untuk membantu ialah berkongsi %1$@ dengan rakan dan keluarga."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ is gratis, zonder advertenties en zonder tracking – en dat blijft zo. Je helpt het meest door %1$@ te delen met vrienden en familie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Приложение %1$@ бесплатно, без рекламы и отслеживания – и останется таким. Больше всего вы поможете, если поделитесь %1$@ с друзьями и близкими."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aplikacioni %1$@ është falas, pa reklama dhe pa gjurmim – dhe do të mbetet i tillë. Më shumë ndihmoni nëse e ndani me miqtë dhe familjen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ücretsiz, reklamsız ve takipsizdir – ve öyle kalacak. En çok, uygulamayı arkadaşlarınla ve ailenle paylaşarak yardımcı olursun."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ مفت ہے، بغیر اشتہارات اور بغیر ٹریکنگ کے – اور ایسی ہی رہے گی۔ سب سے زیادہ مدد یہ ہے کہ آپ %1$@ اپنے دوستوں اور گھر والوں کے ساتھ شیئر کریں۔"
+          }
+        }
+      }
+    },
+    "supFreeMore" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المزيد من %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ সম্পর্কে আরও"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Više o aplikaciji %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More from %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más de %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بیشتر از %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plus sur %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lebih lanjut tentang %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altro su %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lagi daripada %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meer van %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Больше о %@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Më shumë nga %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hakkında daha fazlası"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ کے بارے میں مزید"
+          }
+        }
+      }
+    },
+    "supFreeThanks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شكرًا لأنك معنا."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "আমাদের সঙ্গে থাকার জন্য ধন্যবাদ।"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvala što ste s nama."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke, dass du dabei bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for being part of it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias por estar ahí."
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "از اینکه با ما هستید سپاسگزاریم."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merci d’être là."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih sudah bersama kami."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grazie di essere con noi."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih kerana bersama kami."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bedankt dat je erbij bent."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спасибо, что вы с нами."
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faleminderit që jeni me ne."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bizimle olduğun için teşekkürler."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ہمارے ساتھ ہونے کا شکریہ۔"
+          }
+        }
+      }
+    },
+    "supFreeTitle" : {
+      "comment" : "Argumente: 1 = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شكرًا لاستخدامك %@"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ব্যবহার করার জন্য ধন্যবাদ"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hvala što koristite %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke, dass du %@ nutzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you for using %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias por usar %@"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "از اینکه از %@ استفاده می‌کنید سپاسگزاریم"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merci d’utiliser %@"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih telah menggunakan %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grazie per usare %@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terima kasih kerana menggunakan %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bedankt dat je %@ gebruikt"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Спасибо, что пользуетесь %@"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faleminderit që përdorni %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ uygulamasını kullandığın için teşekkürler"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ استعمال کرنے کا شکریہ"
+          }
+        }
+      }
+    },
     "supportFoot" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -43798,6 +44205,107 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "چھپائیں"
+          }
+        }
+      }
+    },
+    "supRowSubFree" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شارك التطبيق مع أصدقائك وعائلتك"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "বন্ধু ও পরিবারের সঙ্গে অ্যাপটি শেয়ার করুন"
+          }
+        },
+        "bs" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Podijelite aplikaciju s prijateljima i porodicom"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile die App mit Freunden und Familie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the app with friends and family"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte la app con amigos y familia"
+          }
+        },
+        "fa" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "برنامه را با دوستان و خانواده به اشتراک بگذارید"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Partagez l’app avec vos proches"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bagikan app kepada teman dan keluarga"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Condividi l’app con amici e familiari"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kongsi app dengan rakan dan keluarga"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deel de app met vrienden en familie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Поделитесь приложением с друзьями и близкими"
+          }
+        },
+        "sq" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ndajeni aplikacionin me miqtë dhe familjen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamayı arkadaşlarınla ve ailenle paylaş"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ایپ دوستوں اور گھر والوں کے ساتھ شیئر کریں"
           }
         }
       }

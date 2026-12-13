@@ -843,6 +843,12 @@ button.row:disabled{color:var(--label-3)}
 .app-icon-img{display:block;flex:none;border-radius:22.4%}
 .app-icon-img.ai-xl{width:120px;height:120px;box-shadow:0 14px 34px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06)}
 .app-icon-img.ai-tag{width:34px;height:34px}
+/* Phase 26, Teil D: Logos in den Zeilen der Seite „Unterstützen“ – das App-Symbol von Vaqt und der Glyph von Instagram,
+   28 px wie die Symbole der Zeilen; der Glyph unverändert in Schwarz bzw. Weiß (Markenrichtlinien von Instagram) */
+.app-icon-img.ai-row{width:28px;height:28px;box-shadow:0 0 0 .5px rgba(0,0,0,.08)}
+.row-ic.row-logo{width:28px;height:28px;display:grid;place-items:center}
+.ig-glyph{color:var(--label)}
+.ig-glyph svg{display:block}
 .app-icon-img.ai-sm{width:38px;height:38px}
 .app-icon-img.ai-hs{width:62px;height:62px}
 .app-icon-img.ai-la{width:16px;height:16px;border-radius:4px}
@@ -1346,6 +1352,12 @@ button.row:disabled{color:var(--label-3)}
 .support-row .sup-badge{margin-inline-start:4px;vertical-align:1px}
 .heart-btn{flex:none;width:var(--bar-h);height:var(--bar-h);padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:var(--gold)}
 .heart-btn:active{transform:scale(.94)}
+/* Phase 26, Teil D (Wunsch vom 12.12.2026): ohne Käufe nur das Herz, ohne Kreis und Rand, leicht pochend – hell weiß,
+   dunkel schwarz, sehr dezent; ein leichter Schatten bzw. Schein hält es sichtbar. Tippziel bleibt 44 pt. */
+.heart-btn.free{background:none;color:#fff}
+.heart-btn.free svg{animation-duration:2.4s;filter:drop-shadow(0 1px 2.5px rgba(0,0,0,.28))}
+[data-theme="dark"] .heart-btn.free{color:#000}
+[data-theme="dark"] .heart-btn.free svg{filter:drop-shadow(0 0 2.5px rgba(255,255,255,.45))}
 .heart-btn svg{animation:supBeat 1.6s ease-in-out infinite;filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--gold) 45%,transparent))}
 @keyframes supBeat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.16)}22%{transform:scale(1.03)}32%{transform:scale(1.12)}}
 .screen:not([data-dev^="duo"]) .topbar .heart-btn{grid-column:1;grid-row:1}
@@ -3220,6 +3232,26 @@ const WEBSITE = 'vaqt.online';
    „Instagram“ (wie `appName`); der Untertitel ist der Name des Kanals, nicht übersetzt. In der App `INSTAGRAM_URL`. */
 ['de','tr','en','es','fr','nl','bs','sq','ar','ur','id','ms','bn','fa','ru','it'].forEach(l => Object.assign(T[l], {instagram:'Instagram'}));
 const INSTAGRAM = '@vaqt.online';
+/* Der Glyph von Instagram (Phase 26, Teil D, Wunsch vom 12.12.2026) – in der App die Datei aus Metas Markenressourcen */
+const IG_GLYPH = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
+/* Phase 26, Teil D (Spec § 15.6, Wunsch vom 09./12.12.2026): „Unterstützen“ ohne Geld – teilen, Website, Instagram, Dank.
+   Deutsch, Türkisch, Englisch und Spanisch geschrieben, die zwölf ab Französisch als Entwurf. */
+Object.assign(T.de, {supFreeTitle:'Danke, dass du {app} nutzt', supFreeLead:'{app} ist kostenlos, ohne Werbung und ohne Tracking – und soll es bleiben. Am meisten hilfst du, wenn du {app} mit Freunden und Familie teilst.', supRowSubFree:'Teile die App mit Freunden und Familie', supFreeMore:'Mehr von {app}', supFreeThanks:'Danke, dass du dabei bist.'});
+Object.assign(T.tr, {supFreeTitle:'{app} uygulamasını kullandığın için teşekkürler', supFreeLead:'{app} ücretsiz, reklamsız ve takipsizdir – ve öyle kalacak. En çok, uygulamayı arkadaşlarınla ve ailenle paylaşarak yardımcı olursun.', supRowSubFree:'Uygulamayı arkadaşlarınla ve ailenle paylaş', supFreeMore:'{app} hakkında daha fazlası', supFreeThanks:'Bizimle olduğun için teşekkürler.'});
+Object.assign(T.en, {supFreeTitle:'Thank you for using {app}', supFreeLead:'{app} is free, with no ads and no tracking – and it will stay that way. The best way to help is to share {app} with your friends and family.', supRowSubFree:'Share the app with friends and family', supFreeMore:'More from {app}', supFreeThanks:'Thank you for being part of it.'});
+Object.assign(T.es, {supFreeTitle:'Gracias por usar {app}', supFreeLead:'{app} es gratis, sin anuncios ni rastreo, y así seguirá. Lo que más ayuda es que compartas {app} con tus amigos y tu familia.', supRowSubFree:'Comparte la app con amigos y familia', supFreeMore:'Más de {app}', supFreeThanks:'Gracias por estar ahí.'});
+Object.assign(T.fr, {supFreeTitle:'Merci d’utiliser {app}', supFreeLead:'L’app {app} est gratuite, sans publicité ni suivi, et le restera. Le plus utile est de la partager avec vos amis et votre famille.', supRowSubFree:'Partagez l’app avec vos proches', supFreeMore:'Plus sur {app}', supFreeThanks:'Merci d’être là.'});
+Object.assign(T.nl, {supFreeTitle:'Bedankt dat je {app} gebruikt', supFreeLead:'{app} is gratis, zonder advertenties en zonder tracking – en dat blijft zo. Je helpt het meest door {app} te delen met vrienden en familie.', supRowSubFree:'Deel de app met vrienden en familie', supFreeMore:'Meer van {app}', supFreeThanks:'Bedankt dat je erbij bent.'});
+Object.assign(T.bs, {supFreeTitle:'Hvala što koristite {app}', supFreeLead:'Aplikacija {app} je besplatna, bez reklama i praćenja – i takva će ostati. Najviše pomažete ako je podijelite s prijateljima i porodicom.', supRowSubFree:'Podijelite aplikaciju s prijateljima i porodicom', supFreeMore:'Više o aplikaciji {app}', supFreeThanks:'Hvala što ste s nama.'});
+Object.assign(T.sq, {supFreeTitle:'Faleminderit që përdorni {app}', supFreeLead:'Aplikacioni {app} është falas, pa reklama dhe pa gjurmim – dhe do të mbetet i tillë. Më shumë ndihmoni nëse e ndani me miqtë dhe familjen.', supRowSubFree:'Ndajeni aplikacionin me miqtë dhe familjen', supFreeMore:'Më shumë nga {app}', supFreeThanks:'Faleminderit që jeni me ne.'});
+Object.assign(T.ar, {supFreeTitle:'شكرًا لاستخدامك {app}', supFreeLead:'{app} مجاني وبلا إعلانات ولا تتبّع، وسيبقى كذلك. أكثر ما يساعدنا أن تشارك {app} مع أصدقائك وعائلتك.', supRowSubFree:'شارك التطبيق مع أصدقائك وعائلتك', supFreeMore:'المزيد من {app}', supFreeThanks:'شكرًا لأنك معنا.'});
+Object.assign(T.ur, {supFreeTitle:'{app} استعمال کرنے کا شکریہ', supFreeLead:'{app} مفت ہے، بغیر اشتہارات اور بغیر ٹریکنگ کے – اور ایسی ہی رہے گی۔ سب سے زیادہ مدد یہ ہے کہ آپ {app} اپنے دوستوں اور گھر والوں کے ساتھ شیئر کریں۔', supRowSubFree:'ایپ دوستوں اور گھر والوں کے ساتھ شیئر کریں', supFreeMore:'{app} کے بارے میں مزید', supFreeThanks:'ہمارے ساتھ ہونے کا شکریہ۔'});
+Object.assign(T.id, {supFreeTitle:'Terima kasih telah menggunakan {app}', supFreeLead:'{app} gratis, tanpa iklan dan tanpa pelacakan – dan akan tetap begitu. Cara terbaik untuk membantu adalah membagikan {app} kepada teman dan keluarga.', supRowSubFree:'Bagikan app kepada teman dan keluarga', supFreeMore:'Lebih lanjut tentang {app}', supFreeThanks:'Terima kasih sudah bersama kami.'});
+Object.assign(T.ms, {supFreeTitle:'Terima kasih kerana menggunakan {app}', supFreeLead:'{app} percuma, tanpa iklan dan tanpa penjejakan – dan akan kekal begitu. Cara terbaik untuk membantu ialah berkongsi {app} dengan rakan dan keluarga.', supRowSubFree:'Kongsi app dengan rakan dan keluarga', supFreeMore:'Lagi daripada {app}', supFreeThanks:'Terima kasih kerana bersama kami.'});
+Object.assign(T.bn, {supFreeTitle:'{app} ব্যবহার করার জন্য ধন্যবাদ', supFreeLead:'{app} বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া – এবং সবসময় তা-ই থাকবে। সবচেয়ে বেশি সাহায্য করবেন যদি {app} বন্ধু ও পরিবারের সঙ্গে শেয়ার করেন।', supRowSubFree:'বন্ধু ও পরিবারের সঙ্গে অ্যাপটি শেয়ার করুন', supFreeMore:'{app} সম্পর্কে আরও', supFreeThanks:'আমাদের সঙ্গে থাকার জন্য ধন্যবাদ।'});
+Object.assign(T.fa, {supFreeTitle:'از اینکه از {app} استفاده می‌کنید سپاسگزاریم', supFreeLead:'{app} رایگان است، بدون تبلیغ و بدون ردیابی – و همین‌طور می‌ماند. بیشترین کمک این است که {app} را با دوستان و خانواده‌تان به اشتراک بگذارید.', supRowSubFree:'برنامه را با دوستان و خانواده به اشتراک بگذارید', supFreeMore:'بیشتر از {app}', supFreeThanks:'از اینکه با ما هستید سپاسگزاریم.'});
+Object.assign(T.ru, {supFreeTitle:'Спасибо, что пользуетесь {app}', supFreeLead:'Приложение {app} бесплатно, без рекламы и отслеживания – и останется таким. Больше всего вы поможете, если поделитесь {app} с друзьями и близкими.', supRowSubFree:'Поделитесь приложением с друзьями и близкими', supFreeMore:'Больше о {app}', supFreeThanks:'Спасибо, что вы с нами.'});
+Object.assign(T.it, {supFreeTitle:'Grazie per usare {app}', supFreeLead:'L’app {app} è gratuita, senza pubblicità né tracciamento, e lo resterà. Il modo migliore per aiutarci è condividerla con amici e familiari.', supRowSubFree:'Condividi l’app con amici e familiari', supFreeMore:'Altro su {app}', supFreeThanks:'Grazie di essere con noi.'});
 /* Die Angaben des Impressums (Spec § 16): Name und E-Mail wie in docs/DATENSCHUTZ.md, Anschrift und Telefon vom Inhaber
    (01.12.2026); eine USt-IdNr. oder W-IdNr. gibt es nicht. Nicht übersetzt; dieselben Angaben in der App und in docs/IMPRESSUM.md. */
 const IMPRINT = {
@@ -3556,6 +3588,7 @@ const P = {
   lock:'<rect x="6" y="10.5" width="12" height="9" rx="2" fill="currentColor" stroke="none"/><path d="M8.6 10.5V8a3.4 3.4 0 0 1 6.8 0v2.5"/>',
   flashlight:'<path d="M9 3h6v4l-1.5 3v10.5h-3V10L9 7z"/><path d="M12 12.5v2"/>',
   camera:'<path d="M4 8.5h3.5l1.5-2h6l1.5 2H20v10H4z"/><circle cx="12" cy="13.3" r="3.2"/>',
+  globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.2 3.6 4.9 3.6 8s-1.2 5.8-3.6 8c-2.4-2.2-3.6-4.9-3.6-8S9.6 6.2 12 4z"/>',   // Phase 26, Teil D
   appGlyph:'<path d="M18.6 15.6A7.6 7.6 0 0 1 8.4 5.4a7.7 7.7 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/><circle cx="16.6" cy="7.4" r="1.7" fill="currentColor" stroke="none"/>'  /* placeholder brand mark */
 };
 function ic(name, size = 24, cls = ''){
@@ -3660,7 +3693,7 @@ function topBarHTML(ph){
   /* Änderung 3: der Einstellungsknopf sitzt rechts (in der Leiste ganz außen), die Chips links */
   /* Phase 24: golden pochendes Herz für Unterstützer, links im Platz, den die Leiste für die Symmetrie freihält (Duo: unter dem Zahnrad) */
   return `<div class="topbar">
-    ${supSub() && S.section === 'prayers' ? `<button class="heart-btn lg" data-act="heart" data-fkey="heart" aria-label="${esc(t('tipSubActive',{app:t('appName')}))}">${ic('heart',24)}</button>` : ''}
+    ${(supSub() || !S.supportOn) && S.section === 'prayers' ? `<button class="heart-btn${supSub() ? ' lg' : ' free'}" data-act="heart" data-fkey="heart" aria-label="${esc(supSub() ? t('tipSubActive',{app:t('appName')}) : t('supportRow',{app:t('appName')}))}">${ic('heart',24)}</button>` : ''}
     ${S.section !== 'prayers' ? '' : `<div class="chips" role="tablist" aria-label="${esc(t('navPrayers'))}">${chips.map(([id, icon, name, val, spoken]) => {
       const label = !withVal;
       return `<button class="chip lg" role="tab" aria-selected="${S.tab === id}" data-act="tab" data-v="${id}" data-fkey="tab-${id}"
@@ -4069,15 +4102,12 @@ const PAGES = {
       + rowNav({label:t('sound'), value:t(SOUND_KEY[S.sound]), v:'sound'})
       + rowLink({label:t('previewAdhan'), act:'open-adhan', icon:'waveform'}),
         {header:t('secNotif'), footer:S.notifAllowed === false ? t('notifDeniedFooter') : ''})
-    /* Änderung 8: Unterstützen auch nach dem Onboarding – seit Phase 26 nur, wenn die Unterstützung angeboten wird (nicht in 1.0) */
-    + (!S.supportOn ? '' : group(`<button class="row support-row" data-act="push" data-v="support" data-fkey="nav-support"><span class="row-ic">${ic('heart',20)}</span>
-        <span class="row-label">${t('supportRow',{app:t('appName')})}${S.tipSub ? ' ' + supBadge() : ''}${sub(t('supportRowSub'))}</span>${ic('chevronRight',14,'chev flip-rtl')}</button>`))
+    /* Änderung 8: Unterstützen auch nach dem Onboarding – seit Phase 26, Teil D, auch ohne Käufe: teilen, Website, Instagram */
+    + (group(`<button class="row support-row" data-act="push" data-v="support" data-fkey="nav-support"><span class="row-ic">${ic('heart',20)}</span>
+        <span class="row-label">${t('supportRow',{app:t('appName')})}${supSub() ? ' ' + supBadge() : ''}${sub(t(S.supportOn ? 'supportRowSub' : 'supRowSubFree'))}</span>${ic('chevronRight',14,'chev flip-rtl')}</button>`))
     + group(
-        /* Phase 26, Teil B (Spec § 17): die Website zuerst, dann Instagram – die Links nach außen */
-        `<button class="row" data-act="link-web" data-fkey="lnk-web"><span class="row-label">${t('website')}${sub(WEBSITE)}</span>${ic('arrowUpRight',16,'chev')}</button>`
-      /* Phase 26, Teil C (§ 17): Instagram nach der Website; die Zeile „Quellcode“ ist entfallen (entschieden am 12.12.2026) */
-      + `<button class="row" data-act="link-ig" data-fkey="lnk-ig"><span class="row-label">${t('instagram')}${sub(INSTAGRAM)}</span>${ic('arrowUpRight',16,'chev')}</button>`
-      + rowNav({label:t('privacy'), value:t('privacyValue'), v:'privacy'})
+        /* Phase 26, Teil D: Website und Instagram stehen auf der Seite „Unterstützen“ */
+        rowNav({label:t('privacy'), value:t('privacyValue'), v:'privacy'})
       + rowNav({label:t('imprint'), v:'imprint'})   // Phase 25 (Spec § 16): zwei Schritte von jedem Tab, ⚙︎ und diese Zeile
       + rowValue(t('version'), '1.0 (1)'),
         {header:t('secAbout'), footer:t('disclaimer')})
@@ -4104,6 +4134,15 @@ const PAGES = {
   /* Phase 24 (Spec § 15): erst wofür, dann einmalig (In-App-Kauf, Verbrauchsartikel) und monatlich (Abo),
      darunter das Weiterempfehlen. Nach dem Kauf steht der Dank über dem Betrag; man kann erneut geben. */
   support(){
+    /* Phase 26, Teil D: Website und Instagram, auf der Seite in beiden Fassungen */
+    const more = group(`<button class="row" data-act="link-web" data-fkey="lnk-web"><span class="row-ic row-logo">${appIconImg(28, 'ai-row')}</span><span class="row-label">${t('website')}${sub(WEBSITE)}</span>${ic('arrowUpRight',16,'chev')}</button>`
+      + `<button class="row" data-act="link-ig" data-fkey="lnk-ig"><span class="row-ic row-logo ig-glyph">${IG_GLYPH}</span><span class="row-label">${t('instagram')}${sub(INSTAGRAM)}</span>${ic('arrowUpRight',16,'chev')}</button>`,
+      {header:t('supFreeMore',{app:t('appName')})});
+    /* Ohne Käufe (1.0): kein Wort zu Geld (App Review 3.1.1) */
+    if (!S.supportOn) return `<div class="sup-hero"><div class="onb-badge">${ic('heart',44)}</div><h2>${t('supFreeTitle',{app:t('appName')})}</h2><p>${t('supFreeLead',{app:t('appName')})}</p></div>`
+      + group(rowLink({label:t('supportShare'), act:'support-share', icon:'share'}))
+      + more
+      + `<p class="card-foot">${t('supFreeThanks')}</p>`;
     const items = [['shield','supAcc'],['gear','supCare'],['book','supContent']];
     const tp = S.tip, busy = tp.state === 'buying', load = tp.state === 'loading';
     const card = (cls, icon, title, body, extra = '') => `<div class="card tip-card ${cls}" role="status"><span class="tip-ic">${ic(icon,22)}</span><div><h3>${title}</h3><p>${body}</p>${extra}</div></div>`;
@@ -4141,6 +4180,7 @@ const PAGES = {
               {header:t('supportWhat')})
       + note + tips
       + group(rowLink({label:t('supportShare'), act:'support-share', icon:'share'}), {footer:t('tipShareFoot',{app:t('appName')})})
+      + more
       + `<p class="card-foot">${t('supportFoot')}</p>`;
   },
   method(){

@@ -154,6 +154,9 @@ const STATES = [
   { file: 'iphone/83-settings-support-sub-thanks', at: hm(14, 25), s: { ...sup, tipSub: true, tip: { state: 'thanks', which: 'Monthly' }, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 240 } },
   { file: 'iphone/83-settings-support-sub-ending', at: hm(14, 25), s: { ...sup, tipSub: true, tipEnding: true, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 'end' } },
   { file: 'iphone/83-settings-support-ax', at: hm(14, 25), s: { ...sup, bigType: true, stack: { settings: ['settings', 'support'] } }, scroll: { 'pg-support': 640 } },
+  // Phase 26, Teil D (Spec § 15.6): in 1.0 die Seite ohne Geld – Dank, Weiterempfehlen, „Mehr von Vaqt“ mit Website und Instagram
+  { file: 'iphone/83-settings-support-free', at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } } },
+  { file: 'iphone/83-settings-support-free-dark', dark: true, at: hm(14, 25), s: { ...home, stack: { settings: ['settings', 'support'] } } },
 
   // Wecker zu Fadschr – Phase 17 (Spec § 10.8): Seite in allen Zuständen, Chip in der Fadschr-Zeile
   { file: 'iphone/24-home-alarm-chip', at: hm(14, 25), s: { ...home, alarmOn: true } },

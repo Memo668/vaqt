@@ -967,6 +967,16 @@ public enum L10n {
     public static var website: String { text("website") }
     /// „Instagram“
     public static var instagram: String { text("instagram") }
+    /// „Danke, dass du {app} nutzt“
+    public static func supFreeTitle(app: String) -> String { text("supFreeTitle", app) }
+    /// „{app} ist kostenlos, ohne Werbung und ohne Tracking – und soll es bleiben. Am meisten hilfst du, wenn du {app} mit Freunden und Familie teilst.“
+    public static func supFreeLead(app: String) -> String { text("supFreeLead", app) }
+    /// „Teile die App mit Freunden und Familie“
+    public static var supRowSubFree: String { text("supRowSubFree") }
+    /// „Mehr von {app}“
+    public static func supFreeMore(app: String) -> String { text("supFreeMore", app) }
+    /// „Danke, dass du dabei bist.“
+    public static var supFreeThanks: String { text("supFreeThanks") }
 
     /// Name einer Sure aus `SURAH` im Prototyp, z. B. „Al-Baqara“ für 2.
     public static func surahName(_ surah: Int) -> String { text("surah_\(surah)") }
@@ -1455,6 +1465,11 @@ public enum L10n {
         "ob4BodyNoSupport",
         "website",
         "instagram",
+        "supFreeTitle",
+        "supFreeLead",
+        "supRowSubFree",
+        "supFreeMore",
+        "supFreeThanks",
         "surah_2",
         "surah_13",
         "surah_20",
