@@ -50,7 +50,7 @@ struct PrayersTab: View {
             // Neben der senkrechten Leiste endet der Pager an ihrem Rand: Die nächste Seite schaut sonst
             // hinter der Leiste hervor.
             .clipsPagesAtVerticalBar()
-            .prayersTopBar(selection: $page, onSettings: { path.append(.settings) }, onHeart: heartAction)
+            .prayersTopBar(selection: $page, onSettings: { path.append(.settings) }, heart: heart)
             // Wer die Anleitung verlässt – Chip, Wischen, „Qibla öffnen“ –, hebt die manuelle Wahl auf
             // (`goPane()`). Ein anderer Tab und die Einstellungen lassen sie stehen, wie im Prototyp.
             .onChange(of: page) { previous, _ in
@@ -76,10 +76,11 @@ struct PrayersTab: View {
         path.append(.support)
     }
 
-    /// Tippen auf das goldene Herz; ohne laufendes Abo kein Herz (Spec § 15.3).
-    private var heartAction: (() -> Void)? {
-        guard support?.isSupporter == true else { return nil }
-        return { openSupport() }
+    /// Das Herz in der Leiste: in Vaqt 1.0 (ohne `SupportStore`) das schlichte, mit Käufen das goldene nur mit Abo
+    /// (Spec § 15.3, § 15.6). Tippen öffnet „Unterstützen“.
+    private var heart: TopBarHeart? {
+        TopBarHeart.style(offersSupport: support != nil, isSupporter: support?.isSupporter == true)
+            .map { TopBarHeart(style: $0, action: openSupport) }
     }
 }
 

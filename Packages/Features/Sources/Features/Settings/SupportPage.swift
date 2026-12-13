@@ -45,6 +45,7 @@ struct SupportPage: View {
                     availabilitySection
                 }
                 shareSection
+                SupportMoreSection()
                 Section {
                     Text(L10n.supportFoot)
                         .textStyle(.footnote, lineHeight: ListRowMetrics.footerLineHeight)

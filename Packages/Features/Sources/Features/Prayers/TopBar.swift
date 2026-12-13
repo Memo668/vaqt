@@ -11,12 +11,13 @@ import SwiftUI
 /// „Anleitung“ gewählt –, rücken die Chips nur so weit von der Mitte weg, dass sie den Kreis nicht
 /// berühren. Im Prototyp laufen sie dann ein Stück unter den Kreis.
 ///
-/// Solange das Abo läuft, steht im freien Platz am Anfang das golden pochende Herz (Spec § 15.3).
+/// Im freien Platz am Anfang steht das Herz (`TopBarHeart`): in Vaqt 1.0 das schlichte (Spec § 15.6), mit Käufen das
+/// golden pochende, solange das Abo läuft (Spec § 15.3).
 struct TopBar: View {
     @Binding var selection: PrayersPage
     let onSettings: () -> Void
-    /// Tippen auf das goldene Herz; `nil` ohne laufendes Abo – dann gibt es kein Herz.
-    var onHeart: (() -> Void)?
+    /// Das Herz; `nil` – mit Käufen ohne laufendes Abo – gibt es keins.
+    var heart: TopBarHeart?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -31,11 +32,14 @@ struct TopBar: View {
         FloatingBar {
             // Mit Titeln nur, wenn auf der anderen Seite ein Platz so breit wie der Kreis frei bleibt
             // (`grid-template-columns: var(--bar-h) 1fr var(--bar-h)`).
-            TopBarLayout(spacing: Layout.chipGap, reservesLeadingSpace: !collapsed || onHeart != nil) {
+            TopBarLayout(spacing: Layout.chipGap, reservesLeadingSpace: !collapsed || heart != nil) {
                 chips(collapsed: collapsed)
                 GlassCircleButton(systemImage: "gearshape", label: L10n.tabSettings, action: onSettings)
-                if let onHeart {
-                    SupporterHeartButton(label: L10n.tipSubActive(app: L10n.appName), action: onHeart)
+                if let heart {
+                    switch heart.style {
+                    case .plain: PlainHeartButton(label: heart.label, action: heart.action)
+                    case .golden: SupporterHeartButton(label: heart.label, action: heart.action)
+                    }
                 }
             }
         }
@@ -128,8 +132,8 @@ private struct TopBarLayout: SwiftUI.Layout {
 struct VerticalTopBar: ToolbarContent {
     @Binding var selection: PrayersPage
     let onSettings: () -> Void
-    /// Das goldene Herz unter dem Einstellungskreis (Spec § 15.3); `nil` ohne laufendes Abo.
-    var onHeart: (() -> Void)?
+    /// Das Herz unter dem Einstellungskreis (Spec § 15.3, § 15.6); `nil` – mit Käufen ohne laufendes Abo – keins.
+    var heart: TopBarHeart?
     var reduceMotion = false
 
     var body: some ToolbarContent {
@@ -137,13 +141,16 @@ struct VerticalTopBar: ToolbarContent {
             Button(L10n.tabSettings, systemImage: "gearshape", action: onSettings)
         }
         .axisBehavior(.verticalPreferred)
-        if let onHeart {
+        if let heart {
             ToolbarSpacer(.fixed, placement: .topBarLeading)
             ToolbarItem(placement: .topBarLeading) {
-                Button(action: onHeart) {
-                    SupporterHeart(beats: !reduceMotion)
+                Button(action: heart.action) {
+                    switch heart.style {
+                    case .plain: PlainHeart(beats: !reduceMotion)
+                    case .golden: SupporterHeart(beats: !reduceMotion)
+                    }
                 }
-                .accessibilityLabel(L10n.tipSubActive(app: L10n.appName))
+                .accessibilityLabel(heart.label)
             }
             .axisBehavior(.verticalPreferred)
         }
@@ -196,13 +203,13 @@ extension View {
     /// die Leiste des Systems; stehen die Leisten senkrecht am Rand, als Einträge in der Leiste des
     /// Systems.
     ///
-    /// - Parameter onHeart: Tippen auf das goldene Herz der Unterstützer; ohne Angabe kein Herz.
+    /// - Parameter heart: das Herz am Anfang der Leiste (Spec § 15.3, § 15.6); ohne Angabe keins.
     func prayersTopBar(
-        selection: Binding<PrayersPage>, onSettings: @escaping () -> Void, onHeart: (() -> Void)? = nil
+        selection: Binding<PrayersPage>, onSettings: @escaping () -> Void, heart: TopBarHeart? = nil
     ) -> some View {
         modifier(TopBarPlacement(
-            bar: { TopBar(selection: selection, onSettings: onSettings, onHeart: onHeart) },
-            verticalItems: { VerticalItems.prayers(selection: selection, onSettings: onSettings, onHeart: onHeart) }
+            bar: { TopBar(selection: selection, onSettings: onSettings, heart: heart) },
+            verticalItems: { VerticalItems.prayers(selection: selection, onSettings: onSettings, heart: heart) }
         ))
     }
 
@@ -219,7 +226,7 @@ extension View {
 
 /// Was in die senkrechte Leiste gehört.
 private enum VerticalItems {
-    case prayers(selection: Binding<PrayersPage>, onSettings: () -> Void, onHeart: (() -> Void)?)
+    case prayers(selection: Binding<PrayersPage>, onSettings: () -> Void, heart: TopBarHeart?)
     case settings(onSettings: () -> Void)
 }
 
@@ -235,9 +242,9 @@ private struct TopBarPlacement<Bar: View>: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 27.1, *), verticalBarEdge != nil {
             switch verticalItems() {
-            case .prayers(let selection, let onSettings, let onHeart):
+            case .prayers(let selection, let onSettings, let heart):
                 content.toolbar {
-                    VerticalTopBar(selection: selection, onSettings: onSettings, onHeart: onHeart, reduceMotion: reduceMotion)
+                    VerticalTopBar(selection: selection, onSettings: onSettings, heart: heart, reduceMotion: reduceMotion)
                 }
             case .settings(let onSettings):
                 content.toolbar { VerticalSettingsBar(onSettings: onSettings) }
@@ -247,5 +254,32 @@ private struct TopBarPlacement<Bar: View>: ViewModifier {
                 .safeAreaBar(edge: .top, spacing: 0, content: bar)
                 .toolbar(.hidden, for: .navigationBar)
         }
+    }
+}
+
+/// Das Herz am Anfang der oberen Leiste des Gebete-Tabs: Art, Text für VoiceOver und was Tippen tut.
+struct TopBarHeart {
+    enum Style: Equatable {
+        /// Schlicht, ohne Kreis, hell weiß und dunkel schwarz – in Vaqt 1.0 ohne Käufe (Phase 26, Teil D, Spec § 15.6).
+        case plain
+        /// Golden im Glass-Kreis – mit Käufen, solange das Abo läuft (Spec § 15.3).
+        case golden
+    }
+
+    let style: Style
+    let action: () -> Void
+
+    /// „Vaqt unterstützen“ für das schlichte, „Du unterstützt Vaqt monatlich“ für das goldene Herz.
+    var label: String {
+        switch style {
+        case .plain: L10n.supportRow(app: L10n.appName)
+        case .golden: L10n.tipSubActive(app: L10n.appName)
+        }
+    }
+
+    /// Welches Herz es gibt: ohne Käufe immer das schlichte; mit Käufen das goldene nur mit Abo, sonst keins.
+    static func style(offersSupport: Bool, isSupporter: Bool) -> Style? {
+        guard offersSupport else { return .plain }
+        return isSupporter ? .golden : nil
     }
 }

@@ -267,22 +267,28 @@ public struct LinkValueRow: View {
     }
 }
 
-/// Zeile, die eine Adresse außerhalb der App öffnet, mit ↗ in Tertiärfarbe – „Quellcode“ im Prototyp.
-public struct ExternalLinkRow: View {
+/// Zeile, die eine Adresse außerhalb der App öffnet, mit ↗ in Tertiärfarbe – seit Phase 26 „Website“ und „Instagram“,
+/// davor ein Logo (`leading`); die Trennlinie beginnt beim Titel.
+public struct ExternalLinkRow<Leading: View>: View {
     private let title: String
     private let detail: String?
     private let destination: URL
+    private let leading: Leading
 
-    public init(_ title: String, detail: String? = nil, destination: URL) {
+    public init(_ title: String, detail: String? = nil, destination: URL, @ViewBuilder leading: () -> Leading) {
         self.title = title
         self.detail = detail
         self.destination = destination
+        self.leading = leading()
     }
 
     public var body: some View {
         Link(destination: destination) {
             HStack(spacing: ListRowMetrics.gap) {
+                leading
+                    .accessibilityHidden(true)
                 RowTitle(title, detail: detail)
+                    .separatorAlignedToLeading()
                 Image(systemName: "arrow.up.right")
                     .font(.system(size: ListRowMetrics.externalSymbolSize, weight: ListRowMetrics.externalSymbolWeight))
                     .foregroundStyle(Palette.labelTertiary)
@@ -292,6 +298,12 @@ public struct ExternalLinkRow: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+    }
+}
+
+extension ExternalLinkRow where Leading == EmptyView {
+    public init(_ title: String, detail: String? = nil, destination: URL) {
+        self.init(title, detail: detail, destination: destination) { EmptyView() }
     }
 }
 
@@ -423,7 +435,7 @@ public enum ListRowMetrics {
     /// `NavigationLink` setzt.
     public static let chevronSize: CGFloat = 13
     public static let chevronWeight: Font.Weight = .semibold
-    /// ↗ hinter „Quellcode“ – `ic('arrowUpRight', 16, 'chev')` in `--label-3`.
+    /// ↗ hinter „Website“ und „Instagram“ – `ic('arrowUpRight', 16, 'chev')` in `--label-3`.
     public static let externalSymbolSize: CGFloat = 10
     public static let externalSymbolWeight: Font.Weight = .semibold
     public static let externalSymbolBox: CGFloat = 16

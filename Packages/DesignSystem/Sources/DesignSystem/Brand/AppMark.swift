@@ -31,6 +31,9 @@ public struct AppMark: View {
         case accessory
         /// 14 pt mit Radius 3,5 im Kopf der Live-Aktivität „klein“ (`.app-icon-img.ai-las`, Spec § 12.3).
         case smallHeader
+        /// 28 pt mit feinem Rand vor der Zeile „Website“ auf der Seite „Unterstützen“ (`.app-icon-img.ai-row`, Phase 26,
+        /// Teil D, Spec § 17).
+        case row
     }
 
     private let size: Size
@@ -55,6 +58,12 @@ public struct AppMark: View {
             .interpolation(.high)
             .frame(width: side, height: side)
             .clipShape(shape)
+            .overlay {
+                // `.ai-row`: `box-shadow: 0 0 0 .5px rgba(0,0,0,.08)` – der weiße Grund hebt sich so vom weißen Zeilengrund ab.
+                if size == .row {
+                    shape.stroke(.black.opacity(AppMarkMetrics.rowRimOpacity), lineWidth: AppMarkMetrics.rimWidth)
+                }
+            }
             .background {
                 // `.ai-xl`: `box-shadow: 0 14px 34px rgba(0,0,0,.18), 0 0 0 .5px rgba(0,0,0,.06)`
                 if size == .large {
@@ -125,6 +134,7 @@ enum AppMarkMetrics {
         case .header: 16
         case .accessory: 24
         case .smallHeader: 14
+        case .row: 28
         }
     }
 
@@ -134,7 +144,7 @@ enum AppMarkMetrics {
         switch size {
         case .header: headerCornerRadius
         case .smallHeader: smallHeaderCornerRadius
-        case .large, .small, .accessory: side(for: size) * cornerRatio
+        case .large, .small, .accessory, .row: side(for: size) * cornerRatio
         }
     }
 
@@ -148,6 +158,8 @@ enum AppMarkMetrics {
     /// Der feine Rand um das große Zeichen (`0 0 0 .5px rgba(0,0,0,.06)`).
     static let rimOpacity = 0.06
     static let rimWidth: CGFloat = 0.5
+    /// Der feine Rand um das Zeichen in der Zeile (`.ai-row`: `0 0 0 .5px rgba(0,0,0,.08)`).
+    static let rowRimOpacity = 0.08
 }
 
 /// Ein Symbol in Akzent auf einem getönten Kreis von 112 pt – `.onb-badge` im Prototyp: Standort und

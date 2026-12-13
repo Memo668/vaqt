@@ -61,6 +61,15 @@ struct SupportAvailabilityTests {
 
     #endif
 
+    @Test("Herz in der Leiste (Spec § 15.3, § 15.6): ohne Käufe immer das schlichte, mit Käufen das goldene nur mit Abo")
+    func heart() {
+        #expect(TopBarHeart.style(offersSupport: false, isSupporter: false) == .plain)
+        #expect(TopBarHeart.style(offersSupport: true, isSupporter: true) == .golden)
+        #expect(TopBarHeart.style(offersSupport: true, isSupporter: false) == nil)
+        #expect(TopBarHeart(style: .plain, action: {}).label == L10n.supportRow(app: L10n.appName))
+        #expect(TopBarHeart(style: .golden, action: {}).label == L10n.tipSubActive(app: L10n.appName))
+    }
+
     @Test("Schritt 5 des Onboardings: ohne Unterstützung der Text ohne Verweis auf Einstellungen › Unterstützen")
     func onboardingText() {
         #expect(OnboardingView.freeMessage(offersSupport: true) == L10n.ob4Body(app: L10n.appName))

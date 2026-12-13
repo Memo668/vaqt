@@ -39,9 +39,11 @@ struct SettingsDestination: View {
         case .imprint: ImprintPage()
         case .licenses: LicensesPage()
         case .support:
-            // Ohne Unterstützung führt kein Weg hierher; eine leere Seite statt eines Absturzes, falls doch.
+            // Mit Käufen die Seite von Phase 24, in Vaqt 1.0 die ohne Geld (Phase 26, Teil D, Spec § 15.6).
             if support != nil {
                 SupportPage()
+            } else {
+                SupportFreePage()
             }
         }
     }
@@ -55,8 +57,8 @@ struct SettingsDestination: View {
 struct SettingsPage: View {
     @Environment(SettingsModel.self) private var model
     @Environment(FajrAlarmModel.self) private var alarm
-    /// Die Unterstützung, für die Zeile „Vaqt unterstützen“ und ihr Abzeichen „Unterstützer“ (Spec § 15.3); ohne sie
-    /// keine Zeile (Vaqt 1.0, Spec § 15.6).
+    /// Die Unterstützung, für das Abzeichen „Unterstützer“ an der Zeile „Vaqt unterstützen“ (Spec § 15.3) und deren Zusatz;
+    /// ohne sie (Vaqt 1.0) die Zeile mit dem Zusatz zum Teilen (Spec § 15.6).
     @Environment(SupportStore.self) private var support: SupportStore?
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
@@ -67,9 +69,7 @@ struct SettingsPage: View {
             appearanceSection
             calculationSection
             notificationSection
-            if support != nil {
-                supportSection
-            }
+            supportSection
             aboutSection
         }
         .groupedListMetrics()
@@ -204,7 +204,7 @@ struct SettingsPage: View {
         Section {
             NavigationLink(value: SettingsRoute.support) {
                 IconRowLabel(
-                    L10n.supportRow(app: L10n.appName), detail: L10n.supportRowSub,
+                    L10n.supportRow(app: L10n.appName), detail: support == nil ? L10n.supRowSubFree : L10n.supportRowSub,
                     systemImage: "heart", tint: Palette.red,
                     badge: support?.isSupporter == true ? L10n.supBadge : nil
                 )
@@ -215,16 +215,8 @@ struct SettingsPage: View {
 
     private var aboutSection: some View {
         Section {
-            // Spec § 17 (Phase 26): die Website, dann Instagram – nur Links, kein Hinweis auf Unterstützen oder Bezahlen
-            // (App Review 3.1.1). Die Zeile „Quellcode“ ist seit dem 12.12.2026 entfallen.
-            if let url = model.websiteURL {
-                ExternalLinkRow(L10n.website, detail: SettingsModel.websiteDetail(for: url), destination: url)
-                    .listRowMetrics()
-            }
-            if let url = model.instagramURL {
-                ExternalLinkRow(L10n.instagram, detail: SettingsModel.instagramDetail(for: url), destination: url)
-                    .listRowMetrics()
-            }
+            // Website und Instagram stehen seit Phase 26, Teil D, auf der Seite „Unterstützen“ (Spec § 17); die Zeile
+            // „Quellcode“ ist seit dem 12.12.2026 entfallen.
             NavigationLink(value: SettingsRoute.privacy) {
                 ValueRowLabel(L10n.privacy, value: L10n.privacyValue)
             }
