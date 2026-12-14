@@ -20,8 +20,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.9.1"
-    CURRENT_PROJECT_VERSION: "8"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "9"
     # Bundle-ID und App Group des Entwicklerkontos (Einzelperson, entschieden am 15.11.2026: „Mit deinem
     # Namen“; docs/OPEN-QUESTIONS.md). Nach dem ersten Upload nicht mehr ändern. Beide stehen nur hier:
     # Info.plists, Entitlements und Hintergrundaufgabe beider Targets nehmen sie von hier, Makefile und
@@ -34,10 +34,9 @@ settings:
     # Adresse hinter Einstellungen › Über › Instagram (Phase 26, Teil C, Spec § 17): der Kanal @vaqt.online. Leer gelassen,
     # fehlt die Zeile. Die Zeile „Quellcode“ (SOURCE_CODE_URL) ist seit dem 12.12.2026 entfallen.
     INSTAGRAM_URL: https://www.instagram.com/vaqt.online/
-    # Adresse hinter Einstellungen › Unterstützen › „App weiterempfehlen“. Während der Beta die öffentliche
-    # Einladung zu TestFlight (entschieden am 18.11.2026); vor dem App Store die Seite der App eintragen,
-    # https://apps.apple.com/app/id6835351684 (docs/OPEN-QUESTIONS.md, „Vor dem App Store“).
-    APP_STORE_URL: https://testflight.apple.com/join/2jTMrhur
+    # Adresse hinter Einstellungen › Unterstützen › „App weiterempfehlen“. Während der Beta war es die öffentliche
+    # Einladung zu TestFlight (entschieden am 18.11.2026); seit 1.0 (9) die Seite der App im App Store.
+    APP_STORE_URL: https://apps.apple.com/app/id6835351684
     # Datenschutzerklärung unter Einstellungen › Unterstützen › „Monatlich unterstützen“ (Phase 24, Spec § 15.1) – wie
     # in App Store Connect: deutsch für die deutsche Sprache der App, sonst englisch (docs/APP-STORE.md).
     # Seit Phase 26 (entschieden am 12.12.2026): die Rechtstexte auf vaqt.online; die Dateien in docs/ sind die Vorlage.
