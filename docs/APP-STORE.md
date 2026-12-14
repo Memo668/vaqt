@@ -40,6 +40,7 @@ Weitere Schnittstellen, für die Apple einen Grund verlangt – Zeitstempel von 
 Für den App Store Pflicht, für TestFlight mit externen Testern ebenfalls. Der Text liegt in `docs/DATENSCHUTZ.md` (Deutsch, maßgeblich) und `docs/PRIVACY.md` (Englisch), geschrieben am 14.11.2026 auf Grundlage der Seite „Datenschutz“ in der App (`PAGES.privacy`) und dieser Datei, genauer gefasst nach dem Code: was auf dem Gerät bleibt, Standort und Ortssuche über MapKit, Mitteilungen, Widgets und Live-Aktivität ohne Server, Teilen und Links, was Apple erhebt, was TestFlight an den Anbieter gibt, die Rechte nach der DSGVO.
 
 - **Adresse:** seit dem 12.12.2026 auf vaqt.online – `https://vaqt.online/datenschutz` (Deutsch) und `https://vaqt.online/privacy` (Englisch); die Dateien in `docs/` sind die Vorlage der Seiten. Bis dahin lagen sie auf GitHub (entschieden am 14.11.2026). In App Store Connect gehört die deutsche Adresse zur deutschen Lokalisierung, die englische zur englischen.
+- **Version 1.0 ohne Käufe (entschieden am 14.12.2026, „Absatz raus“):** Der Abschnitt „Unterstützen (In-App-Kauf)“ und der Halbsatz zum Kauf im „Kurz gesagt“ sind für 1.0 aus `docs/DATENSCHUTZ.md` und `docs/PRIVACY.md` entfernt, „Stand“ 14.12.2026; der Abschnitt zu TestFlight bleibt. Er kommt mit der Version zurück, die die Unterstützung bringt (Text in der Git-Geschichte). Die Seiten auf vaqt.online zieht der Betreiber der Website nach.
 - **Vor dem Veröffentlichen ausfüllen:** den Verantwortlichen (Name, Anschrift, E-Mail) und wie lange die Angaben aus TestFlight aufbewahrt werden; beides steht als `TODO(placeholder)` im Text. Danach den Text prüfen lassen.
 - **Genauer als die Seite in der App:** Die Seite „Datenschutz“ sagt wie im Prototyp: „Dein Standort wird nur auf diesem Gerät zur Berechnung verwendet und verlässt es nie.“ Für den Stadtnamen gehen die Koordinaten aber an Apple, ebenso der Suchtext der Ortssuche. Die Erklärung sagt das so; der Text in der App ist eine Frage für den App Store (`docs/OPEN-QUESTIONS.md`, „Vor dem App Store“).
 
@@ -89,6 +90,126 @@ Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (R
   - Englisch: `Legal notice (Impressum): https://vaqt.online/impressum`
 - **Händlerangaben** nach dem Digital Services Act (Status „Händler“): dieselbe Anschrift, Telefonnummer und E-Mail wie im Impressum. Für Version 1.0 ohne Käufe gilt „kein Händler“ (Phase 26, oben unter „In-App-Käufe“); die Angaben hier erst mit der Version, die Käufe bringt. Sie trägt der Inhaber selbst in App Store Connect ein; Apple prüft Telefon und E-Mail mit Codes.
 - **Ändert sich eine Angabe,** ändern sich die App (`Imprint`), der Prototyp (`IMPRINT`), `docs/IMPRESSUM.md` und die Händlerangaben zusammen.
+
+## App Store: Version 1.0 (9)
+
+Eingereicht am 14.12.2026 mit manueller Freigabe (Entscheidungen vom 27.11. und 08.12.2026: 1.0 (9), Store-Name „Vaqt – Prayer Time & Verse“ auf Deutsch und Englisch, 1.0 ohne Käufe). Die Texte hat der Nutzer am 14.12.2026 per Auswahl freigegeben („So eintragen“). Grundlage war die Beta-Beschreibung (unten). Sie sagen „kostenlos, werbefrei, ohne Tracking“, nennen weder Unterstützung noch Kauf oder Spende und enden mit der Zeile zum Impressum (oben).
+
+### Deutsch (Primärsprache)
+
+| Feld | Inhalt | Zeichen |
+|---|---|---|
+| Name | Vaqt – Prayer Time & Verse | 26 |
+| Untertitel | Gebetszeiten, Qibla & Adhan | 27 |
+| Werbetext | Kostenlos, werbefrei, ohne Tracking: Gebetszeiten für deinen Ort, Qibla-Kompass, Adhan, ein Vers am Tag und Nachholen – auf iPhone und Apple Watch. | 147 |
+| Schlüsselwörter | `Gebetszeiten,Namaz,Salah,Qibla,Kibla,Adhan,Ezan,Gebet,Islam,Muslim,Koran,Vakit,Kaaba,Hijri,Kaza,Fajr` | 100 |
+
+Beschreibung (1963 Zeichen):
+
+```text
+Vaqt zeigt dir die fünf täglichen Gebetszeiten – kostenlos, werbefrei, ohne Tracking und ohne Konto. Die App rechnet die Zeiten auf deinem iPhone, für deinen Standort oder eine Stadt, die du wählst.
+
+GEBETSZEITEN
+• Tagesbogen mit Countdown zum nächsten Gebet, Sonnenaufgang und Verbotszeiten
+• Berechnungsmethoden für viele Länder, Asr nach Hanafi oder Standard, Regeln für hohe Breiten und Korrekturen je Gebet
+• Verbotszeiten nach deiner Rechtsschule
+• Die Zeiten anderer Tage, dazu das Datum nach dem Hidschra-Kalender
+
+QIBLA
+• Kompass mit der Richtung zur Kaaba – er zeigt dir, wann du richtig ausgerichtet bist
+
+ANLEITUNG
+• Zu jedem Gebet die Rakʿat und die Formeln auf Arabisch und in Umschrift
+• „Gebet Schritt für Schritt“ begleitet dich durch ein ganzes Gebet
+
+VERS DES TAGES
+• Jeden Tag ein Vers aus dem Koran, auf Arabisch und in deiner Sprache – zum Teilen und Kopieren
+
+NACHHOLEN
+• Behalte im Blick, welche Gebete du nachholst, mit Tagesplan und einem Rechner für versäumte Zeiträume
+
+MITTEILUNGEN UND WECKER
+• Zu jedem Gebet eine Mitteilung mit Adhan, Systemton oder still, auf Wunsch mit Erinnerung vorher
+• Wecker zu Fadschr, der auch im Stummmodus und bei Fokus klingelt
+• Live-Aktivität zum nächsten Gebet auf dem Sperrbildschirm und in der Dynamic Island
+
+WIDGETS, CARPLAY UND APPLE WATCH
+• Widgets für Home- und Sperrbildschirm, StandBy und CarPlay
+• Eine App für die Apple Watch mit den Zeiten des Tages und der Qibla
+
+DEINE APP
+• 24 Grundfarben, hell und dunkel, auf Wunsch auch das App-Icon in deiner Farbe
+• 16 Sprachen: Deutsch, Türkisch, Englisch, Spanisch, Französisch, Niederländisch, Bosnisch, Albanisch, Arabisch, Urdu, Indonesisch, Malaiisch, Bengali, Persisch, Russisch und Italienisch
+
+DATENSCHUTZ
+Vaqt erhebt keine Daten: kein Konto, keine Werbung, keine Analyse-Tools. Einstellungen und Nachholen bleiben auf deinem Gerät. Für den Ortsnamen und die Ortssuche nutzt die App Apple Karten.
+
+Impressum: https://vaqt.online/impressum
+```
+
+### Englisch
+
+| Feld | Inhalt | Zeichen |
+|---|---|---|
+| Name | Vaqt – Prayer Time & Verse | 26 |
+| Untertitel | Qibla, Adhan & Salah Guide | 26 |
+| Werbetext | Free, ad-free, no tracking: prayer times for where you are, a Qibla compass, the adhan, a verse a day and qada tracking – on iPhone and Apple Watch. | 148 |
+| Schlüsselwörter | `salah,salat,namaz,qibla,adhan,azan,athan,muslim,islam,quran,fajr,qada,kaaba,hijri,compass,mosque` | 96 |
+
+Beschreibung (1837 Zeichen):
+
+```text
+Vaqt shows you the five daily prayer times – free, ad-free, no tracking and no account. The app calculates the times on your iPhone, for your location or a city you choose.
+
+PRAYER TIMES
+• A day arc with a countdown to the next prayer, sunrise and the makruh times
+• Calculation methods for many countries, Asr by Hanafi or standard, high-latitude rules and adjustments per prayer
+• Makruh times according to your madhab
+• The times of other days, with the Hijri date
+
+QIBLA
+• A compass pointing to the Kaaba that tells you when you are facing the right way
+
+PRAYER GUIDE
+• The rakʿahs and recitations of every prayer in Arabic and transliteration
+• “Prayer step by step” walks you through a whole prayer
+
+VERSE OF THE DAY
+• A verse from the Quran every day, in Arabic and your language – to share and copy
+
+QADA
+• Keep track of the prayers you are making up, with a daily plan and a calculator for missed periods
+
+NOTIFICATIONS AND ALARM
+• A notification for every prayer with the adhan, a system sound or silent, plus an optional reminder before
+• A Fajr alarm that rings even in silent mode and with Focus on
+• A Live Activity for the next prayer on the Lock Screen and in the Dynamic Island
+
+WIDGETS, CARPLAY AND APPLE WATCH
+• Widgets for the Home Screen, Lock Screen, StandBy and CarPlay
+• An Apple Watch app with today’s times and the Qibla
+
+MAKE IT YOURS
+• 24 accent colours, light and dark, and the app icon in your colour if you like
+• 16 languages: German, Turkish, English, Spanish, French, Dutch, Bosnian, Albanian, Arabic, Urdu, Indonesian, Malay, Bengali, Persian, Russian and Italian
+
+PRIVACY
+Vaqt collects no data: no account, no ads, no analytics. Your settings and qada progress stay on your device. For the city name and the city search the app uses Apple Maps.
+
+Legal notice (Impressum): https://vaqt.online/impressum
+```
+
+### Bildschirmfotos und App-Vorschau
+
+- **6,9″ (1320 × 2868), Deutsch und Englisch:** je 10 Bilder mit Überschrift aus den Store-Bildern des Nutzers vom 30.11.2026 (`DE.zip`, `EN.zip`, nicht im Repo), in ihrer Reihenfolge 01–10: Zeiten, Qibla, Schritt für Schritt, Anleitung, Nachholen, Vers, Wecker zu Fadschr, Stil, Berechnungsmethode, Zeiten nachts. Freigegeben am 14.12.2026 („Deine 10 + Videos“). Keine Seite mit Geld; nur das schlichte Herz oben links aus Phase 26 fehlt auf den Bildern.
+- **App-Vorschau 6,9″:** je ein Video, 886 × 1920, H.264, 30 fps, 21,4 s, Stereo-Ton (`3_App_Vorschau_Video_iPhone.zip`, nicht im Repo).
+- **Ersatz aus dem Simulator:** Mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugCity berlin` und `-debugTab today|qibla|verses|qada|style`, `-debugQiblaHeading 137`, `-debugWalk dhuhr -debugWalkStep 1` auf dem iPhone 18 Pro Max entstehen Bilder in 1320 × 2868. Nach dem Start bis zu zehn Sekunden warten; vorher ist der Bildschirm leer.
+
+### Hinweise für die Prüfung (App Review)
+
+```text
+No account or sign-in is needed. Location access is optional: without it, choose a city in the city sheet that opens on the Prayers tab. Prayer times are calculated on the device with the Adhan library; notifications are local (bell icon next to each prayer). A Live Activity starts 30 minutes before each prayer (Settings › Live Activity). The optional Fajr alarm uses AlarmKit (Settings › Fajr Alarm). The Apple Watch app shows today's times and the Qibla; open the iPhone app once first. The app has no server, no in-app purchases and no ads, and collects no data; it only uses Apple's MapKit for the city name and the city search. Third-party content: the Arabic Quran text from Tanzil (CC BY 3.0), short excerpts of published verse translations used with the permission of the rights holders, one adhan recording (CC BY) and the Amiri fonts (SIL OFL 1.1); sources and licences are listed in Settings › About › Licences.
+```
 
 ## Exportkontrolle
 

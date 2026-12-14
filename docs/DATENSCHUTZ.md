@@ -6,13 +6,16 @@
   Adresse: seit dem 12.12.2026 https://vaqt.online/datenschutz; diese Datei ist die Vorlage der Seite (vorher auf GitHub,
   entschieden am 14.11.2026). Verantwortlicher und Aufbewahrung ausgefüllt am 16.11.2026 („Nur Name und E-Mail“); fachlich
   geprüft ist der Text noch nicht.
+  Seit Version 1.0 (14.12.2026) ohne den Abschnitt „Unterstützen (In-App-Kauf)“, weil 1.0 keine Käufe anbietet; er kommt
+  mit der Version zurück, die die Unterstützung bringt (Text in der Git-Geschichte vor dem Commit „Release 1.0 (9): Rechtstexte
+  ohne Käufe“).
 -->
 
 # Datenschutzerklärung für die App „Vaqt“
 
-Stand: 12. Dezember 2026
+Stand: 14. Dezember 2026
 
-**Kurz gesagt:** Die App erhebt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse-Werkzeuge und keinen eigenen Server. Was du einstellst, bleibt auf deinem iPhone. Ins Netz geht die App nur zu Apple: für den Namen deines Ortes und für Vorschläge in der Ortssuche (Kartendienst) und, wenn du Vaqt unterstützt, für den Kauf (App Store).
+**Kurz gesagt:** Die App erhebt keine Daten. Es gibt kein Konto, keine Werbung, keine Analyse-Werkzeuge und keinen eigenen Server. Was du einstellst, bleibt auf deinem iPhone. Ins Netz geht die App nur zu Apple: für den Namen deines Ortes und für Vorschläge in der Ortssuche (Kartendienst).
 
 ## Verantwortlich
 
@@ -25,8 +28,7 @@ Die App speichert auf deinem Gerät:
 
 - deine Einstellungen: Berechnungsmethode, Asr, Regel für hohe Breitengrade, Minutenkorrekturen, Mitteilungen und Erinnerung, Klang, Darstellung und Sprache,
 - die gewählte Stadt, deine gespeicherten Städte und den zuletzt bestimmten Ort,
-- deine Zahlen beim Nachholen,
-- ob ein Abo zur Unterstützung läuft, wann du zuletzt bezahlt hast und wann du die Erinnerung zuletzt ausgeblendet hast (Abschnitt „Unterstützen“).
+- deine Zahlen beim Nachholen.
 
 Diese Daten liegen im Speicher der App. Widgets und Live-Aktivität lesen sie aus einem gemeinsamen Bereich der App auf demselben Gerät (App-Gruppe). Wir haben keinen Zugriff darauf. Löschst du die App, sind sie weg. In einem Backup deines iPhones (iCloud oder Computer) sind sie enthalten, wie die Daten anderer Apps auch.
 
@@ -47,10 +49,6 @@ Für die Anfragen an den Kartendienst gilt die [Datenschutzrichtlinie von Apple]
 ## Mitteilungen, Widgets und Live-Aktivität
 
 Die Mitteilungen zu den Gebetszeiten plant die App auf dem iPhone selbst; es gibt keinen Server, der sie schickt. Widgets und Live-Aktivität rechnen ebenfalls auf dem Gerät, aus dem Stand der App. Etwa einmal am Tag weckt iOS die App kurz im Hintergrund, damit sie die nächsten Mitteilungen planen kann. Auch dabei verlässt nichts das Gerät.
-
-## Unterstützen (In-App-Kauf)
-
-Vaqt ist kostenlos. Unterstützt du die App freiwillig, einmalig oder monatlich, läuft der Kauf über den App Store. Bezahlt wird bei Apple; deine Zahlungsdaten sehen wir nicht. Die App bekommt von Apple nur die Bestätigung des Kaufs, prüft sie auf dem iPhone und merkt sich dort, ob ein Abo läuft und wann zuletzt bezahlt wurde: für den Dank (Abzeichen, goldenes Herz, goldenes App-Icon) und damit die Erinnerung „Unterstütze Vaqt gerne …“ nach einer Zahlung eine Weile ruht. Ein eigener Server ist nicht beteiligt. Von Apple bekommen wir zu den Käufen nur Berichte über Umsatz und Anzahl, ohne Bezug zu deiner Person. Dein Abo verwaltest und kündigst du in den Einstellungen deines Apple Accounts. Für Käufe im App Store gilt die [Datenschutzrichtlinie von Apple](https://www.apple.com/de/legal/privacy/).
 
 ## Teilen und Links
 
