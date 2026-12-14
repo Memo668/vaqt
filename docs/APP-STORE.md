@@ -93,9 +93,30 @@ Ab 1.0 braucht Vaqt ein Impressum nach § 5 DDG, weil die App Käufe anbietet (R
 
 ## App Store: Version 1.0 (9)
 
-Eingereicht am 14.12.2026 mit manueller Freigabe (Entscheidungen vom 27.11. und 08.12.2026: 1.0 (9), Store-Name „Vaqt – Prayer Time & Verse“ auf Deutsch und Englisch, 1.0 ohne Käufe). Die Texte hat der Nutzer am 14.12.2026 per Auswahl freigegeben („So eintragen“). Grundlage war die Beta-Beschreibung (unten). Sie sagen „kostenlos, werbefrei, ohne Tracking“, nennen weder Unterstützung noch Kauf oder Spende und enden mit der Zeile zum Impressum (oben).
+Eingereicht am 14.12.2026 mit manueller Freigabe (Entscheidungen vom 27.11. und 08.12.2026: 1.0 (9), Store-Name „Vaqt – Prayer Time & Verse“ auf Deutsch und Englisch, 1.0 ohne Käufe). Die Texte hat der Nutzer am 14.12.2026 per Auswahl freigegeben („So eintragen“). Grundlage war die Beta-Beschreibung (unten). Sie sagen „kostenlos, werbefrei, ohne Tracking“, nennen weder Unterstützung noch Kauf oder Spende und enden mit der Zeile zum Impressum (oben). App Store Connect lehnt das Zeichen ʿ (U+02BF) in der Beschreibung ab („invalid characters“); dort steht deshalb „Rak'at“ bzw. „rak'ahs“.
 
-### Deutsch (Primärsprache)
+**Hauptsprache English (U.S.)** (entschieden am 14.12.2026, „Englisch Haupt, plus Deutsch“): Länder ohne passende Sprachfassung zeigen die Hauptsprache; vorher war es Deutsch. Deutsch bleibt als zweite Fassung.
+
+| Feld in App Store Connect | Eintrag |
+|---|---|
+| Support-URL (DE, EN) | https://vaqt.online/impressum |
+| Marketing-URL (DE, EN) | https://vaqt.online |
+| Datenschutz-URL | EN https://vaqt.online/privacy, DE https://vaqt.online/datenschutz |
+| Copyright | 2026 Mehmet Zahit Yilmaz |
+| Kategorie | Lifestyle, zweite Kategorie Reference (Annahme) |
+| Altersfreigabe | 4+ (Fragebogen überall „Nein“/„None“, keine Kinder-Kategorie) |
+| App-Datenschutz | „Data Not Collected“, veröffentlicht am 14.12.2026 auf das ausdrückliche Ja des Inhabers |
+| Inhaltsrechte | fremde Inhalte ja, Rechte vorhanden (Verse, Adhan, Schriften; `docs/THIRD-PARTY.md`); auf das ausdrückliche Ja des Inhabers eingetragen |
+| Preis | kostenlos (Basis USA, 0,00) |
+| Länder | 174, alle außer China (Festland, fehlende ICP-Nummer); Malaysia und Indonesien dabei (Option A aus der Recherche vom 01.12.2026, Annahme); künftige Länder automatisch |
+| Mac mit Apple-Chip | aus (entschieden am 14.12.2026, „Mac aus“: auf dem Mac nicht getestet); Vision Pro meldet „not compatible“ |
+| Freigabe | manuell |
+| Händlerstatus (DSA) | „I'm not a trader“, für das ganze Konto unter Business, auf das ausdrückliche Ja des Inhabers |
+| DAC7 (Business) | „Do any of your apps provide personal services?“ – No; ohne diese Angabe nimmt App Store Connect neue Apps nicht zur Prüfung an |
+| Prüfkontakt | Name und Telefon wie in TestFlight, E-Mail mail@vaqt.online |
+| TestFlight | Feedback- und Kontaktadresse mail@vaqt.online, Datenschutz- und Marketing-URL auf vaqt.online (14.12.2026) |
+
+### Deutsch
 
 | Feld | Inhalt | Zeichen |
 |---|---|---|
@@ -119,7 +140,7 @@ QIBLA
 • Kompass mit der Richtung zur Kaaba – er zeigt dir, wann du richtig ausgerichtet bist
 
 ANLEITUNG
-• Zu jedem Gebet die Rakʿat und die Formeln auf Arabisch und in Umschrift
+• Zu jedem Gebet die Rak'at und die Formeln auf Arabisch und in Umschrift
 • „Gebet Schritt für Schritt“ begleitet dich durch ein ganzes Gebet
 
 VERS DES TAGES
@@ -147,7 +168,7 @@ Vaqt erhebt keine Daten: kein Konto, keine Werbung, keine Analyse-Tools. Einstel
 Impressum: https://vaqt.online/impressum
 ```
 
-### Englisch
+### Englisch (U.S., Hauptsprache)
 
 | Feld | Inhalt | Zeichen |
 |---|---|---|
@@ -171,7 +192,7 @@ QIBLA
 • A compass pointing to the Kaaba that tells you when you are facing the right way
 
 PRAYER GUIDE
-• The rakʿahs and recitations of every prayer in Arabic and transliteration
+• The rak'ahs and recitations of every prayer in Arabic and transliteration
 • “Prayer step by step” walks you through a whole prayer
 
 VERSE OF THE DAY
@@ -199,10 +220,16 @@ Vaqt collects no data: no account, no ads, no analytics. Your settings and qada 
 Legal notice (Impressum): https://vaqt.online/impressum
 ```
 
+**Stand:** Am 14.12.2026 um 17:32 (laut App Store Connect) zur Prüfung eingereicht, auf das ausdrückliche Ja des Nutzers („Ja, jetzt einreichen“) nach Durchsicht von Texten und Bildern. Status „Waiting for Review“, Freigabe danach manuell.
+
+**Hochladen der Bilder:** Der Browser in der Claude-App kann keine Dateien hochladen, und App Store Connect lässt Seiten nicht auf lokale Adressen zugreifen. Hochgeladen über das Playwright-Plugin in Chrome (Anmeldung durch den Nutzer); es nimmt nur Dateien aus dem Projektordner (`.playwright-mcp/`, danach gelöscht). Jede Gruppe per „Upload“, die Reihenfolge folgt der Dateiliste; App Store Connect übernimmt die Bilder der Größe medium für alle iPhone-Größen.
+
 ### Bildschirmfotos und App-Vorschau
 
-- **6,9″ (1320 × 2868), Deutsch und Englisch:** je 10 Bilder mit Überschrift aus den Store-Bildern des Nutzers vom 30.11.2026 (`DE.zip`, `EN.zip`, nicht im Repo), in ihrer Reihenfolge 01–10: Zeiten, Qibla, Schritt für Schritt, Anleitung, Nachholen, Vers, Wecker zu Fadschr, Stil, Berechnungsmethode, Zeiten nachts. Freigegeben am 14.12.2026 („Deine 10 + Videos“). Keine Seite mit Geld; nur das schlichte Herz oben links aus Phase 26 fehlt auf den Bildern.
-- **App-Vorschau 6,9″:** je ein Video, 886 × 1920, H.264, 30 fps, 21,4 s, Stereo-Ton (`3_App_Vorschau_Video_iPhone.zip`, nicht im Repo).
+- **Pflichtgröße:** In App Store Connect (Stand 14.12.2026) ist nicht 6,9″ Pflicht, sondern „iPhone with Dynamic Island (medium display)“ (6,1″/6,3″: 1206 × 2622 oder 1179 × 2556); größere Geräte zeigen diese Bilder skaliert. Die Store-Bilder sind dafür mit `sips -z 2622 1206` aus 1320 × 2868 verkleinert (Seitenverhältnis weicht um 0,07 % ab).
+- **Apple Watch:** Weil die App eine Uhr-App hat, braucht es Bilder der Uhr (416 × 496 u. a.). Je Sprache zwei aus dem Simulator Apple Watch Series 12 (46 mm): `-debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugTab today` und `-debugTab qibla -debugQiblaHeading 137`; vor jedem Start `simctl terminate`, sonst bleibt die Seite stehen. Die Uhrzeit oben lässt sich im Uhr-Simulator nicht festlegen (`status_bar` geht nicht), deshalb keine Seite „Jetzt“ mit Countdown. Alphakanal per JPEG/PNG-Umwandlung entfernt.
+- **Vorlage 6,9″ (1320 × 2868), Deutsch und Englisch:** je 10 Bilder mit Überschrift aus den Store-Bildern des Nutzers vom 30.11.2026 (`DE.zip`, `EN.zip`, nicht im Repo), in ihrer Reihenfolge 01–10: Zeiten, Qibla, Schritt für Schritt, Anleitung, Nachholen, Vers, Wecker zu Fadschr, Stil, Berechnungsmethode, Zeiten nachts. Freigegeben am 14.12.2026 („Deine 10 + Videos“). Keine Seite mit Geld; nur das schlichte Herz oben links aus Phase 26 fehlt auf den Bildern.
+- **App-Vorschau:** je ein Video, 886 × 1920, H.264, 30 fps, 21,4 s, Stereo-Ton; passt auch in den Platz für 6,1″/6,3″ (`3_App_Vorschau_Video_iPhone.zip`, nicht im Repo).
 - **Ersatz aus dem Simulator:** Mit `-debugSkipOnboarding -debugFixtureTimes -debugDate 2026-11-10 -debugTime 14:25 -debugCity berlin` und `-debugTab today|qibla|verses|qada|style`, `-debugQiblaHeading 137`, `-debugWalk dhuhr -debugWalkStep 1` auf dem iPhone 18 Pro Max entstehen Bilder in 1320 × 2868. Nach dem Start bis zu zehn Sekunden warten; vorher ist der Bildschirm leer.
 
 ### Hinweise für die Prüfung (App Review)
@@ -433,7 +460,7 @@ Was ohne Konto nicht geht, in der Reihenfolge, in der es dran ist. Durchlaufen a
 
 5. **Upload:** in Xcode über Organizer › Distribute App › App Store Connect, oder mit `xcodebuild -exportArchive` und einer Export-Liste mit `method` = `app-store-connect` und `destination` = `upload`. Jeder weitere Upload braucht eine höhere Build-Nummer (`CURRENT_PROJECT_VERSION` in `project.yml`).
 
-   **Stolperstein (16.11.2026):** Nach der Hochstufung des persönlichen Teams scheiterte der Upload mit „Failed to Use Accounts – App Store Connect access for "V7652FBKMY" is required“, auch über den Organizer. Xcode hatte das Team noch als kostenloses „Personal Team“ gespeichert (`defaults read com.apple.dt.Xcode IDEProvisioningTeamByIdentifier`). Ein Neustart von Xcode half nicht. Erst Abmelden und neu Anmelden unter Xcode › Einstellungen › Apple Accounts hat es behoben, danach stand dort `teamType = Individual`. Am 25.11.2026 kam derselbe Fehler noch einmal, bei Build 5: Die Kontenliste von Xcode war leer (`defaults read com.apple.dt.Xcode DVTDeveloperAccountManagerAppleIDLists` ohne Eintrag unter `IDE.Identifiers.Prod`), das Team stand richtig als `Individual` da. Wieder half nur die Anmeldung unter Xcode › Einstellungen › Apple Accounts, die der Nutzer selbst macht; danach lief derselbe Export durch.
+   **Stolperstein (16.11.2026):** Nach der Hochstufung des persönlichen Teams scheiterte der Upload mit „Failed to Use Accounts – App Store Connect access for "V7652FBKMY" is required“, auch über den Organizer. Xcode hatte das Team noch als kostenloses „Personal Team“ gespeichert (`defaults read com.apple.dt.Xcode IDEProvisioningTeamByIdentifier`). Ein Neustart von Xcode half nicht. Erst Abmelden und neu Anmelden unter Xcode › Einstellungen › Apple Accounts hat es behoben, danach stand dort `teamType = Individual`. Am 25.11.2026 kam derselbe Fehler noch einmal, bei Build 5: Die Kontenliste von Xcode war leer (`defaults read com.apple.dt.Xcode DVTDeveloperAccountManagerAppleIDLists` ohne Eintrag unter `IDE.Identifiers.Prod`), das Team stand richtig als `Individual` da. Wieder half nur die Anmeldung unter Xcode › Einstellungen › Apple Accounts, die der Nutzer selbst macht; danach lief derselbe Export durch. Am 14.12.2026 (Release 1.0 (9)) scheiterte schon das signierte Archiv mit „No Accounts“ und „No profiles for 'de.mehmetyilmaz.gebetszeiten.watchkitapp'“ – die Uhr-App (seit Phase 21) war das erste Mal im Archiv, ihr Profil entsteht erst mit Konto. Nach der Anmeldung des Nutzers legte `-allowProvisioningUpdates` das Profil an; Archiv und Upload liefen durch.
 
    ```bash
    xcodebuild -exportArchive -archivePath /Volumes/Extern/Builds/NamazVakti/Archives/Vaqt-0.1.0-1.xcarchive -exportOptionsPlist ExportOptions-upload.plist -exportPath /Volumes/Extern/Builds/NamazVakti/Export/Vaqt-0.1.0-1 -allowProvisioningUpdates
